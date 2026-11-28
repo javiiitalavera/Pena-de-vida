@@ -95,7 +95,7 @@
     },
     "cordura": {
       "0": {
-        "titulo": "Paz mental a cero",
+        "titulo": "Cordura a cero",
         "texto": "Desconexión total. Te quedas mirando girar el plato del microondas hasta que te mueres de deshidratación.",
         "alternativas": [
           {
@@ -117,7 +117,7 @@
         ]
       },
       "100": {
-        "titulo": "Paz mental al cien",
+        "titulo": "Cordura al cien",
         "texto": "Alcanzas la hiperlucidez estoica: te convences de que el hambre y el dolor son construcciones mentales y dejas de beber agua.",
         "alternativas": [
           {

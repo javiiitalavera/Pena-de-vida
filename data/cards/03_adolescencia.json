@@ -253,7 +253,7 @@
       "izquierda": {
         "texto": "Correr entre los setos",
         "efectos": {
-          "dinero": 10,
+          "cordura": 10,
           "salud": -10
         }
       },

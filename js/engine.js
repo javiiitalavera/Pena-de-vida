@@ -598,7 +598,7 @@ export function construirNecrologia(partida) {
     texto: aplicarGenero(textoCausa || '', sexo),
     hitos: seleccionarHitos(partida.hitos, datos.config.hitos_max ?? 6),
     remates: remates.map((t) => aplicarGenero(t, sexo)),
-    // Qué barra mató y en qué extremo: «Paz mental: 100».
+    // Qué barra mató y en qué extremo: «Cordura: 100».
     barra: causa.tipo === 'muerte' ? `${datos.config.pilares.find((p) => p.id === causa.pilar)?.nombre ?? causa.pilar}: ${causa.extremo}` : null,
     rasgo: partida.rasgo ? aplicarGenero(partida.rasgo.nombre, sexo) : null,
     pilares,

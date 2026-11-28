@@ -15,7 +15,7 @@
     },
     {
       "id": "cordura",
-      "nombre": "Paz mental",
+      "nombre": "Cordura",
       "icono": "cordura",
       "descripcion": "Tu paz mental. A cero te desconectas del mundo; al cien, te iluminas hasta olvidar beber agua."
     },
@@ -235,17 +235,17 @@
       }
     ],
     "_nombres": {
-      "ciudad": "Ciudad",
-      "pueblo": "Pueblo",
+      "ciudad": "Urbanita",
+      "pueblo": "De pueblo",
       "medico": "Médic{o/a}",
       "funcionario": "Funcionari{o/a}",
       "profesor": "Profesor{/a}",
-      "hosteleria": "Hostelería",
+      "hosteleria": "Camarer{o/a}",
       "informatico": "Informátic{o/a}",
       "oficinista": "Oficinista",
       "autonomo": "Autónom{o/a}",
-      "desempleado": "En paro",
-      "con_hijos": "Con hijos",
+      "desempleado": "Parad{o/a}",
+      "con_hijos": "{Padre/Madre}",
       "fumador": "Fumador{/a}",
       "hernia_discal": "Hernia discal"
     }

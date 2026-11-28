@@ -635,9 +635,9 @@
       "personaje": "hacienda",
       "texto": "Abres el borrador de Hacienda con ilusión y descubres que te sale a pagar 1.400 euros por haber tenido dos pagadores.",
       "izquierda": {
-        "texto": "Fraccionar y maldecir",
+        "texto": "Hacerla tú, a lo bruto",
         "efectos": {
-          "dinero": 5,
+          "dinero": 10,
           "cordura": -10
         }
       },
