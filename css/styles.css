@@ -515,3 +515,9 @@ h2 { font-family: var(--serif); font-weight: normal; font-size: 1.6rem; margin: 
 }
 .icono-btn.mods-btn.latido { color: var(--tinta); animation: mods-latido 0.6s ease-out 2; }
 @keyframes mods-latido { 50% { transform: scale(1.15); } }
+
+/* ---------- valor numérico de cada barra ---------- */
+.pilar .valor { font: 600 0.72rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--tinta-suave); margin-top: 2px; }
+.pilar.peligro .valor { color: var(--peligro); }
+.pilar.congelado .valor { color: #7fa7c9; }
+.barras.ocultas .valor { visibility: hidden; }

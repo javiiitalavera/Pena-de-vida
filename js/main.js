@@ -145,7 +145,7 @@ function montarJuego() {
       d.setAttribute('aria-label', p.nombre);
       d.tabIndex = 0;
       d.addEventListener('click', () => mostrarNombrePilar(d));
-      d.innerHTML = `<span class="nombre-pilar" aria-hidden="true">${escapar(p.nombre)}</span><span class="punto"></span><div class="tubo"><div class="relleno"></div></div><span class="etiqueta">${icono(p.icono || p.id)}</span>`;
+      d.innerHTML = `<span class="nombre-pilar" aria-hidden="true">${escapar(p.nombre)}</span><span class="punto"></span><div class="tubo"><div class="relleno"></div></div><span class="etiqueta">${icono(p.icono || p.id)}</span><span class="valor"></span>`;
       return d;
     }),
   );
@@ -172,6 +172,7 @@ function pintarBarras({ conEdad = true } = {}) {
     const id = el.dataset.pilar;
     const v = partida.pilares[id];
     el.querySelector('.relleno').style.height = `${Math.max(0, Math.min(100, v))}%`;
+    el.querySelector('.valor').textContent = Math.max(0, Math.min(100, Math.round(v)));
     el.classList.toggle('peligro', v <= 20 || v >= 80);
     el.classList.toggle('congelado', partida.congelado?.pilar === id);
     el.title = DEBUG ? `${el.getAttribute('aria-label')}: ${v}` : el.getAttribute('aria-label');
