@@ -11,7 +11,7 @@
         "texto": "Esconderlo en el calcetín",
         "efectos": {
           "dinero": 15,
-          "vinculos": -10
+          "cordura": -10
         }
       },
       "derecha": {
@@ -618,7 +618,7 @@
         "texto": "Mirar desde la valla",
         "efectos": {
           "salud": 10,
-          "vinculos": -10
+          "cordura": -10
         }
       },
       "lote": 17
@@ -874,7 +874,7 @@
         "texto": "Esconderlo en el calcetín",
         "efectos": {
           "dinero": 15,
-          "vinculos": -10
+          "cordura": -10
         }
       },
       "derecha": {
