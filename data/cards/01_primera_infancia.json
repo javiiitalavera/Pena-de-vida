@@ -91,14 +91,14 @@
         "texto": "Chuparlo con entusiasmo",
         "efectos": {
           "salud": -10,
-          "vinculos": 10
+          "cordura": 10
         },
         "hito_biografico": "Desarrolló tolerancia al alcohol antes que el habla."
       },
       "derecha": {
         "texto": "Escupírselo en el ojo",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -121,7 +121,7 @@
       "derecha": {
         "texto": "Darle tu galleta",
         "efectos": {
-          "vinculos": 10,
+          "salud": 10,
           "cordura": -10
         },
         "sorpresa": {
@@ -152,7 +152,7 @@
       "derecha": {
         "texto": "Empujarle a las colchonetas",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -458,7 +458,7 @@
       "izquierda": {
         "texto": "Morderle la mano",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -466,7 +466,7 @@
         "texto": "Chupar una bola",
         "efectos": {
           "salud": -10,
-          "vinculos": 10
+          "cordura": 10
         }
       },
       "lote": 16
@@ -640,7 +640,7 @@
       "izquierda": {
         "texto": "Arruinar el primer plato",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         },
         "hito_biografico": "Desalojó la terraza de un restaurante antes de cumplir dos años."
@@ -649,7 +649,7 @@
         "texto": "Aguantar hasta el coche",
         "efectos": {
           "vinculos": 10,
-          "cordura": -10
+          "salud": -10
         }
       },
       "lote": 18

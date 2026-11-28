@@ -64,7 +64,7 @@
         "texto": "Invertir 5.000 € por paz",
         "efectos": {
           "dinero": -15,
-          "vinculos": 10
+          "cordura": 10
         },
         "consecuencia": "Metes tus ahorros en un chiringuito financiero y empiezas a dormir peor.",
         "add_flags": [
@@ -82,7 +82,7 @@
       "derecha": {
         "texto": "Explicarle qué es una estafa",
         "efectos": {
-          "cordura": 10,
+          "dinero": 10,
           "vinculos": -10
         }
       },
@@ -104,13 +104,13 @@
         "texto": "Pagar 20 € y silenciar",
         "efectos": {
           "dinero": -10,
-          "vinculos": 10
+          "cordura": 10
         }
       },
       "derecha": {
         "texto": "Preguntar si nadie trabaja",
         "efectos": {
-          "cordura": 10,
+          "dinero": 10,
           "vinculos": -10
         }
       },
@@ -461,15 +461,15 @@
       "izquierda": {
         "texto": "Pagar y desaparecer",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "salud": 10,
+          "dinero": -10
         }
       },
       "derecha": {
         "texto": "Preguntar por el aspirador",
         "efectos": {
           "vinculos": 10,
-          "cordura": -10
+          "salud": -10
         }
       },
       "lote": 10
@@ -536,13 +536,13 @@
         "texto": "Quedar hoy mismo",
         "efectos": {
           "vinculos": 10,
-          "cordura": -10
+          "dinero": -10
         }
       },
       "derecha": {
         "texto": "Votar en la encuesta",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -597,7 +597,7 @@
       "derecha": {
         "texto": "Irte al hotel",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -854,8 +854,8 @@
       "izquierda": {
         "texto": "Sonrisa pasivo-agresiva",
         "efectos": {
-          "cordura": -10,
-          "vinculos": 10
+          "vinculos": 10,
+          "salud": -10
         },
         "sorpresa": {
           "probabilidad": 0.25,
@@ -870,7 +870,7 @@
         "texto": "Comprar auriculares de 350 €",
         "efectos": {
           "dinero": -15,
-          "cordura": 10
+          "salud": 10
         }
       },
       "lote": 10
@@ -886,7 +886,7 @@
       "izquierda": {
         "texto": "Sushi y peli a solas",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -894,7 +894,7 @@
         "texto": "Fingir alegría",
         "efectos": {
           "vinculos": 10,
-          "cordura": -10
+          "dinero": -10
         }
       },
       "lote": 10

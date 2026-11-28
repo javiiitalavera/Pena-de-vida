@@ -85,7 +85,7 @@
       "derecha": {
         "texto": "Adoptar un «perrhijo»",
         "efectos": {
-          "cordura": 10,
+          "dinero": 10,
           "vinculos": -10
         }
       },

@@ -110,7 +110,7 @@
       "derecha": {
         "texto": "Fingir un desmayo",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -314,7 +314,7 @@
       "izquierda": {
         "texto": "Dejarte meter el gol",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -481,7 +481,7 @@
       "derecha": {
         "texto": "Irte a leer a un banco",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -699,7 +699,7 @@
       "izquierda": {
         "texto": "Rellenarlo a boleo",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         },
         "sorpresa": {
@@ -900,7 +900,7 @@
       "izquierda": {
         "texto": "Reclamar el reloj",
         "efectos": {
-          "cordura": 10,
+          "dinero": 10,
           "vinculos": -10
         },
         "hito_biografico": "Interrumpió su propia sesión de fotos de Comunión para recuperar un reloj."
@@ -909,7 +909,7 @@
         "texto": "Sonreír a la cámara",
         "efectos": {
           "vinculos": 10,
-          "cordura": -10
+          "dinero": -10
         }
       },
       "lote": 21

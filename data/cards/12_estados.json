@@ -151,13 +151,13 @@
         "texto": "Comprar lámpara y comer allí",
         "efectos": {
           "dinero": -10,
-          "vinculos": 10
+          "cordura": 10
         }
       },
       "derecha": {
         "texto": "Huir por la salida",
         "efectos": {
-          "cordura": 10,
+          "dinero": 10,
           "vinculos": -10
         }
       },
@@ -178,15 +178,15 @@
       "izquierda": {
         "texto": "Asentir con la boca llena",
         "efectos": {
-          "vinculos": 10,
+          "salud": 10,
           "cordura": -10
         }
       },
       "derecha": {
         "texto": "Rebatirle con datos",
         "efectos": {
-          "vinculos": -10,
-          "cordura": 10
+          "cordura": 10,
+          "salud": -10
         }
       },
       "lote": 8
@@ -207,14 +207,14 @@
         "texto": "Tomar una caña igualmente",
         "efectos": {
           "vinculos": 10,
-          "cordura": -10
+          "dinero": -10
         },
         "hito_biografico": "Sobrevivió a una cita por internet tras su divorcio."
       },
       "derecha": {
         "texto": "Borrar perfil y adoptar gato",
         "efectos": {
-          "cordura": 10,
+          "dinero": 10,
           "vinculos": -10
         }
       },
@@ -287,7 +287,7 @@
       "derecha": {
         "texto": "Dormir diez horas",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -309,14 +309,14 @@
         "texto": "Grabarlo con orgullo",
         "efectos": {
           "vinculos": 10,
-          "cordura": -10
+          "salud": -10
         }
       },
       "derecha": {
         "texto": "Escaparte a por un carajillo",
         "efectos": {
           "cordura": 10,
-          "vinculos": -10
+          "dinero": -10
         }
       },
       "lote": 8
@@ -372,7 +372,7 @@
       "derecha": {
         "texto": "Fingir gastroenteritis",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -657,7 +657,7 @@
       "derecha": {
         "texto": "Fingir lumbago preventivo",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },

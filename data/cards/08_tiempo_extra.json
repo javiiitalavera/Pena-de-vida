@@ -160,7 +160,7 @@
       "derecha": {
         "texto": "Sonreír sin entender",
         "efectos": {
-          "vinculos": 10,
+          "salud": 10,
           "cordura": -10
         }
       },

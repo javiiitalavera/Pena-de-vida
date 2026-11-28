@@ -69,14 +69,14 @@
       "izquierda": {
         "texto": "Correr el test de Cooper",
         "efectos": {
-          "cordura": -15,
+          "salud": -15,
           "vinculos": 10
         }
       },
       "derecha": {
         "texto": "Fingir una apendicitis",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "dinero": -10
         }
       },
@@ -102,8 +102,8 @@
       "derecha": {
         "texto": "Encerrarte hasta el cierre",
         "efectos": {
-          "cordura": -10,
-          "vinculos": 10
+          "vinculos": 10,
+          "salud": -10
         }
       },
       "lote": 2
@@ -223,7 +223,7 @@
         "texto": "Explotarlo con las uñas",
         "efectos": {
           "salud": -10,
-          "cordura": 10
+          "dinero": 10
         },
         "sorpresa": {
           "probabilidad": 0.25,
@@ -238,7 +238,7 @@
         "texto": "Comprar crema de 45 €",
         "efectos": {
           "dinero": -15,
-          "vinculos": 10
+          "salud": 10
         }
       },
       "lote": 12
@@ -339,8 +339,8 @@
       "izquierda": {
         "texto": "Ir a por Medicina",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "dinero": 10,
+          "salud": -10
         },
         "add_flags": [
           "via_medicina"
@@ -359,7 +359,7 @@
       "derecha": {
         "texto": "Hacer Magisterio",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "dinero": -10
         },
         "add_flags": [

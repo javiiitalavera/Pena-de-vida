@@ -10,8 +10,8 @@
       "izquierda": {
         "texto": "Mirar obras",
         "efectos": {
-          "cordura": 10,
-          "salud": -5
+          "salud": 10,
+          "vinculos": -10
         }
       },
       "derecha": {
@@ -160,14 +160,14 @@
         "texto": "Respirar y no matarle",
         "efectos": {
           "vinculos": 10,
-          "cordura": -10
+          "salud": -10
         }
       },
       "derecha": {
         "texto": "Tirar la cena por la ventana",
         "efectos": {
           "cordura": 10,
-          "vinculos": -15
+          "dinero": -10
         }
       },
       "lote": 2
@@ -193,7 +193,7 @@
       "derecha": {
         "texto": "Ver documentales en tu cuarto",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -274,7 +274,7 @@
       "derecha": {
         "texto": "Encender la luz",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -410,7 +410,7 @@
       "derecha": {
         "texto": "Salir del grupo",
         "efectos": {
-          "cordura": 10,
+          "dinero": 10,
           "vinculos": -10
         }
       },
@@ -657,7 +657,7 @@
       "derecha": {
         "texto": "Irte antes del reguetón",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -696,7 +696,7 @@
       "izquierda": {
         "texto": "Quejarte y pedir la cuenta",
         "efectos": {
-          "cordura": 10,
+          "dinero": 10,
           "vinculos": -10
         }
       },
@@ -704,7 +704,7 @@
         "texto": "Fingir que te encanta",
         "efectos": {
           "vinculos": 10,
-          "cordura": -10
+          "salud": -10
         }
       },
       "lote": 9
@@ -787,7 +787,7 @@
         "texto": "Contratar ayuda",
         "efectos": {
           "dinero": -15,
-          "cordura": 10
+          "salud": 10
         }
       },
       "lote": 9

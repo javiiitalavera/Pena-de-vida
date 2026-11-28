@@ -84,8 +84,8 @@
       "izquierda": {
         "texto": "Beber agua y aguantar",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": 10,
+          "cordura": -10
         }
       },
       "derecha": {

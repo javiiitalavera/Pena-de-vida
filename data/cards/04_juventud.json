@@ -94,7 +94,7 @@
       "derecha": {
         "texto": "Cambiar la cerradura",
         "efectos": {
-          "cordura": 10,
+          "dinero": 10,
           "vinculos": -15
         }
       },
@@ -114,8 +114,8 @@
       "izquierda": {
         "texto": "Volver a casa",
         "efectos": {
-          "cordura": -10,
-          "vinculos": 10
+          "dinero": 10,
+          "cordura": -10
         },
         "sorpresa": {
           "probabilidad": 0.25,
@@ -129,8 +129,8 @@
       "derecha": {
         "texto": "Quedarte a vivir del cuento",
         "efectos": {
-          "dinero": -10,
-          "cordura": 10
+          "cordura": 10,
+          "dinero": -10
         },
         "hito_biografico": "Perdió un año académico y la dignidad en el extranjero."
       },
@@ -237,7 +237,7 @@
       "izquierda": {
         "texto": "Cambiar la clave del Wi-Fi",
         "efectos": {
-          "cordura": 10,
+          "dinero": 10,
           "vinculos": -10
         }
       },
@@ -245,7 +245,7 @@
         "texto": "Pagar la luz callad{o/a}",
         "efectos": {
           "dinero": -10,
-          "vinculos": 10
+          "cordura": 10
         },
         "sorpresa": {
           "probabilidad": 0.25,
@@ -478,7 +478,7 @@
       "izquierda": {
         "texto": "Comprar los libros",
         "efectos": {
-          "vinculos": 10,
+          "dinero": 10,
           "cordura": -10
         }
       },

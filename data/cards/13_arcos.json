@@ -188,7 +188,7 @@
       "derecha": {
         "texto": "Pedirle que invite a café",
         "efectos": {
-          "vinculos": 10,
+          "dinero": 10,
           "cordura": -10
         }
       },
@@ -244,7 +244,7 @@
       "izquierda": {
         "texto": "Aplaudir con rabia",
         "efectos": {
-          "vinculos": 10,
+          "dinero": 10,
           "cordura": -10
         }
       },
@@ -385,7 +385,7 @@
         "texto": "Impugnar cada acta",
         "efectos": {
           "cordura": 10,
-          "vinculos": -15
+          "salud": -10
         },
         "hito_biografico": "Mantuvo una guerra de juntas de vecinos por un chivatazo de adolescencia."
       },
@@ -393,7 +393,7 @@
         "texto": "Alquilar otra plaza fuera",
         "efectos": {
           "dinero": -15,
-          "vinculos": 10
+          "cordura": 10
         }
       },
       "lote": 20
@@ -441,8 +441,8 @@
       "izquierda": {
         "texto": "Adelantarle a paso ligero",
         "efectos": {
-          "cordura": 10,
-          "salud": -10
+          "salud": 10,
+          "vinculos": -10
         },
         "hito_biografico": "Disfrutó hasta la vejez del rencor intacto de su primer jefe."
       },

@@ -73,13 +73,13 @@
         "texto": "Atenderle con paciencia",
         "efectos": {
           "vinculos": 10,
-          "cordura": -10
+          "salud": -10
         }
       },
       "derecha": {
         "texto": "Recetar paracetamol y desprecio",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -101,13 +101,13 @@
         "texto": "Pedirle la prueba",
         "efectos": {
           "vinculos": 10,
-          "cordura": -10
+          "dinero": -10
         }
       },
       "derecha": {
         "texto": "Explicarle que son gases",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -211,7 +211,7 @@
       "izquierda": {
         "texto": "«Vuelvo en 5 minutos»",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -219,7 +219,7 @@
         "texto": "Atender al último",
         "efectos": {
           "vinculos": 10,
-          "cordura": -10
+          "salud": -10
         }
       },
       "lote": 4
@@ -267,15 +267,15 @@
       "izquierda": {
         "texto": "Hacer solitarios hasta las tres",
         "efectos": {
-          "cordura": 10,
-          "salud": -5
+          "salud": 10,
+          "vinculos": -10
         }
       },
       "derecha": {
         "texto": "Arreglar el sistema",
         "efectos": {
-          "cordura": -10,
-          "vinculos": 10
+          "dinero": 10,
+          "salud": -10
         }
       },
       "lote": 4
@@ -624,14 +624,14 @@
         "texto": "Subirlo y rezar",
         "efectos": {
           "vinculos": 10,
-          "cordura": -15
+          "salud": -15
         },
         "hito_biografico": "Tumbó los servidores de la empresa un viernes a las seis."
       },
       "derecha": {
         "texto": "Tu religión lo prohíbe",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
@@ -653,7 +653,7 @@
         "texto": "Echar tres horas gratis",
         "efectos": {
           "vinculos": 10,
-          "cordura": -10
+          "salud": -10
         },
         "sorpresa": {
           "probabilidad": 0.25,
@@ -667,7 +667,7 @@
       "derecha": {
         "texto": "Fingir que no es tu rama",
         "efectos": {
-          "cordura": 10,
+          "salud": 10,
           "vinculos": -10
         }
       },
