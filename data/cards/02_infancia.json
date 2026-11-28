@@ -25,7 +25,8 @@
           "sobre_comunion"
         ]
       },
-      "lote": 2
+      "lote": 2,
+      "grupo": "comunion"
     },
     {
       "id": "raton_perez",
@@ -861,6 +862,57 @@
         }
       },
       "lote": 18
+    },
+    {
+      "id": "comunion_padrino",
+      "tipo": "ancla",
+      "anio": 9,
+      "grupo": "comunion",
+      "nombre": "La Comunión",
+      "texto": "En el banquete te sientan entre dos tías abuelas que pellizcan. Tu padrino te pasa un sobre por debajo de la mesa y te guiña: «que no lo vea tu madre».",
+      "izquierda": {
+        "texto": "Esconderlo en el calcetín",
+        "efectos": {
+          "dinero": 15,
+          "vinculos": -10
+        }
+      },
+      "derecha": {
+        "texto": "Dárselo a tu madre",
+        "efectos": {
+          "dinero": -5,
+          "vinculos": 10
+        },
+        "add_flags": [
+          "sobre_comunion"
+        ],
+        "consecuencia": "Tus padres guardan el sobre en un cajón que nunca volverás a ver abierto."
+      },
+      "lote": 21
+    },
+    {
+      "id": "comunion_fotos",
+      "tipo": "ancla",
+      "anio": 9,
+      "grupo": "comunion",
+      "nombre": "La Comunión",
+      "texto": "El fotógrafo lleva media hora colocándote con un misal delante de un decorado de nubes. Mientras tanto, tu primo ya ha abierto tus regalos y se ha quedado el reloj.",
+      "izquierda": {
+        "texto": "Reclamar el reloj",
+        "efectos": {
+          "cordura": 10,
+          "vinculos": -10
+        },
+        "hito_biografico": "Interrumpió su propia sesión de fotos de Comunión para recuperar un reloj."
+      },
+      "derecha": {
+        "texto": "Sonreír a la cámara",
+        "efectos": {
+          "vinculos": 10,
+          "cordura": -10
+        }
+      },
+      "lote": 21
     }
   ]
 }

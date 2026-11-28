@@ -485,6 +485,9 @@
           "profesor",
           "hosteleria",
           "informatico"
+        ],
+        "prioridad_con_flags": [
+          "via_autonomo"
         ]
       },
       "izquierda": {
@@ -508,7 +511,10 @@
         "efectos": {
           "dinero": 10,
           "cordura": -10
-        }
+        },
+        "remove_flags": [
+          "via_autonomo"
+        ]
       },
       "lote": 8
     },

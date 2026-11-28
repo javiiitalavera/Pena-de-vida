@@ -228,6 +228,8 @@ export class Partida {
   pesoCarta(carta, anio) {
     const pesos = this.config.pesos_prioridad || { alta: 3, normal: 1 };
     let w = pesos[prioridadDe(carta)] ?? 1;
+    // «prioridad_con_flags»: la carta pasa a prioridad alta si tienes alguno de esos estados (p. ej. tu vocación).
+    if (carta.condiciones?.prioridad_con_flags?.some((f) => this.flags.has(f))) w = Math.max(w, pesos.alta ?? 3) * 2;
     if (Number.isFinite(carta.edad_sugerida)) {
       const d = Math.abs(anio - carta.edad_sugerida) / 2;
       w *= 1 / (1 + d * d);

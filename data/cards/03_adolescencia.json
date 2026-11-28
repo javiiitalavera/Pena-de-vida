@@ -157,7 +157,8 @@
         },
         "hito_biografico": "Entregó la Selectividad en blanco por principios."
       },
-      "lote": 2
+      "lote": 2,
+      "grupo": "selectividad"
     },
     {
       "id": "pizarra_ereccion",
@@ -327,6 +328,153 @@
         }
       },
       "lote": 14
+    },
+    {
+      "id": "vocacion_nota_corte",
+      "tipo": "ancla",
+      "anio": 16,
+      "grupo": "vocacion",
+      "nombre": "La Nota de Corte",
+      "texto": "Tu orientador dice que te da para Medicina «si no sales de casa en dos años». Tu madre ya ha dicho en el pueblo que vas a ser médic{o/a}.",
+      "izquierda": {
+        "texto": "Ir a por Medicina",
+        "efectos": {
+          "vinculos": 10,
+          "cordura": -10
+        },
+        "add_flags": [
+          "via_medicina"
+        ],
+        "consecuencia": "Te espera una década estudiando para que alguien te llame a las cuatro de la mañana.",
+        "encolar": [
+          {
+            "id": "examen_mir",
+            "en_anios": [
+              8,
+              9
+            ]
+          }
+        ]
+      },
+      "derecha": {
+        "texto": "Hacer Magisterio",
+        "efectos": {
+          "cordura": 10,
+          "dinero": -10
+        },
+        "add_flags": [
+          "via_profesor"
+        ],
+        "consecuencia": "Vas a dedicar tu vida a niños ajenos. Los propios, si llegan, los verás en vacaciones.",
+        "encolar": [
+          {
+            "id": "master_profesorado",
+            "en_anios": [
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "lote": 21
+    },
+    {
+      "id": "vocacion_feria",
+      "tipo": "ancla",
+      "anio": 16,
+      "grupo": "vocacion",
+      "nombre": "La Feria de Universidades",
+      "texto": "Pasas la mañana entre folletos y bolígrafos gratis. En un estand prometen sueldos de seis cifras; en el de al lado, una plaza fija para siempre.",
+      "izquierda": {
+        "texto": "Apuntarte a Informática",
+        "efectos": {
+          "dinero": 10,
+          "vinculos": -10
+        },
+        "add_flags": [
+          "via_informatico"
+        ],
+        "consecuencia": "Eliges una vida mirando pantallas. Al menos, pantallas bien pagadas.",
+        "encolar": [
+          {
+            "id": "bootcamp",
+            "en_anios": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      "derecha": {
+        "texto": "Apuntarte a Derecho",
+        "efectos": {
+          "vinculos": 10,
+          "cordura": -10
+        },
+        "add_flags": [
+          "via_funcionario"
+        ],
+        "consecuencia": "Te preparas para una vida de temarios, sellos y horario de mañana.",
+        "encolar": [
+          {
+            "id": "oposicion",
+            "en_anios": [
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "lote": 21
+    },
+    {
+      "id": "vocacion_verano",
+      "tipo": "ancla",
+      "anio": 16,
+      "grupo": "vocacion",
+      "nombre": "El Verano de los Dieciséis",
+      "texto": "Tus amigos se van al pueblo; tú tienes que decidir cómo ganar tus primeros euros antes de que acabe agosto.",
+      "izquierda": {
+        "texto": "Echar el verano en un bar",
+        "efectos": {
+          "dinero": 10,
+          "salud": -10
+        },
+        "add_flags": [
+          "via_hosteleria"
+        ],
+        "consecuencia": "Descubres que se te da bien la bandeja. Eso marca a cualquiera.",
+        "encolar": [
+          {
+            "id": "temporada_verano",
+            "en_anios": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "derecha": {
+        "texto": "Vender pulseras en la playa",
+        "efectos": {
+          "cordura": 10,
+          "salud": -10
+        },
+        "add_flags": [
+          "via_autonomo"
+        ],
+        "consecuencia": "Tu primer negocio propio. Sin jefe, sin horario y sin contrato, como el resto de tu vida.",
+        "encolar": [
+          {
+            "id": "alta_autonomo",
+            "en_anios": [
+              8,
+              9
+            ]
+          }
+        ]
+      },
+      "lote": 21
     }
   ]
 }

@@ -499,3 +499,19 @@ h2 { font-family: var(--serif); font-weight: normal; font-size: 1.6rem; margin: 
 .lista-mods li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-bottom: 1px solid #bfb29d; }
 .lista-mods b { font-size: 1.05rem; }
 .lista-mods span { font: 0.85rem/1.35 var(--sans); color: rgba(29, 26, 20, 0.75); }
+
+/* ---------- aviso de cambio de modificadores (sale del icono) ---------- */
+.mods-hueco { position: relative; justify-self: start; display: inline-flex; }
+.mods-aviso {
+  position: absolute; left: 6px; bottom: calc(100% + 2px); white-space: nowrap; pointer-events: none;
+  font: 600 0.68rem/1.2 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta);
+  animation: mods-sube 2.6s ease-out forwards;
+}
+@keyframes mods-sube {
+  0% { opacity: 0; transform: translateY(6px); }
+  12% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+.icono-btn.mods-btn.latido { color: var(--tinta); animation: mods-latido 0.6s ease-out 2; }
+@keyframes mods-latido { 50% { transform: scale(1.15); } }

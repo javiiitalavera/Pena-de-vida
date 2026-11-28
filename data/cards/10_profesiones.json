@@ -6,8 +6,8 @@
       "tipo": "etapa",
       "etapa": "18-29",
       "edad": [
-        24,
-        29
+        23,
+        27
       ],
       "nombre": "El Examen MIR",
       "personaje": "opositor_mir",
@@ -21,6 +21,12 @@
           "informatico",
           "autonomo",
           "oficinista"
+        ],
+        "prioridad_con_flags": [
+          "via_medicina"
+        ],
+        "requiere_flags": [
+          "via_medicina"
         ]
       },
       "izquierda": {
@@ -44,7 +50,10 @@
         "efectos": {
           "dinero": 15,
           "vinculos": -10
-        }
+        },
+        "remove_flags": [
+          "via_medicina"
+        ]
       },
       "lote": 4
     },
@@ -153,6 +162,9 @@
           "informatico",
           "autonomo",
           "oficinista"
+        ],
+        "prioridad_con_flags": [
+          "via_funcionario"
         ]
       },
       "izquierda": {
@@ -177,7 +189,10 @@
         "efectos": {
           "cordura": 10,
           "dinero": -10
-        }
+        },
+        "remove_flags": [
+          "via_funcionario"
+        ]
       },
       "lote": 4
     },
@@ -285,6 +300,9 @@
           "informatico",
           "autonomo",
           "oficinista"
+        ],
+        "prioridad_con_flags": [
+          "via_profesor"
         ]
       },
       "izquierda": {
@@ -307,7 +325,10 @@
         "efectos": {
           "cordura": 10,
           "dinero": -10
-        }
+        },
+        "remove_flags": [
+          "via_profesor"
+        ]
       },
       "lote": 4
     },
@@ -416,6 +437,9 @@
           "informatico",
           "autonomo",
           "oficinista"
+        ],
+        "prioridad_con_flags": [
+          "via_hosteleria"
         ]
       },
       "izquierda": {
@@ -437,7 +461,10 @@
         "efectos": {
           "dinero": -10,
           "cordura": 10
-        }
+        },
+        "remove_flags": [
+          "via_hosteleria"
+        ]
       },
       "lote": 4
     },
@@ -549,6 +576,9 @@
           "informatico",
           "autonomo",
           "oficinista"
+        ],
+        "prioridad_con_flags": [
+          "via_informatico"
         ]
       },
       "izquierda": {
@@ -571,7 +601,10 @@
         "efectos": {
           "cordura": 10,
           "dinero": -10
-        }
+        },
+        "remove_flags": [
+          "via_informatico"
+        ]
       },
       "lote": 4
     },

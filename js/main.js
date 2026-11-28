@@ -221,6 +221,10 @@ function mostrarCarta(carta) {
   $('carta-nombre').textContent = t(carta.nombre);
   // Pista del gesto solo en las primeras cartas de la primera partida.
   $('pista').hidden = !(progreso.partidas === 0 && partida.historial.length < 3);
+  // En ordenador, la pista explica el teclado; en móvil, el gesto.
+  $('pista').textContent = matchMedia('(hover: hover) and (pointer: fine)').matches
+    ? '← → para ver las opciones · repite la flecha para elegir'
+    : '← Desliza la carta para decidir →';
   $('carta-sello').hidden = !partida.invertida;
   $('carta-dorso').hidden = true;
   montarImagen($('carta-imagen'), datos.config, carta);
@@ -522,8 +526,34 @@ function modificadoresActuales() {
 }
 
 // El icono solo se ve si hay algo que mostrar; el hueco se mantiene para que nada se mueva.
+let modsAnteriores = null;
 function pintarModificadores() {
-  $('btn-mods').style.visibility = modificadoresActuales().length ? '' : 'hidden';
+  const actuales = modificadoresActuales();
+  $('btn-mods').style.visibility = actuales.length ? '' : 'hidden';
+  // Al cambiar algo («+ Médica», «− Ciudad»), una nota breve sale del icono.
+  const nombres = actuales.map((m) => m.nombre);
+  const clave = `${partida.historial.length}`;
+  if (modsAnteriores && modsAnteriores.partida === partida) {
+    const nuevos = nombres.filter((n) => !modsAnteriores.nombres.includes(n));
+    const idos = modsAnteriores.nombres.filter((n) => !nombres.includes(n));
+    const texto = [...nuevos.map((n) => `+ ${n}`), ...idos.map((n) => `− ${n}`)].join('  ');
+    if (texto) avisarModificador(texto);
+  }
+  modsAnteriores = { partida, nombres, clave };
+}
+
+function avisarModificador(texto) {
+  const el = $('mods-aviso');
+  el.hidden = true;
+  void el.offsetWidth;
+  el.textContent = texto;
+  el.hidden = false;
+  $('btn-mods').classList.add('latido');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => {
+    el.hidden = true;
+    $('btn-mods').classList.remove('latido');
+  }, 2600);
 }
 
 function abrirModificadores() {

@@ -190,7 +190,13 @@
           "hosteleria",
           "informatico",
           "autonomo",
-          "oficinista"
+          "oficinista",
+          "via_medicina",
+          "via_profesor",
+          "via_informatico",
+          "via_funcionario",
+          "via_hosteleria",
+          "via_autonomo"
         ]
       },
       "izquierda": {
@@ -395,7 +401,13 @@
           "hosteleria",
           "informatico",
           "autonomo",
-          "oficinista"
+          "oficinista",
+          "via_medicina",
+          "via_profesor",
+          "via_informatico",
+          "via_funcionario",
+          "via_hosteleria",
+          "via_autonomo"
         ]
       },
       "izquierda": {
@@ -564,6 +576,54 @@
         }
       },
       "lote": 15
+    },
+    {
+      "id": "selectividad_calculadora",
+      "tipo": "ancla",
+      "anio": 18,
+      "grupo": "selectividad",
+      "nombre": "El Examen de Selectividad",
+      "texto": "Examen de Matemáticas. Tu calculadora se queda sin pilas en el primer ejercicio y la del de al lado hace hasta gráficas.",
+      "izquierda": {
+        "texto": "Pedirle la calculadora",
+        "efectos": {
+          "dinero": 10,
+          "vinculos": -10
+        }
+      },
+      "derecha": {
+        "texto": "Hacer las cuentas a mano",
+        "efectos": {
+          "cordura": 10,
+          "dinero": -10
+        },
+        "hito_biografico": "Hizo la Selectividad de Matemáticas con lápiz y rencor."
+      },
+      "lote": 21
+    },
+    {
+      "id": "selectividad_verbena",
+      "tipo": "ancla",
+      "anio": 18,
+      "grupo": "selectividad",
+      "nombre": "El Examen de Selectividad",
+      "texto": "Es la noche antes del primer examen. Tus amigos te escriben desde la verbena del barrio: «una y nos vamos».",
+      "izquierda": {
+        "texto": "Ir a la verbena",
+        "efectos": {
+          "cordura": 10,
+          "salud": -10
+        },
+        "hito_biografico": "Hizo la Selectividad sin dormir y oliendo a verbena."
+      },
+      "derecha": {
+        "texto": "Repasar hasta las tres",
+        "efectos": {
+          "dinero": 10,
+          "cordura": -10
+        }
+      },
+      "lote": 21
     }
   ]
 }

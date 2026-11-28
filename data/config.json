@@ -52,6 +52,14 @@
     "lugar": [
       "pueblo",
       "ciudad"
+    ],
+    "vocacion": [
+      "via_medicina",
+      "via_profesor",
+      "via_informatico",
+      "via_funcionario",
+      "via_hosteleria",
+      "via_autonomo"
     ]
   },
   "efectos_flags": {

@@ -190,3 +190,7 @@ Los comodines están en `data/jokers.json` con cinco acciones: `descartar`, `inv
 ## Archivo y compartir
 
 Tocar las estadísticas de la portada abre el archivo: muertes por causa, lo que falta por desbloquear y las últimas 30 vidas. En la necrológica, «Compartir» genera una imagen PNG; en el móvil abre el menú de compartir y en el ordenador la descarga.
+
+## Vocación y profesiones
+
+A los 16 sale una de tres cartas de vocación (Medicina/Magisterio, Informática/Derecho, bar/negocio propio). La elegida marca un camino (`via_*`) y programa la carta de acceso a esa profesión unos años después (el MIR, la oposición, el máster…). Quien rechaza esa carta vuelve al camino general (Mercado Laboral, entrevistas). `condiciones.prioridad_con_flags` sube la prioridad de una carta si tienes alguno de esos estados.
