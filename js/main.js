@@ -50,6 +50,17 @@ function pintarPortada() {
   const img = new Image();
   img.alt = '';
   img.decoding = 'async';
+  // El marco toma el color del papel de la ilustración: si sobra alto, parece la misma hoja.
+  img.onload = () => {
+    try {
+      const c = document.createElement('canvas');
+      c.width = c.height = 1;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 8, 8, 1, 1, 0, 0, 1, 1);
+      const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+      marco.style.background = `rgb(${r}, ${g}, ${b})`;
+    } catch { /* sin color, se queda el de por defecto */ }
+  };
   img.src = datos.config.imagenes.cartas.replace('{id}', id);
   marco.replaceChildren(img);
 }
