@@ -348,10 +348,13 @@ export class Partida {
       const r = rangoCarta(c);
       if (r && r[1] >= y && r[0] <= etapa.hasta) k++;
     }
-    const deseadas = Math.min(k, restantes * this.config.cartas_por_anio);
+    // Hasta cierta edad (config.ritmo_juventud) se vive año a año: una carta por año.
+    const rj = this.config.ritmo_juventud;
+    const cpa = rj && y < rj.hasta ? rj.cartas_por_anio : this.config.cartas_por_anio;
+    const deseadas = Math.min(k, restantes * cpa);
     if (deseadas < 1) return restantes;
     // Con 1 carta por año (o menos), la edad avanza en años enteros: cada decisión es un año.
-    if (this.config.cartas_por_anio <= 1) {
+    if (cpa <= 1) {
       const paso = Math.max(1, Math.round(restantes / deseadas));
       // A partir de cierta edad (config.ritmo_vejez) cada carta cubre más años.
       const rv = this.config.ritmo_vejez;

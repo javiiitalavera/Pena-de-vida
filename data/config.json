@@ -29,6 +29,11 @@
   "valor_inicial": 50,
   "edad_final": 100,
   "cartas_por_anio": 0.5,
+  "ritmo_juventud": {
+    "_nota": "Hasta esta edad, una carta por año.",
+    "hasta": 24,
+    "cartas_por_anio": 1
+  },
   "ritmo_vejez": {
     "desde": 75,
     "anios": 3
