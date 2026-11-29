@@ -391,7 +391,7 @@ async function revelarNacimiento() {
   const rasgo = partida.rasgo ? aplicarGenero(partida.rasgo.nombre, partida.sexo) : '';
   const r = partida.rasgo;
   const detalle = r && r.id !== 'ciudadano_estandar' ? [r.ventaja, r.contrapartida].filter((x) => x && x !== 'Ninguna.').map((x) => aplicarGenero(x, partida.sexo)).join(' ') : '';
-  dorso.innerHTML = `<span class="dorso-nacimiento"><small>Naces. Te ha tocado</small><b>${partida.sexo === 'F' ? 'Mujer' : 'Hombre'}</b>${rasgo ? `<span>${escapar(rasgo)}</span>` : ''}${detalle ? `<em>${escapar(detalle)}</em>` : ''}${partida.comodin ? `<small>Comodín: ${escapar(partida.comodin.nombre)}</small>` : ''}</span>`;
+  dorso.innerHTML = `<span class="dorso-nacimiento"><small>Naces:</small><b>${partida.sexo === 'F' ? 'Mujer' : 'Hombre'}</b>${rasgo ? `<span>${escapar(rasgo)}</span>` : ''}${detalle ? `<em>${escapar(detalle)}</em>` : ''}${partida.comodin ? `<small>Comodín: ${escapar(partida.comodin.nombre)}</small>` : ''}</span>`;
   dorso.hidden = false;
   $('carta-texto').style.visibility = 'hidden';
   await esperarToque();
