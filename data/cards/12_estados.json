@@ -16,15 +16,15 @@
       "izquierda": {
         "texto": "Acabar el cigarro",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Tirarlo y dejarlo",
         "efectos": {
-          "salud": 5,
-          "cordura": -10
+          "salud": 8,
+          "cordura": -15
         },
         "remove_flags": [
           "fumador"
@@ -47,15 +47,15 @@
       "izquierda": {
         "texto": "Fumar uno con el café",
         "efectos": {
-          "salud": -10,
-          "cordura": 10
+          "salud": -15,
+          "cordura": 15
         }
       },
       "derecha": {
         "texto": "Pasarte al vapeador de fresa",
         "efectos": {
-          "salud": 5,
-          "dinero": -10
+          "salud": 8,
+          "dinero": -15
         },
         "hito_biografico": "Sustituyó el tabaco por vapor con olor a gominola a los 40."
       },
@@ -76,15 +76,15 @@
       "izquierda": {
         "texto": "«Solo los findes»",
         "efectos": {
-          "salud": -15,
-          "cordura": 10
+          "salud": -23,
+          "cordura": 15
         }
       },
       "derecha": {
         "texto": "Tirar el paquete",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         },
         "remove_flags": [
           "fumador"
@@ -111,8 +111,8 @@
       "izquierda": {
         "texto": "Casarte",
         "efectos": {
-          "dinero": -15,
-          "vinculos": 10
+          "dinero": -23,
+          "vinculos": 15
         },
         "consecuencia": "Ya estás casad{o/a}: ahora el aburrimiento es oficial ante notario.",
         "add_flags": [
@@ -125,8 +125,8 @@
       "derecha": {
         "texto": "«Institución burguesa»",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         },
         "consecuencia": "Sigues solter{o/a} y confirmas que la soledad sale bastante más barata.",
         "add_flags": [
@@ -150,15 +150,15 @@
       "izquierda": {
         "texto": "Comprar lámpara y comer allí",
         "efectos": {
-          "dinero": -10,
-          "cordura": 10
+          "dinero": -15,
+          "cordura": 15
         }
       },
       "derecha": {
         "texto": "Huir por la salida",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         }
       },
       "lote": 8
@@ -178,15 +178,15 @@
       "izquierda": {
         "texto": "Asentir con la boca llena",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Rebatirle con datos",
         "efectos": {
-          "cordura": 10,
-          "salud": -10
+          "cordura": 15,
+          "salud": -15
         }
       },
       "lote": 8
@@ -206,16 +206,16 @@
       "izquierda": {
         "texto": "Tomar una caña igualmente",
         "efectos": {
-          "vinculos": 10,
-          "dinero": -10
+          "vinculos": 15,
+          "dinero": -15
         },
         "hito_biografico": "Sobrevivió a una cita por internet tras su divorcio."
       },
       "derecha": {
         "texto": "Borrar perfil y adoptar gato",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         }
       },
       "lote": 8,
@@ -239,15 +239,15 @@
       "izquierda": {
         "texto": "Comprar muebles de verdad",
         "efectos": {
-          "dinero": -15,
-          "vinculos": 10
+          "dinero": -23,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Comer pasta fría de la olla",
         "efectos": {
-          "dinero": 5,
-          "salud": -10
+          "dinero": 8,
+          "salud": -15
         }
       },
       "lote": 8
@@ -268,8 +268,8 @@
       "izquierda": {
         "texto": "Tener un hijo",
         "efectos": {
-          "dinero": -15,
-          "vinculos": 10
+          "dinero": -23,
+          "vinculos": 15
         },
         "consecuencia": "Vas a tener un hijo y ya es demasiado tarde para arrepentirse.",
         "hito_biografico": "Tuvo descendencia por presión social.",
@@ -291,8 +291,8 @@
       "derecha": {
         "texto": "Dormir diez horas",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         }
       },
       "lote": 8,
@@ -316,15 +316,15 @@
       "izquierda": {
         "texto": "Grabarlo con orgullo",
         "efectos": {
-          "vinculos": 10,
-          "salud": -10
+          "vinculos": 15,
+          "salud": -15
         }
       },
       "derecha": {
         "texto": "Escaparte a por un carajillo",
         "efectos": {
-          "cordura": 10,
-          "dinero": -10
+          "cordura": 15,
+          "dinero": -15
         }
       },
       "lote": 8
@@ -344,15 +344,15 @@
       "izquierda": {
         "texto": "Darle 50 € para el finde",
         "efectos": {
-          "dinero": -10,
-          "vinculos": 10
+          "dinero": -15,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Dejarle la maleta en el portal",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -15
+          "dinero": 15,
+          "vinculos": -23
         },
         "hito_biografico": "Desahució a su propio hijo de 32 años."
       },
@@ -377,15 +377,15 @@
       "izquierda": {
         "texto": "Tirarte y rezar",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Fingir gastroenteritis",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         }
       },
       "lote": 8
@@ -405,15 +405,15 @@
       "izquierda": {
         "texto": "Quedarte hasta las diez",
         "efectos": {
-          "dinero": 10,
-          "cordura": -10
+          "dinero": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Fingir que ya saliste",
         "efectos": {
-          "cordura": 10,
-          "dinero": -10
+          "cordura": 15,
+          "dinero": -15
         }
       },
       "lote": 8
@@ -433,15 +433,15 @@
       "izquierda": {
         "texto": "Volver con la fotocopia",
         "efectos": {
-          "cordura": -10,
-          "dinero": 10
+          "cordura": -15,
+          "dinero": 15
         }
       },
       "derecha": {
         "texto": "Montar un espectáculo",
         "efectos": {
-          "cordura": 10,
-          "dinero": -10
+          "cordura": 15,
+          "dinero": -15
         },
         "hito_biografico": "Fue escoltad{o/a} por seguridad fuera de una oficina del SEPE."
       },
@@ -462,15 +462,15 @@
       "izquierda": {
         "texto": "Dormir con los ojos abiertos",
         "efectos": {
-          "dinero": 5,
-          "cordura": -10
+          "dinero": 8,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Hacer una mudanza en negro",
         "efectos": {
-          "dinero": 10,
-          "salud": -10
+          "dinero": 15,
+          "salud": -15
         },
         "remove_flags": [
           "desempleado"
@@ -505,8 +505,8 @@
       "izquierda": {
         "texto": "Darte de alta",
         "efectos": {
-          "cordura": 10,
-          "dinero": -15
+          "cordura": 15,
+          "dinero": -23
         },
         "consecuencia": "Ya eres autónom{o/a}: trabajas para ti, pero cobras después de Hacienda.",
         "hito_biografico": "Se hizo autónom{o/a} en España por voluntad propia.",
@@ -521,8 +521,8 @@
       "derecha": {
         "texto": "Aguantar un año más al jefe",
         "efectos": {
-          "dinero": 10,
-          "cordura": -10
+          "dinero": 15,
+          "cordura": -15
         },
         "remove_flags": [
           "via_autonomo"
@@ -545,15 +545,15 @@
       "izquierda": {
         "texto": "Comer arroz hasta noviembre",
         "efectos": {
-          "cordura": 10,
-          "salud": -10
+          "cordura": 15,
+          "salud": -15
         }
       },
       "derecha": {
         "texto": "Aplazar con intereses",
         "efectos": {
-          "dinero": 5,
-          "cordura": -10
+          "dinero": 8,
+          "cordura": -15
         }
       },
       "lote": 8
@@ -573,15 +573,15 @@
       "izquierda": {
         "texto": "Tomar ibuprofenos y trabajar",
         "efectos": {
-          "dinero": 10,
-          "salud": -15
+          "dinero": 15,
+          "salud": -23
         }
       },
       "derecha": {
         "texto": "Quedarte en cama y que arda todo",
         "efectos": {
-          "salud": 10,
-          "dinero": -10
+          "salud": 15,
+          "dinero": -15
         }
       },
       "lote": 8
@@ -601,15 +601,15 @@
       "izquierda": {
         "texto": "Apagar la calefacción",
         "efectos": {
-          "dinero": 10,
-          "salud": -10
+          "dinero": 15,
+          "salud": -15
         }
       },
       "derecha": {
         "texto": "Renegociar con seguro y alarma",
         "efectos": {
-          "dinero": 5,
-          "cordura": -15
+          "dinero": 8,
+          "cordura": -23
         }
       },
       "lote": 8
@@ -629,15 +629,15 @@
       "izquierda": {
         "texto": "Pagar callad{o/a}",
         "efectos": {
-          "dinero": -15,
-          "vinculos": 10
+          "dinero": -23,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Impugnar el acta",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -15
+          "dinero": 15,
+          "vinculos": -23
         },
         "hito_biografico": "Se convirtió en el vecino conflictivo de su comunidad."
       },
@@ -658,8 +658,8 @@
       "izquierda": {
         "texto": "Cargar el sofá",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         },
         "consecuencia": "Te llevas una hernia discal que te acompañará el resto de tu vida.",
         "add_flags": [
@@ -669,8 +669,8 @@
       "derecha": {
         "texto": "Fingir lumbago preventivo",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         }
       },
       "lote": 8
@@ -690,15 +690,15 @@
       "izquierda": {
         "texto": "Pagar un fisio privado",
         "efectos": {
-          "salud": 10,
-          "dinero": -10
+          "salud": 15,
+          "dinero": -15
         }
       },
       "derecha": {
         "texto": "Quedarte en el suelo",
         "efectos": {
-          "salud": -15,
-          "dinero": 5
+          "salud": -23,
+          "dinero": 8
         }
       },
       "lote": 8
@@ -718,16 +718,16 @@
       "izquierda": {
         "texto": "Comprar más, en rebajas",
         "efectos": {
-          "dinero": -15,
-          "cordura": 10
+          "dinero": -23,
+          "cordura": 15
         },
         "hito_biografico": "Promedió a la baja una estafa piramidal hasta la ruina."
       },
       "derecha": {
         "texto": "Asumir la pérdida",
         "efectos": {
-          "cordura": -10,
-          "dinero": 5
+          "cordura": -15,
+          "dinero": 8
         },
         "remove_flags": [
           "criptobro"
@@ -750,15 +750,15 @@
       "izquierda": {
         "texto": "Darle la chapa financiera",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Pedir otra copa y callar",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "lote": 8

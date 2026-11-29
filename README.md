@@ -145,8 +145,8 @@ Música («Vals de papel») y tres efectos (carta, comodín y final) en `assets/
 
 En `config.json → dificultad`:
 
-- `volatilidad` y `volatilidad_desde`: multiplica todos los efectos de las decisiones a partir de esa edad (ahora ×1,5 desde el año 0, para compensar que cada carta son dos años).
-- `castigo_edad`: a partir de `desde`, las pérdidas se multiplican por `mult` (ahora ×1,4 desde los 65: de viejo cada golpe pesa más).
+- `volatilidad` y `volatilidad_desde`: multiplica todos los efectos de las decisiones a partir de esa edad. En Normal es ×1: las cartas llevan ya sus números reales (lo habitual, ±15).
+- `castigo_edad` (opcional, ahora sin usar): a partir de `desde`, las pérdidas se multiplican por `mult`.
 - `vista_previa_barras`: con `false` no aparece ningún punto sobre las barras al arrastrar; solo se ve el texto de la opción.
 - `puntos_por_magnitud`: con `false`, los puntos de vista previa son todos del mismo tamaño; sabes qué barra cambia, pero no cuánto.
 
@@ -158,10 +158,10 @@ Además hay cuatro niveles, elegibles en Ajustes (`config.json → niveles_dific
 
 | Nivel | Puntos al arrastrar | Efectos | Sorpresas | Comodín |
 |---|---|---|---|---|
-| Fácil | sí, con tamaño según el efecto | ×1,5 | no | 3 usos |
-| Normal | no | ×1,5 | 25 % | 1 uso |
-| Difícil | no | ×1,85 (vejez ×1,5) | 50 % | no |
-| Modo dios | no, y barras ocultas | ×1,85 (vejez ×1,5) | 50 % | no |
+| Fácil | sí, con tamaño según el efecto | ×1 | no | 3 usos |
+| Normal | no | ×1 | 25 % | 1 uso |
+| Difícil | no | ×1,25 | 50 % | no |
+| Modo dios | no, y barras ocultas | ×1,25 | 50 % | no |
 
 Una partida guarda su nivel: si se cambia en Ajustes a mitad de una vida, vale para la siguiente.
 

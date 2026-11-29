@@ -11,15 +11,15 @@
       "izquierda": {
         "texto": "Pagar la urgencia",
         "efectos": {
-          "dinero": -15,
-          "cordura": -5
+          "dinero": -23,
+          "cordura": -8
         }
       },
       "derecha": {
         "texto": "Esperar al lunes helad{o/a}",
         "efectos": {
-          "dinero": -10,
-          "salud": -10
+          "dinero": -15,
+          "salud": -15
         }
       },
       "lote": 16
@@ -34,15 +34,15 @@
       "izquierda": {
         "texto": "Pagar pronto y callar",
         "efectos": {
-          "dinero": -10,
-          "cordura": -10
+          "dinero": -15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Pagar a un abogado",
         "efectos": {
-          "dinero": -15,
-          "cordura": 10
+          "dinero": -23,
+          "cordura": 15
         }
       },
       "lote": 16
@@ -61,15 +61,15 @@
       "izquierda": {
         "texto": "Ir empastillad{o/a}",
         "efectos": {
-          "salud": -15,
-          "dinero": 10
+          "salud": -23,
+          "dinero": 15
         }
       },
       "derecha": {
         "texto": "Quedarte en la cama",
         "efectos": {
-          "salud": -5,
-          "dinero": -10
+          "salud": -8,
+          "dinero": -15
         }
       },
       "lote": 16
@@ -84,15 +84,15 @@
       "izquierda": {
         "texto": "Beber agua y aguantar",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Arrasar la barra libre",
         "efectos": {
-          "salud": -15,
-          "cordura": 10
+          "salud": -23,
+          "cordura": 15
         }
       },
       "lote": 16
@@ -111,15 +111,15 @@
       "izquierda": {
         "texto": "Tragar con la subida",
         "efectos": {
-          "cordura": -10,
-          "dinero": -15
+          "cordura": -15,
+          "dinero": -23
         }
       },
       "derecha": {
         "texto": "Volver con tus padres",
         "efectos": {
-          "cordura": -15,
-          "dinero": 10
+          "cordura": -23,
+          "dinero": 15
         }
       },
       "lote": 16
@@ -134,15 +134,15 @@
       "izquierda": {
         "texto": "Ir con tus padres",
         "efectos": {
-          "vinculos": -10,
-          "dinero": 10
+          "vinculos": -15,
+          "dinero": 15
         }
       },
       "derecha": {
         "texto": "Ir con tu amigo",
         "efectos": {
-          "vinculos": -10,
-          "cordura": 10
+          "vinculos": -15,
+          "cordura": 15
         }
       },
       "lote": 16
@@ -157,15 +157,15 @@
       "izquierda": {
         "texto": "Pagar sin rechistar",
         "efectos": {
-          "vinculos": 15,
-          "dinero": -15
+          "vinculos": 23,
+          "dinero": -23
         }
       },
       "derecha": {
         "texto": "Ofrecerte a cocinar tú",
         "efectos": {
-          "vinculos": 10,
-          "salud": -10
+          "vinculos": 15,
+          "salud": -15
         }
       },
       "lote": 16
@@ -180,15 +180,15 @@
       "izquierda": {
         "texto": "Invitarle a café",
         "efectos": {
-          "vinculos": 15,
-          "cordura": -10
+          "vinculos": 23,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Comerte las croquetas",
         "efectos": {
-          "vinculos": 10,
-          "salud": -10
+          "vinculos": 15,
+          "salud": -15
         }
       },
       "lote": 16
@@ -203,15 +203,15 @@
       "izquierda": {
         "texto": "Cortar con un amigo",
         "efectos": {
-          "cordura": 15,
-          "vinculos": -15
+          "cordura": 23,
+          "vinculos": -23
         }
       },
       "derecha": {
         "texto": "Comprar la segunda parte",
         "efectos": {
-          "cordura": 10,
-          "dinero": -10
+          "cordura": 15,
+          "dinero": -15
         }
       },
       "lote": 16
@@ -226,15 +226,15 @@
       "izquierda": {
         "texto": "Pedir otro día libre",
         "efectos": {
-          "cordura": 15,
-          "dinero": -10
+          "cordura": 23,
+          "dinero": -15
         }
       },
       "derecha": {
         "texto": "Ignorar a tu familia",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -15
+          "cordura": 15,
+          "vinculos": -23
         }
       },
       "lote": 16
@@ -249,15 +249,15 @@
       "izquierda": {
         "texto": "Venderla hoy mismo",
         "efectos": {
-          "dinero": 15,
-          "cordura": -10
+          "dinero": 23,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Alquilársela a tu cuñado",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         }
       },
       "lote": 16
@@ -272,15 +272,15 @@
       "izquierda": {
         "texto": "Apuntarte a pilates",
         "efectos": {
-          "salud": 15,
-          "dinero": -15
+          "salud": 23,
+          "dinero": -23
         }
       },
       "derecha": {
         "texto": "Presumir en la cena",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         }
       },
       "lote": 16

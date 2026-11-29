@@ -255,13 +255,9 @@
     }
   },
   "dificultad": {
-    "_nota": "volatilidad: multiplica todos los efectos de las decisiones desde volatilidad_desde. castigo_edad: multiplica las pérdidas desde cierta edad. puntos_por_magnitud: false = todos los puntos de vista previa del mismo tamaño. vista_previa_barras: false = sin puntos sobre las barras al arrastrar.",
-    "volatilidad": 1.5,
+    "_nota": "volatilidad: multiplica todos los efectos de las decisiones desde volatilidad_desde (1 = los números de las cartas tal cual). puntos_por_magnitud: false = todos los puntos de vista previa del mismo tamaño. vista_previa_barras: false = sin puntos sobre las barras al arrastrar.",
+    "volatilidad": 1,
     "volatilidad_desde": 0,
-    "castigo_edad": {
-      "desde": 65,
-      "mult": 1.4
-    },
     "puntos_por_magnitud": false,
     "vista_previa_barras": false
   },
@@ -286,13 +282,9 @@
       },
       {
         "id": "dificil",
-        "cambios": "Todo pesa más y la vejez castiga más. Más sorpresas. Sin comodín.",
+        "cambios": "Todo pesa más. Más sorpresas. Sin comodín.",
         "nombre": "Difícil",
-        "volatilidad": 1.85,
-        "castigo_edad": {
-          "desde": 65,
-          "mult": 1.5
-        },
+        "volatilidad": 1.25,
         "sorpresas": 0.5,
         "comodines": 0
       },
@@ -300,11 +292,7 @@
         "id": "dios",
         "cambios": "Como Difícil, pero sin ver el nivel de las barras.",
         "nombre": "Modo dios",
-        "volatilidad": 1.85,
-        "castigo_edad": {
-          "desde": 65,
-          "mult": 1.5
-        },
+        "volatilidad": 1.25,
         "sorpresas": 0.5,
         "comodines": 0,
         "barras_ocultas": true

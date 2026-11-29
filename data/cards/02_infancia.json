@@ -9,8 +9,8 @@
       "izquierda": {
         "texto": "Esconderlo en el calcetín",
         "efectos": {
-          "dinero": 15,
-          "cordura": -10
+          "dinero": 23,
+          "cordura": -15
         },
         "add_flags": [
           "comulgado"
@@ -19,8 +19,8 @@
       "derecha": {
         "texto": "Que lo guarden tus padres",
         "efectos": {
-          "dinero": -5,
-          "vinculos": 10
+          "dinero": -8,
+          "vinculos": 15
         },
         "consecuencia": "Tus padres guardan el sobre en un cajón que nunca volverás a ver abierto.",
         "add_flags": [
@@ -52,14 +52,14 @@
       "izquierda": {
         "texto": "Subir la tarifa del diente",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "dinero": -10,
-            "cordura": -10
+            "dinero": -15,
+            "cordura": -15
           },
           "mensaje": "Tu padre negocia a la baja y te descuenta el IVA del diente."
         }
@@ -67,8 +67,8 @@
       "derecha": {
         "texto": "Montar un escándalo",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "lote": 1
@@ -84,21 +84,21 @@
       "izquierda": {
         "texto": "Beberlo",
         "efectos": {
-          "vinculos": 10,
-          "salud": -10
+          "vinculos": 15,
+          "salud": -15
         }
       },
       "derecha": {
         "texto": "Chivarte",
         "efectos": {
-          "salud": 10,
-          "vinculos": -15
+          "salud": 15,
+          "vinculos": -23
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "vinculos": -15,
-            "cordura": -10
+            "vinculos": -23,
+            "cordura": -15
           },
           "mensaje": "Tu madre no te cree. Tu tío te llama «chivat{o/a}» todas las Navidades hasta 2040."
         }
@@ -116,15 +116,15 @@
       "izquierda": {
         "texto": "Saltar el potro",
         "efectos": {
-          "salud": -15,
-          "vinculos": 10
+          "salud": -23,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Fingir un desmayo",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         }
       },
       "lote": 1
@@ -139,15 +139,15 @@
       "izquierda": {
         "texto": "Llorar en silencio",
         "efectos": {
-          "cordura": -10,
-          "vinculos": 5
+          "cordura": -15,
+          "vinculos": 8
         }
       },
       "derecha": {
         "texto": "Rajarle las ruedas de la bici",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         },
         "hito_biografico": "Inició su historial delictivo por despecho en primaria."
       },
@@ -163,21 +163,21 @@
       "izquierda": {
         "texto": "Dárselo y sobrevivir",
         "efectos": {
-          "salud": 5,
-          "cordura": -10
+          "salud": 8,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Escupir dentro del pan",
         "efectos": {
-          "salud": -10,
-          "cordura": 10
+          "salud": -15,
+          "cordura": 15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "cordura": -15,
-            "salud": -5
+            "cordura": -23,
+            "salud": -8
           },
           "mensaje": "Dice que así sabe mejor y te nombra su proveedor oficial."
         }
@@ -194,15 +194,15 @@
       "izquierda": {
         "texto": "Ponértelo",
         "efectos": {
-          "dinero": -15,
-          "salud": 10
+          "dinero": -23,
+          "salud": 15
         }
       },
       "derecha": {
         "texto": "Lucir sonrisa británica",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         }
       },
       "lote": 2
@@ -217,15 +217,15 @@
       "izquierda": {
         "texto": "Tirarlo al váter",
         "efectos": {
-          "cordura": 10,
-          "salud": -5
+          "cordura": 15,
+          "salud": -8
         }
       },
       "derecha": {
         "texto": "Comértelo llorando",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "lote": 12
@@ -240,22 +240,22 @@
       "izquierda": {
         "texto": "Decirlo en casa",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Rascarte en secreto",
         "efectos": {
-          "salud": -10,
-          "cordura": 10
+          "salud": -15,
+          "cordura": 15
         },
         "hito_biografico": "Fue {el/la} paciente cero de un brote de piojos en el colegio.",
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "cordura": -15,
-            "vinculos": -10
+            "cordura": -23,
+            "vinculos": -15
           },
           "mensaje": "Contagias a toda la casa y te rapan al uno."
         }
@@ -272,22 +272,22 @@
       "izquierda": {
         "texto": "Pedalear cuesta abajo",
         "efectos": {
-          "salud": -15,
-          "cordura": 10
+          "salud": -23,
+          "cordura": 15
         },
         "hito_biografico": "Aprendió a desconfiar de su familia gracias a una bicicleta sin ruedines."
       },
       "derecha": {
         "texto": "Frenar con las zapatillas nuevas",
         "efectos": {
-          "salud": 5,
-          "dinero": -10
+          "salud": 8,
+          "dinero": -15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "dinero": -10,
-            "vinculos": -10
+            "dinero": -15,
+            "vinculos": -15
           },
           "mensaje": "Las suelas se derriten. Tu madre lo cuenta en cada comida familiar."
         }
@@ -304,15 +304,15 @@
       "izquierda": {
         "texto": "Cederle la ventanilla",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Cambiarte de asiento",
         "efectos": {
-          "salud": 5,
-          "vinculos": -10
+          "salud": 8,
+          "vinculos": -15
         }
       },
       "lote": 12
@@ -327,15 +327,15 @@
       "izquierda": {
         "texto": "Dejarte meter el gol",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Tirarte a por el balón",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         }
       },
       "lote": 12
@@ -350,14 +350,14 @@
       "izquierda": {
         "texto": "Llevarlo puesto",
         "efectos": {
-          "salud": 15,
-          "vinculos": -10
+          "salud": 23,
+          "vinculos": -15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "salud": -10,
-            "vinculos": -10
+            "salud": -15,
+            "vinculos": -15
           },
           "mensaje": "Con el casco no ves nada. Te abres la barbilla con un bordillo."
         }
@@ -365,8 +365,8 @@
       "derecha": {
         "texto": "Esconderlo en un seto",
         "efectos": {
-          "salud": -5,
-          "vinculos": 10
+          "salud": -8,
+          "vinculos": 15
         }
       },
       "lote": 14
@@ -381,15 +381,15 @@
       "izquierda": {
         "texto": "Tragar cloro y nadar",
         "efectos": {
-          "salud": 15,
-          "cordura": -10
+          "salud": 23,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Fingir dolor de oído",
         "efectos": {
-          "salud": -5,
-          "cordura": 10
+          "salud": -8,
+          "cordura": 15
         }
       },
       "lote": 14
@@ -404,15 +404,15 @@
       "izquierda": {
         "texto": "Aguantar sudando",
         "efectos": {
-          "vinculos": 10,
-          "salud": -10
+          "vinculos": 15,
+          "salud": -15
         }
       },
       "derecha": {
         "texto": "Quitártela",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "lote": 14
@@ -427,21 +427,21 @@
       "izquierda": {
         "texto": "Tragártelo de golpe",
         "efectos": {
-          "salud": 15,
-          "cordura": -10
+          "salud": 23,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Escupirlo tras el sofá",
         "efectos": {
-          "salud": -10,
-          "cordura": 10
+          "salud": -15,
+          "cordura": 15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "salud": -10,
-            "vinculos": -10
+            "salud": -15,
+            "vinculos": -15
           },
           "mensaje": "El perro lo lame. Tú sigues tosiendo y el perro pasa a ser el favorito."
         }
@@ -457,21 +457,21 @@
       "izquierda": {
         "texto": "Soplar con toda tu alma",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Hacer como que tocas",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "cordura": -15,
-            "vinculos": -10
+            "cordura": -23,
+            "vinculos": -15
           },
           "mensaje": "Te saca a tocar sol{o/a} delante de toda la clase."
         }
@@ -487,15 +487,15 @@
       "izquierda": {
         "texto": "Ofrecerte de porter{o/a}",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Irte a leer a un banco",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         }
       },
       "lote": 17
@@ -509,15 +509,15 @@
       "izquierda": {
         "texto": "Falsificar la firma",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -5
+          "cordura": 15,
+          "vinculos": -8
         },
         "hito_biografico": "Falsificó su primera firma antes de saber dividir.",
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "cordura": -15,
-            "vinculos": -10
+            "cordura": -23,
+            "vinculos": -15
           },
           "mensaje": "Tu padre no firma a lápiz ni con faltas de ortografía. Castigad{o/a} un mes."
         }
@@ -525,8 +525,8 @@
       "derecha": {
         "texto": "Entregarla antes de cenar",
         "efectos": {
-          "cordura": -10,
-          "vinculos": 10
+          "cordura": -15,
+          "vinculos": 15
         }
       },
       "lote": 17
@@ -540,15 +540,15 @@
       "izquierda": {
         "texto": "Saludar muy fuerte",
         "efectos": {
-          "cordura": -10,
-          "vinculos": 10
+          "cordura": -15,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Cruzar de acera",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "lote": 17
@@ -562,15 +562,15 @@
       "izquierda": {
         "texto": "Gastarlo en chuches",
         "efectos": {
-          "salud": -10,
-          "cordura": 10
+          "salud": -15,
+          "cordura": 15
         }
       },
       "derecha": {
         "texto": "Meterlo en la hucha",
         "efectos": {
-          "dinero": 10,
-          "cordura": -10
+          "dinero": 15,
+          "cordura": -15
         }
       },
       "lote": 17
@@ -584,22 +584,22 @@
       "izquierda": {
         "texto": "Quedarte quiet{o/a}",
         "efectos": {
-          "dinero": 10,
-          "cordura": -10
+          "dinero": 15,
+          "cordura": -15
         },
         "hito_biografico": "Lució un corte de pelo casero en todas las fotos de Primaria."
       },
       "derecha": {
         "texto": "Mover la cabeza",
         "efectos": {
-          "salud": -10,
-          "cordura": 10
+          "salud": -15,
+          "cordura": 15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "dinero": -10,
-            "cordura": 15
+            "dinero": -15,
+            "cordura": 23
           },
           "mensaje": "Le da tanto miedo el estropicio que te lleva a una peluquería de verdad."
         }
@@ -615,14 +615,14 @@
       "izquierda": {
         "texto": "Tirar con decisión",
         "efectos": {
-          "vinculos": 10,
-          "salud": -5
+          "vinculos": 15,
+          "salud": -8
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "salud": -10,
-            "vinculos": -15
+            "salud": -15,
+            "vinculos": -23
           },
           "mensaje": "La vaca te da un coletazo en la cara. Hueles a estiércol todo el bus de vuelta."
         }
@@ -630,8 +630,8 @@
       "derecha": {
         "texto": "Mirar desde la valla",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "lote": 17
@@ -645,15 +645,15 @@
       "izquierda": {
         "texto": "Pisar su paraguas",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Cederle los caramelos",
         "efectos": {
-          "salud": 5,
-          "cordura": -10
+          "salud": 8,
+          "cordura": -15
         }
       },
       "lote": 18
@@ -667,15 +667,15 @@
       "izquierda": {
         "texto": "Morderte el carrillo",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Reírte a carcajadas",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -15
+          "cordura": 15,
+          "vinculos": -23
         },
         "hito_biografico": "Sufrió un ataque de risa en plena consagración y perdió el favor de su abuela."
       },
@@ -690,15 +690,15 @@
       "izquierda": {
         "texto": "Rascarte a escondidas",
         "efectos": {
-          "cordura": 10,
-          "salud": -10
+          "cordura": 15,
+          "salud": -15
         }
       },
       "derecha": {
         "texto": "Dormir con manoplas",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "lote": 18
@@ -712,14 +712,14 @@
       "izquierda": {
         "texto": "Rellenarlo a boleo",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "cordura": 15,
-            "vinculos": 10
+            "cordura": 23,
+            "vinculos": 15
           },
           "mensaje": "La profesora ni lo mira y te pone un sello de estrella."
         }
@@ -727,8 +727,8 @@
       "derecha": {
         "texto": "Hacerlo sin dormir",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         }
       },
       "lote": 18
@@ -742,15 +742,15 @@
       "izquierda": {
         "texto": "Fingir que juegas",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Desenchufar la consola",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "lote": 18
@@ -764,15 +764,15 @@
       "izquierda": {
         "texto": "Aguantar las ganas",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Amenazar con vomitar",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         }
       },
       "lote": 18
@@ -786,15 +786,15 @@
       "izquierda": {
         "texto": "Bailar como si nada",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Quedarte ties{o/a}",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "lote": 18
@@ -809,22 +809,22 @@
       "izquierda": {
         "texto": "Callar y exprimir la farsa",
         "efectos": {
-          "dinero": 10,
-          "cordura": -5
+          "dinero": 15,
+          "cordura": -8
         },
         "hito_biografico": "Fingió creer en los Reyes hasta los trece años por interés económico."
       },
       "derecha": {
         "texto": "Contárselo a tu clase",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -15
+          "cordura": 15,
+          "vinculos": -23
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "vinculos": -15,
-            "cordura": -10
+            "vinculos": -23,
+            "cordura": -15
           },
           "mensaje": "Tres madres llaman a la tuya llorando. Ese año te traen calcetines."
         }
@@ -840,15 +840,15 @@
       "izquierda": {
         "texto": "Tirarte de bomba",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Quedarte en la toalla",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         }
       },
       "lote": 18
@@ -862,16 +862,16 @@
       "izquierda": {
         "texto": "Sobrevivir sin ducharte",
         "efectos": {
-          "salud": -5,
-          "cordura": 10
+          "salud": -8,
+          "cordura": 15
         },
         "hito_biografico": "Pasó quince días de campamento con la misma camiseta puesta."
       },
       "derecha": {
         "texto": "Llamar llorando a casa",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         }
       },
       "lote": 18
@@ -884,8 +884,8 @@
       "izquierda": {
         "texto": "Esconderlo en el calcetín",
         "efectos": {
-          "dinero": 15,
-          "cordura": -10
+          "dinero": 23,
+          "cordura": -15
         },
         "add_flags": [
           "comulgado"
@@ -894,8 +894,8 @@
       "derecha": {
         "texto": "Dárselo a tu madre",
         "efectos": {
-          "dinero": -5,
-          "vinculos": 10
+          "dinero": -8,
+          "vinculos": 15
         },
         "add_flags": [
           "sobre_comunion",
@@ -924,8 +924,8 @@
       "izquierda": {
         "texto": "Reclamar el reloj",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         },
         "hito_biografico": "Interrumpió su propia sesión de fotos de Comunión para recuperar un reloj.",
         "add_flags": [
@@ -935,8 +935,8 @@
       "derecha": {
         "texto": "Sonreír a la cámara",
         "efectos": {
-          "vinculos": 10,
-          "dinero": -10
+          "vinculos": 15,
+          "dinero": -15
         },
         "add_flags": [
           "comulgado"

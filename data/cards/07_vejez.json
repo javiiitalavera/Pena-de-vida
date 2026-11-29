@@ -11,15 +11,15 @@
       "izquierda": {
         "texto": "Avisar a la enfermera",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Cogerle el cartón",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         }
       },
       "lote": 1
@@ -35,15 +35,15 @@
       "izquierda": {
         "texto": "Firmar por un abrazo",
         "efectos": {
-          "vinculos": 15,
-          "dinero": -15
+          "vinculos": 23,
+          "dinero": -23
         }
       },
       "derecha": {
         "texto": "Llamarle Stalin",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -15
+          "dinero": 15,
+          "vinculos": -23
         }
       },
       "lote": 1
@@ -58,22 +58,22 @@
       "izquierda": {
         "texto": "Seguir conduciendo",
         "efectos": {
-          "cordura": 10,
-          "salud": -15
+          "cordura": 15,
+          "salud": -23
         },
         "hito_biografico": "Condujo en dirección contraria por la A-1 sin inmutarse."
       },
       "derecha": {
         "texto": "Entregar las llaves",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "dinero": -10,
-            "vinculos": -10
+            "dinero": -15,
+            "vinculos": -15
           },
           "mensaje": "Tus sobrinos venden el coche al día siguiente y se reparten el dinero."
         }
@@ -90,14 +90,14 @@
       "izquierda": {
         "texto": "Tomártelas todas",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "salud": -10,
-            "cordura": -10
+            "salud": -15,
+            "cordura": -15
           },
           "mensaje": "La de la tensión y la del colesterol se llevan fatal. Dos días de mareo."
         }
@@ -105,8 +105,8 @@
       "derecha": {
         "texto": "Cambiarlas por vino",
         "efectos": {
-          "salud": -10,
-          "cordura": 10
+          "salud": -15,
+          "cordura": 15
         }
       },
       "lote": 2
@@ -121,21 +121,21 @@
       "izquierda": {
         "texto": "Enviar el dinero por si acaso",
         "efectos": {
-          "dinero": -15,
-          "cordura": 10
+          "dinero": -23,
+          "cordura": 15
         }
       },
       "derecha": {
         "texto": "Decirle que nunca te cayó bien",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "vinculos": -15,
-            "cordura": -10
+            "vinculos": -23,
+            "cordura": -15
           },
           "mensaje": "Era tu sobrina de verdad, con el móvil roto."
         }
@@ -152,21 +152,21 @@
       "izquierda": {
         "texto": "Hacerte amigo del cura",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Planear tu funeral, por venganza",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "dinero": -15,
-            "cordura": 10
+            "dinero": -23,
+            "cordura": 15
           },
           "mensaje": "La funeraria te cobra un «anticipo de exclusividad». Muy por adelantado."
         }
@@ -186,15 +186,15 @@
       "izquierda": {
         "texto": "Seguir gritando «¿QUÉ?»",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Comprarte el audífono",
         "efectos": {
-          "dinero": -15,
-          "salud": 10
+          "dinero": -23,
+          "salud": 15
         }
       },
       "lote": 3
@@ -215,15 +215,15 @@
       "izquierda": {
         "texto": "Poner todo a 90 grados",
         "efectos": {
-          "cordura": 10,
-          "dinero": -10
+          "cordura": 15,
+          "dinero": -15
         }
       },
       "derecha": {
         "texto": "Llamar a tu hija llorando",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "lote": 3
@@ -244,16 +244,16 @@
       "izquierda": {
         "texto": "Irte de bailes y cruceros",
         "efectos": {
-          "dinero": -15,
-          "cordura": 15
+          "dinero": -23,
+          "cordura": 23
         },
         "hito_biografico": "Vivió su mejor juventud entre los 75 y los 85 años."
       },
       "derecha": {
         "texto": "Ver telenovelas de luto",
         "efectos": {
-          "dinero": 10,
-          "cordura": -10
+          "dinero": 15,
+          "cordura": -15
         }
       },
       "lote": 3
@@ -271,15 +271,15 @@
       "izquierda": {
         "texto": "Ir pegada a la pared",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Fiarte de tus reflejos",
         "efectos": {
-          "salud": -15,
-          "cordura": 10
+          "salud": -23,
+          "cordura": 15
         }
       },
       "lote": 3
@@ -294,15 +294,15 @@
       "izquierda": {
         "texto": "Contarle tus cataratas",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Colarte por la edad",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "lote": 11
@@ -317,22 +317,22 @@
       "izquierda": {
         "texto": "Hacer una sentada en el banco",
         "efectos": {
-          "cordura": 10,
-          "salud": -10
+          "cordura": 15,
+          "salud": -15
         },
         "hito_biografico": "Protagonizó una sentada en un cajero automático contra la digitalización."
       },
       "derecha": {
         "texto": "Meter los ahorros al colchón",
         "efectos": {
-          "dinero": 10,
-          "cordura": -10
+          "dinero": 15,
+          "cordura": -15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "dinero": -15,
-            "cordura": -10
+            "dinero": -23,
+            "cordura": -15
           },
           "mensaje": "Tu sobrino lleva el colchón al punto limpio «porque ya tocaba»."
         }
@@ -349,15 +349,15 @@
       "izquierda": {
         "texto": "Opinar del cemento",
         "efectos": {
-          "cordura": 10,
-          "salud": -5
+          "cordura": 15,
+          "salud": -8
         }
       },
       "derecha": {
         "texto": "Seguir caminando",
         "efectos": {
-          "salud": 5,
-          "vinculos": -10
+          "salud": 8,
+          "vinculos": -15
         }
       },
       "lote": 11
@@ -372,14 +372,14 @@
       "izquierda": {
         "texto": "Seguir pagando",
         "efectos": {
-          "dinero": -10,
-          "cordura": 10
+          "dinero": -15,
+          "cordura": 15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "dinero": 20,
-            "cordura": 5
+            "dinero": 30,
+            "cordura": 8
           },
           "mensaje": "La aseguradora quiebra y te devuelve cuarenta años de cuotas. Sigues viv{o/a}, de momento."
         }
@@ -387,8 +387,8 @@
       "derecha": {
         "texto": "Cancelarlo y al contenedor",
         "efectos": {
-          "dinero": 15,
-          "vinculos": -10
+          "dinero": 23,
+          "vinculos": -15
         },
         "hito_biografico": "Canceló su seguro de decesos para fastidiar a sus herederos."
       },
@@ -404,15 +404,15 @@
       "izquierda": {
         "texto": "Apagar el móvil tres días",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Mandar un audio de 6 minutos",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "lote": 11
@@ -427,15 +427,15 @@
       "izquierda": {
         "texto": "Pasarte al pan con tomate",
         "efectos": {
-          "dinero": 10,
-          "salud": -10
+          "dinero": 15,
+          "salud": -15
         }
       },
       "derecha": {
         "texto": "Comprar aceite del bueno",
         "efectos": {
-          "dinero": -10,
-          "salud": 10
+          "dinero": -15,
+          "salud": 15
         }
       },
       "lote": 11
@@ -450,14 +450,14 @@
       "izquierda": {
         "texto": "Comerlo en el baño",
         "efectos": {
-          "salud": -10,
-          "cordura": 10
+          "salud": -15,
+          "cordura": 15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "salud": -10,
-            "vinculos": -10
+            "salud": -15,
+            "vinculos": -15
           },
           "mensaje": "Te pillan con la boca llena y la camisa manchada de pimentón."
         }
@@ -465,8 +465,8 @@
       "derecha": {
         "texto": "Cenar yogur desnatado",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "lote": 11
@@ -481,16 +481,16 @@
       "izquierda": {
         "texto": "Pelear por los langostinos",
         "efectos": {
-          "dinero": 10,
-          "salud": -10
+          "dinero": 15,
+          "salud": -15
         },
         "hito_biografico": "Inició una reyerta en un buffet libre por unos langostinos."
       },
       "derecha": {
         "texto": "Comer ensalada tibia",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "lote": 11
@@ -505,15 +505,15 @@
       "izquierda": {
         "texto": "Salir con los pies por delante",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Venderlo y repartir",
         "efectos": {
-          "dinero": -15,
-          "vinculos": 15
+          "dinero": -23,
+          "vinculos": 23
         }
       },
       "lote": 11
@@ -528,15 +528,15 @@
       "izquierda": {
         "texto": "Desayunar a las nueve",
         "efectos": {
-          "cordura": 10,
-          "salud": -5
+          "cordura": 15,
+          "salud": -8
         }
       },
       "derecha": {
         "texto": "Llamar en pánico",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "lote": 11
@@ -551,16 +551,16 @@
       "izquierda": {
         "texto": "Bailar y ligar",
         "efectos": {
-          "vinculos": 10,
-          "salud": -10
+          "vinculos": 15,
+          "salud": -15
         },
         "hito_biografico": "Tuvo un romance tempestuoso en el centro de mayores."
       },
       "derecha": {
         "texto": "Fingir un tirón",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         }
       },
       "lote": 11
@@ -575,15 +575,15 @@
       "izquierda": {
         "texto": "Reenviarla a todos",
         "efectos": {
-          "dinero": 5,
-          "vinculos": -10
+          "dinero": 8,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Ignorarla y vivir al límite",
         "efectos": {
-          "cordura": 10,
-          "dinero": -5
+          "cordura": 15,
+          "dinero": -8
         }
       },
       "lote": 11
@@ -598,14 +598,14 @@
       "izquierda": {
         "texto": "Subir por las escaleras",
         "efectos": {
-          "salud": -10,
-          "cordura": 10
+          "salud": -15,
+          "cordura": 15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "salud": -15,
-            "cordura": -5
+            "salud": -23,
+            "cordura": -8
           },
           "mensaje": "Al llegar al cuarto oyes el ascensor. Lo arreglaron mientras subías."
         }
@@ -613,8 +613,8 @@
       "derecha": {
         "texto": "Irte a un hotel",
         "efectos": {
-          "dinero": -15,
-          "salud": 10
+          "dinero": -23,
+          "salud": 15
         }
       },
       "lote": 11
@@ -629,15 +629,15 @@
       "izquierda": {
         "texto": "«No se lo digas a tus padres»",
         "efectos": {
-          "dinero": -10,
-          "vinculos": 10
+          "dinero": -15,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Darle 5 € y un sermón",
         "efectos": {
-          "dinero": 5,
-          "vinculos": -10
+          "dinero": 8,
+          "vinculos": -15
         }
       },
       "lote": 11
@@ -652,14 +652,14 @@
       "izquierda": {
         "texto": "Tirar con todas tus fuerzas",
         "efectos": {
-          "dinero": 5,
-          "salud": -10
+          "dinero": 8,
+          "salud": -15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "salud": 10,
-            "vinculos": 10
+            "salud": 15,
+            "vinculos": 15
           },
           "mensaje": "El otro jubilado se ríe, te invita a un carajillo y os hacéis inseparables."
         }
@@ -667,8 +667,8 @@
       "derecha": {
         "texto": "Soltar y maldecir",
         "efectos": {
-          "salud": 5,
-          "cordura": -10
+          "salud": 8,
+          "cordura": -15
         }
       },
       "lote": 11
@@ -683,15 +683,15 @@
       "izquierda": {
         "texto": "Hablar más alto",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Servirte otra copa de vino",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         }
       },
       "lote": 11
@@ -706,15 +706,15 @@
       "izquierda": {
         "texto": "Dar escobazos al techo",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Poner la misa a las siete",
         "efectos": {
-          "cordura": 5,
-          "salud": -10
+          "cordura": 8,
+          "salud": -15
         },
         "hito_biografico": "Libró una guerra acústica contra un estudiante universitario."
       },
@@ -730,15 +730,15 @@
       "izquierda": {
         "texto": "Coger un trozo de queso",
         "efectos": {
-          "cordura": 10,
-          "salud": -5
+          "cordura": 15,
+          "salud": -8
         }
       },
       "derecha": {
         "texto": "Fingir que paseabas",
         "efectos": {
-          "cordura": -10,
-          "vinculos": 5
+          "cordura": -15,
+          "vinculos": 8
         }
       },
       "lote": 11
@@ -753,15 +753,15 @@
       "izquierda": {
         "texto": "Ir y echar seis horas",
         "efectos": {
-          "vinculos": 10,
-          "salud": -10
+          "vinculos": 15,
+          "salud": -15
         }
       },
       "derecha": {
         "texto": "Quedarte con manta eléctrica",
         "efectos": {
-          "salud": 5,
-          "vinculos": -10
+          "salud": 8,
+          "vinculos": -15
         }
       },
       "lote": 11
@@ -776,15 +776,15 @@
       "izquierda": {
         "texto": "«Sin jamón, desenchufadme»",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Seguir viv{o/a} con batería",
         "efectos": {
-          "salud": 10,
-          "dinero": -10
+          "salud": 15,
+          "dinero": -15
         }
       },
       "lote": 11
@@ -805,15 +805,15 @@
       "izquierda": {
         "texto": "Arrastrarle a urgencias",
         "efectos": {
-          "dinero": -10,
-          "vinculos": 10
+          "dinero": -15,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Respetar su cabezonería",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         },
         "consecuencia": "Al final no eran cosas de la edad: te quedas viud{o/a} y con la casa vacía.",
         "hito_biografico": "Respetó la cabezonería médica de su pareja hasta las últimas consecuencias.",
@@ -836,15 +836,15 @@
       "izquierda": {
         "texto": "Pasear a las tres de la tarde",
         "efectos": {
-          "salud": -10,
-          "cordura": 10
+          "salud": -15,
+          "cordura": 15
         }
       },
       "derecha": {
         "texto": "Aire a tope y concursos",
         "efectos": {
-          "salud": 10,
-          "dinero": -10
+          "salud": 15,
+          "dinero": -15
         }
       },
       "lote": 13
@@ -859,15 +859,15 @@
       "izquierda": {
         "texto": "Sonreír con resignación",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Cambiarlo por whisky",
         "efectos": {
-          "salud": -10,
-          "cordura": 10
+          "salud": -15,
+          "cordura": 15
         },
         "hito_biografico": "Cambió unas zapatillas antideslizantes por whisky a los 85 años."
       },
@@ -888,15 +888,15 @@
       "izquierda": {
         "texto": "Subirla a escondidas",
         "efectos": {
-          "salud": 10,
-          "dinero": -10
+          "salud": 15,
+          "dinero": -15
         }
       },
       "derecha": {
         "texto": "Ponerte gorro y callar",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "lote": 15
@@ -916,15 +916,15 @@
       "izquierda": {
         "texto": "Pagar y posar",
         "efectos": {
-          "dinero": -15,
-          "vinculos": 10
+          "dinero": -23,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Pedir el dinero en un sobre",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         },
         "hito_biografico": "Cambió su fiesta de bodas de oro por dinero en efectivo."
       },
@@ -945,15 +945,15 @@
       "izquierda": {
         "texto": "Subir la radio",
         "efectos": {
-          "cordura": 10,
-          "salud": -10
+          "cordura": 15,
+          "salud": -15
         }
       },
       "derecha": {
         "texto": "Darle las llaves",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "lote": 15
@@ -973,15 +973,15 @@
       "izquierda": {
         "texto": "Esconder las pilas",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Ver la telenovela",
         "efectos": {
-          "vinculos": 10,
-          "salud": -10
+          "vinculos": 15,
+          "salud": -15
         }
       },
       "lote": 15

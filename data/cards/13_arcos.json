@@ -17,8 +17,8 @@
       "izquierda": {
         "texto": "Reclamarle los intereses",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         },
         "consecuencia": "Tu madre no dice nada, pero acaba de guardarte rencor para décadas.",
         "remove_flags": [
@@ -31,8 +31,8 @@
       "derecha": {
         "texto": "Dejarlo correr",
         "efectos": {
-          "dinero": -10,
-          "vinculos": 10
+          "dinero": -15,
+          "vinculos": 15
         },
         "remove_flags": [
           "sobre_comunion"
@@ -59,16 +59,16 @@
       "izquierda": {
         "texto": "Aceptar el juego de café",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         },
         "hito_biografico": "Heredó un juego de café en lugar del dinero de su comunión."
       },
       "derecha": {
         "texto": "Venderlo en su cara",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -15
+          "dinero": 15,
+          "vinculos": -23
         }
       },
       "lote": 16
@@ -83,8 +83,8 @@
       "izquierda": {
         "texto": "Beber a medias",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         },
         "consecuencia": "Os hacéis amigos para siempre, con todo lo que eso implica.",
         "add_flags": [
@@ -94,8 +94,8 @@
       "derecha": {
         "texto": "Chivarte a su padre",
         "efectos": {
-          "salud": 5,
-          "vinculos": -10
+          "salud": 8,
+          "vinculos": -15
         },
         "consecuencia": "Acabas de fabricarte un enemigo con muy buena memoria.",
         "add_flags": [
@@ -119,8 +119,8 @@
       "izquierda": {
         "texto": "Prestarle el dinero",
         "efectos": {
-          "dinero": -15,
-          "vinculos": 10
+          "dinero": -23,
+          "vinculos": 15
         },
         "consecuencia": "Ahora te debe dinero, que es la forma más rápida de no volver a verle.",
         "add_flags": [
@@ -130,8 +130,8 @@
       "derecha": {
         "texto": "Hacerte {el muerto/la muerta}",
         "efectos": {
-          "dinero": 5,
-          "vinculos": -10
+          "dinero": 8,
+          "vinculos": -15
         }
       },
       "lote": 16
@@ -151,15 +151,15 @@
       "izquierda": {
         "texto": "Pedir perdón por el 98",
         "efectos": {
-          "dinero": 5,
-          "cordura": -10
+          "dinero": 8,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Pagar en silencio",
         "efectos": {
-          "dinero": -15,
-          "cordura": 10
+          "dinero": -23,
+          "cordura": 15
         },
         "hito_biografico": "Pagó una inspección fiscal por una traición de instituto."
       },
@@ -180,16 +180,16 @@
       "izquierda": {
         "texto": "Rayarle el coche al irse",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         },
         "hito_biografico": "Se cobró una vieja deuda en la pintura de un coche de lujo."
       },
       "derecha": {
         "texto": "Pedirle que invite a café",
         "efectos": {
-          "dinero": 10,
-          "cordura": -10
+          "dinero": 15,
+          "cordura": -15
         }
       },
       "lote": 16
@@ -208,8 +208,8 @@
       "izquierda": {
         "texto": "Quedarte y sonreír",
         "efectos": {
-          "dinero": 10,
-          "salud": -10
+          "dinero": 15,
+          "salud": -15
         },
         "consecuencia": "Tu jefe entiende enseguida que contigo puede apretar sin consecuencias.",
         "add_flags": [
@@ -219,8 +219,8 @@
       "derecha": {
         "texto": "Irte a tu hora",
         "efectos": {
-          "salud": 10,
-          "dinero": -10
+          "salud": 15,
+          "dinero": -15
         },
         "consecuencia": "Tu jefe te apunta el nombre y no volverá a olvidarlo.",
         "add_flags": [
@@ -244,15 +244,15 @@
       "izquierda": {
         "texto": "Aplaudir con rabia",
         "efectos": {
-          "dinero": 10,
-          "cordura": -10
+          "dinero": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Tirarlo al urinario",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "lote": 16
@@ -272,16 +272,16 @@
       "izquierda": {
         "texto": "Contratarle de becario",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         },
         "hito_biografico": "Contrató a su primer jefe como becario veinte años después."
       },
       "derecha": {
         "texto": "«Ya le llamaremos»",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "lote": 16
@@ -300,16 +300,16 @@
       "izquierda": {
         "texto": "Enmarcar la última hoja",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         },
         "hito_biografico": "Enmarcó la libreta de agravios contables que su madre le dejó al morir."
       },
       "derecha": {
         "texto": "Romperla y pasar página",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "lote": 20
@@ -328,16 +328,16 @@
       "izquierda": {
         "texto": "Beberlas por nostalgia",
         "efectos": {
-          "vinculos": 10,
-          "salud": -10
+          "vinculos": 15,
+          "salud": -15
         },
         "hito_biografico": "Brindó con cerveza barata pasados los cincuenta por una gamberrada de instituto."
       },
       "derecha": {
         "texto": "Servirle agua y despedirle",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         }
       },
       "lote": 20
@@ -356,16 +356,16 @@
       "izquierda": {
         "texto": "Quedarte los cincuenta euros",
         "efectos": {
-          "dinero": 10,
-          "cordura": -10
+          "dinero": 15,
+          "cordura": -15
         },
         "hito_biografico": "Recuperó cincuenta euros de una deuda de tres mil en el tanatorio."
       },
       "derecha": {
         "texto": "Devolvérselo para flores",
         "efectos": {
-          "cordura": 10,
-          "dinero": -10
+          "cordura": 15,
+          "dinero": -15
         }
       },
       "lote": 20
@@ -384,16 +384,16 @@
       "izquierda": {
         "texto": "Impugnar cada acta",
         "efectos": {
-          "cordura": 10,
-          "salud": -10
+          "cordura": 15,
+          "salud": -15
         },
         "hito_biografico": "Mantuvo una guerra de juntas de vecinos por un chivatazo de adolescencia."
       },
       "derecha": {
         "texto": "Alquilar otra plaza fuera",
         "efectos": {
-          "dinero": -15,
-          "cordura": 10
+          "dinero": -23,
+          "cordura": 15
         }
       },
       "lote": 20,
@@ -416,16 +416,16 @@
       "izquierda": {
         "texto": "Sacarle el número sin hablar",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -15
+          "vinculos": 15,
+          "cordura": -23
         },
         "hito_biografico": "Siguió haciendo recados a su primer jefe incluso jubilado en el cardiólogo."
       },
       "derecha": {
         "texto": "Dejar caer su abrigo",
         "efectos": {
-          "cordura": 15,
-          "vinculos": -10
+          "cordura": 23,
+          "vinculos": -15
         },
         "hito_biografico": "Se rebeló contra su primer jefe cincuenta años demasiado tarde."
       },
@@ -445,16 +445,16 @@
       "izquierda": {
         "texto": "Adelantarle a paso ligero",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         },
         "hito_biografico": "Disfrutó hasta la vejez del rencor intacto de su primer jefe."
       },
       "derecha": {
         "texto": "Saludarle con educación",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "lote": 20
@@ -476,15 +476,15 @@
       "izquierda": {
         "texto": "Venderlos a un coleccionista",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Guardar el sobre de recuerdo",
         "efectos": {
-          "cordura": 10,
-          "dinero": -10
+          "cordura": 15,
+          "dinero": -15
         },
         "hito_biografico": "Recuperó el sobre de su Comunión cuando la moneda ya no valía nada."
       },

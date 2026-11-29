@@ -11,21 +11,21 @@
       "izquierda": {
         "texto": "Pedir cinco minutos más",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "¿Hay Wi-Fi allí?",
         "efectos": {
-          "salud": -10,
-          "cordura": 10
+          "salud": -15,
+          "cordura": 15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "salud": -15,
-            "cordura": -5
+            "salud": -23,
+            "cordura": -8
           },
           "mensaje": "Lo apunta en una libreta. Vuelve mañana con la contraseña."
         }
@@ -42,15 +42,15 @@
       "izquierda": {
         "texto": "«Aceite y no casarse»",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "«Rencor puro»",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         },
         "hito_biografico": "Atribuyó su longevidad al rencor en la prensa local."
       },
@@ -66,15 +66,15 @@
       "izquierda": {
         "texto": "Comértelo resignad{o/a}",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Tirar la bandeja al suelo",
         "efectos": {
-          "salud": -10,
-          "cordura": 10
+          "salud": -15,
+          "cordura": 15
         }
       },
       "lote": 2
@@ -89,21 +89,21 @@
       "izquierda": {
         "texto": "«Solo quería hablar»",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Hacerte {el muerto/la muerta}",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "dinero": -10,
-            "vinculos": -10
+            "dinero": -15,
+            "vinculos": -15
           },
           "mensaje": "Mandan una ambulancia, un cura y a tu sobrina con una cinta métrica."
         }
@@ -120,15 +120,15 @@
       "izquierda": {
         "texto": "Pescarla con el cucharón",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         },
         "hito_biografico": "Recuperó su dentadura de una sopera delante de toda su familia.",
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "vinculos": -15,
-            "cordura": -5
+            "vinculos": -23,
+            "cordura": -8
           },
           "mensaje": "Sale con un mejillón enganchado. El camarero lo graba."
         }
@@ -136,8 +136,8 @@
       "derecha": {
         "texto": "Fingir que no es tuya",
         "efectos": {
-          "vinculos": 10,
-          "salud": -10
+          "vinculos": 15,
+          "salud": -15
         }
       },
       "lote": 7
@@ -152,16 +152,16 @@
       "izquierda": {
         "texto": "Hacer una peineta a cámara",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         },
         "hito_biografico": "Se hizo viral a los noventa haciendo una peineta a su bisnieto."
       },
       "derecha": {
         "texto": "Sonreír sin entender",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "lote": 7
@@ -176,15 +176,15 @@
       "izquierda": {
         "texto": "Despertar gritando",
         "efectos": {
-          "cordura": 10,
-          "salud": -10
+          "cordura": 15,
+          "salud": -15
         }
       },
       "derecha": {
         "texto": "Seguir escuchando",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         }
       },
       "lote": 7
@@ -199,15 +199,15 @@
       "izquierda": {
         "texto": "Llevarte los ahorros al ataúd",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Confesarte, por si acaso",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "lote": 7
@@ -222,15 +222,15 @@
       "izquierda": {
         "texto": "Quitar el freno",
         "efectos": {
-          "salud": -15,
-          "cordura": 10
+          "salud": -23,
+          "cordura": 15
         }
       },
       "derecha": {
         "texto": "Conformarte con merluza hervida",
         "efectos": {
-          "salud": 5,
-          "cordura": -10
+          "salud": 8,
+          "cordura": -15
         }
       },
       "lote": 7
@@ -245,15 +245,15 @@
       "izquierda": {
         "texto": "Aporrear el mando",
         "efectos": {
-          "cordura": 10,
-          "dinero": -5
+          "cordura": 15,
+          "dinero": -8
         }
       },
       "derecha": {
         "texto": "Fingir que sabes alemán",
         "efectos": {
-          "salud": 5,
-          "cordura": -10
+          "salud": 8,
+          "cordura": -15
         }
       },
       "lote": 7
@@ -268,15 +268,15 @@
       "izquierda": {
         "texto": "¿Y usted cuántos tiene?",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Pedir más pastillas para dormir",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "lote": 7
@@ -291,15 +291,15 @@
       "izquierda": {
         "texto": "Soplar y escupir",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Pedir coñac en vez de tarta",
         "efectos": {
-          "salud": -10,
-          "cordura": 10
+          "salud": -15,
+          "cordura": 15
         }
       },
       "lote": 7
@@ -314,15 +314,15 @@
       "izquierda": {
         "texto": "«Lo he donado a una ONG»",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -15
+          "cordura": 15,
+          "vinculos": -23
         }
       },
       "derecha": {
         "texto": "Subastárselo a las dos",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         }
       },
       "lote": 7
@@ -337,15 +337,15 @@
       "izquierda": {
         "texto": "Llamar a la tele",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Salir sin paraguas",
         "efectos": {
-          "salud": -10,
-          "cordura": 5
+          "salud": -15,
+          "cordura": 8
         }
       },
       "lote": 7
@@ -360,15 +360,15 @@
       "izquierda": {
         "texto": "Ponerte tres batas y gorro",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Enchufar el brasero antiguo",
         "efectos": {
-          "salud": -15,
-          "cordura": 10
+          "salud": -23,
+          "cordura": 15
         },
         "hito_biografico": "Hizo saltar los plomos de toda una residencia con un brasero ilegal."
       },

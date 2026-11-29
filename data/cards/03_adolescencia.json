@@ -11,15 +11,15 @@
       "izquierda": {
         "texto": "Beberla con él",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Quedarte en casa",
         "efectos": {
-          "salud": 5,
-          "vinculos": -10
+          "salud": 8,
+          "vinculos": -15
         }
       },
       "lote": 1
@@ -35,21 +35,21 @@
       "izquierda": {
         "texto": "Estudiar por vocación",
         "efectos": {
-          "cordura": 10,
-          "dinero": -15
+          "cordura": 15,
+          "dinero": -23
         }
       },
       "derecha": {
         "texto": "Estudiar algo que pague",
         "efectos": {
-          "dinero": 10,
-          "cordura": -15
+          "dinero": 15,
+          "cordura": -23
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "dinero": -10,
-            "cordura": -15
+            "dinero": -15,
+            "cordura": -23
           },
           "mensaje": "La carrera que paga desaparece el año que terminas. La sustituye un programa."
         }
@@ -69,15 +69,15 @@
       "izquierda": {
         "texto": "Correr el test de Cooper",
         "efectos": {
-          "salud": -15,
-          "vinculos": 10
+          "salud": -23,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Fingir una apendicitis",
         "efectos": {
-          "salud": 10,
-          "dinero": -10
+          "salud": 15,
+          "dinero": -15
         }
       },
       "lote": 2
@@ -95,15 +95,15 @@
       "izquierda": {
         "texto": "Salir en toalla, digno",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Encerrarte hasta el cierre",
         "efectos": {
-          "vinculos": 10,
-          "salud": -10
+          "vinculos": 15,
+          "salud": -15
         }
       },
       "lote": 2
@@ -118,15 +118,15 @@
       "izquierda": {
         "texto": "Escribir poesía oscura",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Fumar para ser interesante",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         },
         "consecuencia": "Toses en el primer cigarro, pero ya tienes algo que hacer para los próximos treinta años.",
         "add_flags": [
@@ -145,15 +145,15 @@
       "izquierda": {
         "texto": "Copiar sin pudor",
         "efectos": {
-          "dinero": 10,
-          "cordura": -10
+          "dinero": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Dejarlo en blanco",
         "efectos": {
-          "dinero": -15,
-          "cordura": 10
+          "dinero": -23,
+          "cordura": 15
         },
         "hito_biografico": "Entregó la Selectividad en blanco por principios."
       },
@@ -173,15 +173,15 @@
       "izquierda": {
         "texto": "Salir encorvado",
         "efectos": {
-          "cordura": -10,
-          "vinculos": 10
+          "cordura": -15,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Negarte y comerte el parte",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "lote": 3
@@ -199,15 +199,15 @@
       "izquierda": {
         "texto": "Aguantar en silencio",
         "efectos": {
-          "cordura": -10,
-          "vinculos": 10
+          "cordura": -15,
+          "vinculos": 15
         }
       },
       "derecha": {
         "texto": "Arrancarlo en el baño",
         "efectos": {
-          "salud": 10,
-          "vinculos": -10
+          "salud": 15,
+          "vinculos": -15
         }
       },
       "lote": 3
@@ -222,14 +222,14 @@
       "izquierda": {
         "texto": "Explotarlo con las uñas",
         "efectos": {
-          "salud": -10,
-          "dinero": 10
+          "salud": -15,
+          "dinero": 15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "cordura": -15,
-            "vinculos": -5
+            "cordura": -23,
+            "vinculos": -8
           },
           "mensaje": "La cicatriz sale en la orla. La orla, en el pasillo de tu abuela treinta años."
         }
@@ -237,8 +237,8 @@
       "derecha": {
         "texto": "Comprar crema de 45 €",
         "efectos": {
-          "dinero": -15,
-          "salud": 10
+          "dinero": -23,
+          "salud": 15
         }
       },
       "lote": 12
@@ -253,22 +253,22 @@
       "izquierda": {
         "texto": "Correr entre los setos",
         "efectos": {
-          "cordura": 10,
-          "salud": -10
+          "cordura": 15,
+          "salud": -15
         }
       },
       "derecha": {
         "texto": "Quedarte quiet{o/a}",
         "efectos": {
-          "dinero": -15,
-          "salud": 5
+          "dinero": -23,
+          "salud": 8
         },
         "hito_biografico": "Recibió su primera sanción administrativa por beber vino de un euro.",
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "dinero": 5,
-            "vinculos": 10
+            "dinero": 8,
+            "vinculos": 15
           },
           "mensaje": "El policía es tu primo. Te lleva a casa y te paga el kebab."
         }
@@ -285,15 +285,15 @@
       "izquierda": {
         "texto": "Comer tu menú de hospital",
         "efectos": {
-          "salud": 15,
-          "vinculos": -10
+          "salud": 23,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Cambiarlo por un bollo",
         "efectos": {
-          "salud": -10,
-          "vinculos": 10
+          "salud": -15,
+          "vinculos": 15
         }
       },
       "lote": 14
@@ -308,14 +308,14 @@
       "izquierda": {
         "texto": "Dormir como un{/a} jubilad{o/a}",
         "efectos": {
-          "salud": 15,
-          "vinculos": -10
+          "salud": 23,
+          "vinculos": -15
         },
         "sorpresa": {
           "probabilidad": 0.25,
           "efectos": {
-            "salud": 10,
-            "cordura": -15
+            "salud": 15,
+            "cordura": -23
           },
           "mensaje": "Sueñas con el examen y lo suspendes. Luego lo suspendes despiert{o/a}."
         }
@@ -323,8 +323,8 @@
       "derecha": {
         "texto": "Insultar a desconocidos",
         "efectos": {
-          "cordura": 10,
-          "salud": -10
+          "cordura": 15,
+          "salud": -15
         }
       },
       "lote": 14
@@ -339,8 +339,8 @@
       "izquierda": {
         "texto": "Ir a por Medicina",
         "efectos": {
-          "dinero": 10,
-          "salud": -10
+          "dinero": 15,
+          "salud": -15
         },
         "add_flags": [
           "via_medicina"
@@ -359,8 +359,8 @@
       "derecha": {
         "texto": "Hacer Magisterio",
         "efectos": {
-          "salud": 10,
-          "dinero": -10
+          "salud": 15,
+          "dinero": -15
         },
         "add_flags": [
           "via_profesor"
@@ -388,8 +388,8 @@
       "izquierda": {
         "texto": "Apuntarte a Informática",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         },
         "add_flags": [
           "via_informatico"
@@ -408,8 +408,8 @@
       "derecha": {
         "texto": "Apuntarte a Derecho",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         },
         "add_flags": [
           "via_funcionario"
@@ -437,8 +437,8 @@
       "izquierda": {
         "texto": "Echar el verano en un bar",
         "efectos": {
-          "dinero": 10,
-          "salud": -10
+          "dinero": 15,
+          "salud": -15
         },
         "add_flags": [
           "via_hosteleria"
@@ -457,8 +457,8 @@
       "derecha": {
         "texto": "Vender pulseras en la playa",
         "efectos": {
-          "cordura": 10,
-          "salud": -10
+          "cordura": 15,
+          "salud": -15
         },
         "add_flags": [
           "via_autonomo"

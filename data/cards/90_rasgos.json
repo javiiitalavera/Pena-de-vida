@@ -17,15 +17,15 @@
       "izquierda": {
         "texto": "Pedir también la gasolina",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "«Soy un{/a} privilegiad{o/a}»",
         "efectos": {
-          "vinculos": 10,
-          "dinero": -10
+          "vinculos": 15,
+          "dinero": -15
         }
       },
       "lote": 2
@@ -45,16 +45,16 @@
       "izquierda": {
         "texto": "Sabotear su informe",
         "efectos": {
-          "dinero": 15,
-          "vinculos": -10
+          "dinero": 23,
+          "vinculos": -15
         },
         "hito_biografico": "Ascendió a director hundiendo la salud mental de un compañero."
       },
       "derecha": {
         "texto": "Probar la empatía",
         "efectos": {
-          "dinero": -10,
-          "vinculos": 10
+          "dinero": -15,
+          "vinculos": 15
         }
       },
       "lote": 2
@@ -74,15 +74,15 @@
       "izquierda": {
         "texto": "Aprobar sin abrir un libro",
         "efectos": {
-          "dinero": 10,
-          "vinculos": -10
+          "dinero": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Repetir por dignidad",
         "efectos": {
-          "cordura": -10,
-          "vinculos": 10
+          "cordura": -15,
+          "vinculos": 15
         }
       },
       "lote": 5
@@ -106,16 +106,16 @@
       "izquierda": {
         "texto": "Volver con rastas",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         },
         "hito_biografico": "Se encontró a sí mismo en Australia con la Visa de su madre."
       },
       "derecha": {
         "texto": "Aceptar la vicepresidencia",
         "efectos": {
-          "dinero": 15,
-          "cordura": -10
+          "dinero": 23,
+          "cordura": -15
         }
       },
       "lote": 5
@@ -135,16 +135,16 @@
       "izquierda": {
         "texto": "«¿Sabe quién es mi padre?»",
         "efectos": {
-          "dinero": -15,
-          "cordura": 10
+          "dinero": -23,
+          "cordura": 15
         },
         "hito_biografico": "Preguntó a la Guardia Civil si sabían quién era su padre."
       },
       "derecha": {
         "texto": "Pagar con una sonrisa",
         "efectos": {
-          "vinculos": 10,
-          "dinero": -10
+          "vinculos": 15,
+          "dinero": -15
         }
       },
       "lote": 5
@@ -164,15 +164,15 @@
       "izquierda": {
         "texto": "Montar sociedad en Luxemburgo",
         "efectos": {
-          "dinero": 15,
-          "vinculos": -10
+          "dinero": 23,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Pagar llorando en tu deportivo",
         "efectos": {
-          "dinero": -15,
-          "vinculos": 10
+          "dinero": -23,
+          "vinculos": 15
         }
       },
       "lote": 5
@@ -192,15 +192,15 @@
       "izquierda": {
         "texto": "¿Va a la orgánica?",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Fingir dos lágrimas",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "lote": 5
@@ -220,15 +220,15 @@
       "izquierda": {
         "texto": "¿Llaves hoy o mañana?",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Soltar frase de serie triste",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "lote": 5
@@ -248,16 +248,16 @@
       "izquierda": {
         "texto": "Pedir su despacho",
         "efectos": {
-          "dinero": 15,
-          "vinculos": -15
+          "dinero": 23,
+          "vinculos": -23
         },
         "hito_biografico": "Solicitó el despacho de un compañero mientras este iba en ambulancia."
       },
       "derecha": {
         "texto": "Llevarle bombones al hospital",
         "efectos": {
-          "vinculos": 10,
-          "dinero": -10
+          "vinculos": 15,
+          "dinero": -15
         }
       },
       "lote": 5
@@ -277,16 +277,16 @@
       "izquierda": {
         "texto": "Dejar todo a las palomas",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -15
+          "cordura": 15,
+          "vinculos": -23
         },
         "hito_biografico": "Desheredó a toda su familia por pura diversión."
       },
       "derecha": {
         "texto": "Prometer la casa a tres",
         "efectos": {
-          "vinculos": 10,
-          "dinero": -10
+          "vinculos": 15,
+          "dinero": -15
         }
       },
       "lote": 5
@@ -306,16 +306,16 @@
       "izquierda": {
         "texto": "Quitar lo verde y comer",
         "efectos": {
-          "dinero": 5,
-          "salud": -10
+          "dinero": 8,
+          "salud": -15
         },
         "hito_biografico": "Sobrevivió a un lácteo con ecosistema propio."
       },
       "derecha": {
         "texto": "Tirarlo por cobarde",
         "efectos": {
-          "dinero": -5,
-          "salud": 5
+          "dinero": -8,
+          "salud": 8
         }
       },
       "lote": 5
@@ -335,15 +335,15 @@
       "izquierda": {
         "texto": "Correr 10 km",
         "efectos": {
-          "salud": 10,
-          "cordura": -10
+          "salud": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Desayunar kebab frío",
         "efectos": {
-          "cordura": 10,
-          "salud": -10
+          "cordura": 15,
+          "salud": -15
         }
       },
       "lote": 5
@@ -363,15 +363,15 @@
       "izquierda": {
         "texto": "Ponerte hielo y seguir",
         "efectos": {
-          "dinero": 5,
-          "salud": -10
+          "dinero": 8,
+          "salud": -15
         }
       },
       "derecha": {
         "texto": "Ir a urgencias",
         "efectos": {
-          "salud": 10,
-          "dinero": -10
+          "salud": 15,
+          "dinero": -15
         }
       },
       "lote": 5
@@ -391,16 +391,16 @@
       "izquierda": {
         "texto": "Vender tu sangre",
         "efectos": {
-          "dinero": 10,
-          "salud": -10
+          "dinero": 15,
+          "salud": -15
         },
         "hito_biografico": "Su sistema inmune fue estudiado sin éxito por epidemiólogos."
       },
       "derecha": {
         "texto": "Fingir síntomas",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "lote": 5
@@ -420,15 +420,15 @@
       "izquierda": {
         "texto": "Pedir que lo revise",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         }
       },
       "derecha": {
         "texto": "Callar y temer",
         "efectos": {
-          "dinero": 5,
-          "cordura": -10
+          "dinero": 8,
+          "cordura": -15
         }
       },
       "lote": 5
@@ -448,15 +448,15 @@
       "izquierda": {
         "texto": "Soltar una frase vacía",
         "efectos": {
-          "dinero": 10,
-          "cordura": -10
+          "dinero": 15,
+          "cordura": -15
         }
       },
       "derecha": {
         "texto": "Admitir que no entiendes",
         "efectos": {
-          "dinero": -10,
-          "cordura": 10
+          "dinero": -15,
+          "cordura": 15
         }
       },
       "lote": 5
@@ -476,15 +476,15 @@
       "izquierda": {
         "texto": "«Fue suerte»",
         "efectos": {
-          "cordura": 10,
-          "dinero": -10
+          "cordura": 15,
+          "dinero": -15
         }
       },
       "derecha": {
         "texto": "Trabajar el doble, por culpa",
         "efectos": {
-          "dinero": 10,
-          "salud": -10
+          "dinero": 15,
+          "salud": -15
         }
       },
       "lote": 5
@@ -504,16 +504,16 @@
       "izquierda": {
         "texto": "Confesar que improvisas",
         "efectos": {
-          "cordura": 10,
-          "vinculos": -10
+          "cordura": 15,
+          "vinculos": -15
         },
         "hito_biografico": "Confesó ser un fraude al recoger un premio a su trayectoria."
       },
       "derecha": {
         "texto": "Sonreír con tensión",
         "efectos": {
-          "vinculos": 10,
-          "cordura": -10
+          "vinculos": 15,
+          "cordura": -15
         }
       },
       "lote": 5,

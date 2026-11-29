@@ -30,7 +30,7 @@ p=new Partida(datos,{sexo:'M',rasgoId:'psicopata_funcional'}); e=p.calcularEfect
 e=p.calcularEfectos({vinculos:10}); assert(e.vinculos===8,'psicópata sube vínculos x0.75 (7.5→8)');
 p=new Partida(datos,{sexo:'M',rasgoId:'sindrome_del_impostor'}); p.avanzarHasta(11); assert(p.pilares.cordura===40,'impostor −5 a los 5 y 10: '+p.pilares.cordura);
 // comodines
-p=new Partida(datos,{sexo:'M',comodinId:'segunda_opinion'}); p.carta=p.porId.get('obstetra'); p.usarComodin(); assert(JSON.stringify(p.vistaPrevia('izquierda'))==='{"salud":-10,"vinculos":10}','segunda opinión invierte');
+p=new Partida(datos,{sexo:'M',comodinId:'segunda_opinion'}); p.carta=p.porId.get('obstetra'); p.usarComodin(); assert(JSON.stringify(p.vistaPrevia('izquierda'))==='{"salud":-15,"vinculos":15}','segunda opinión invierte');
 p=new Partida(datos,{sexo:'M',comodinId:'orfidal'}); p.siguienteCarta(); p.pilares.cordura=20; p.usarComodin(); p.elegir('izquierda'); assert(p.pilares.cordura===50,'orfidal congela'); p.avanzarHasta(6); assert(!p.congelado,'orfidal caduca');
 p=new Partida(datos,{sexo:'M',comodinId:'bomba_humo'}); const c1=p.siguienteCarta(); p.usarComodin(); assert(p.pilares.salud===50 && p.siguienteCarta().id!==c1.id,'bomba de humo descarta');
 p=new Partida(datos,{sexo:'M',comodinId:'llamar_contacto'}); p.siguienteCarta(); p.pilares.salud=12; p.pilares.dinero=70; p.usarComodin(); assert(p.pilares.salud===37&&p.pilares.dinero===70,'contacto: la barra más extrema vuelve 25 hacia el centro');
@@ -101,10 +101,10 @@ assert(datos.cartas.find(c=>c.id==='curso_inem').etapa==='18-49','curso del INEM
 { const g=datos.cartas.find(c=>c.id==='gimnasio');
   const a=new Partida(datos,{sexo:'M',rng:()=>0}); a.carta=g; const ra=a.elegir('izquierda');
   const b=new Partida(datos,{sexo:'M',rng:()=>0.99}); b.carta=g; const rb=b.elegir('izquierda');
-  assert(ra.sorpresa?.includes('tirón') && a.pilares.salud===40 && !rb.sorpresa && b.pilares.salud===60,'sorpresa del gimnasio'); }
+  assert(ra.sorpresa?.includes('tirón') && a.pilares.salud===35 && !rb.sorpresa && b.pilares.salud===65,'sorpresa del gimnasio'); }
 // sorpresa en una opción derecha
 { const c=datos.cartas.find(x=>x.id==='hacienda_dividendo'); const a=new Partida(datos,{sexo:'F',rng:()=>0}); a.carta=c; const r=a.elegir('derecha');
-  assert(r.sorpresa?.includes('expediente') && a.pilares.dinero===65 && a.pilares.cordura===60,'sorpresa en opción derecha (Hacienda) '+JSON.stringify(a.pilares)); }
+  assert(r.sorpresa?.includes('expediente') && a.pilares.dinero===73 && a.pilares.cordura===65,'sorpresa en opción derecha (Hacienda) '+JSON.stringify(a.pilares)); }
 // niveles de dificultad
 { const gim=datos.cartas.find(c=>c.id==='gimnasio'); const comodinId=datos.comodines[0].id;
   const f=new Partida(datos,{sexo:'M',nivel:'facil',comodinId,rng:()=>0}); f.carta=gim; const rf=f.elegir('izquierda');
