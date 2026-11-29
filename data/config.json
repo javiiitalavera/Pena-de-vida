@@ -271,6 +271,7 @@
     "niveles": [
       {
         "id": "facil",
+        "cambios": "Ves qué barras se mueven antes de decidir. Sin sorpresas. Tres comodines.",
         "nombre": "Fácil",
         "vista_previa_barras": true,
         "puntos_por_magnitud": true,
@@ -279,11 +280,13 @@
       },
       {
         "id": "normal",
+        "cambios": "Un comodín. Algunas cartas esconden sorpresas.",
         "nombre": "Normal",
         "comodines": 1
       },
       {
         "id": "dificil",
+        "cambios": "Todo pesa más y la vejez castiga más. Más sorpresas. Sin comodín.",
         "nombre": "Difícil",
         "volatilidad": 1.85,
         "castigo_edad": {
@@ -295,6 +298,7 @@
       },
       {
         "id": "dios",
+        "cambios": "Como Difícil, pero sin ver el nivel de las barras.",
         "nombre": "Modo dios",
         "volatilidad": 1.85,
         "castigo_edad": {

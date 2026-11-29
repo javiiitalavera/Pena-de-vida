@@ -520,9 +520,11 @@ function pintarSelectorNivel() {
       const op = document.createElement('label');
       op.className = 'nivel';
       op.innerHTML = `<input type="radio" name="nivel" value="${n.id}"${n.id === actual ? ' checked' : ''}>
-        <span class="casilla" aria-hidden="true"></span><span class="nivel-nombre">${escapar(n.nombre)}</span>`;
+        <span class="casilla" aria-hidden="true"></span><span class="nivel-nombre">${escapar(n.nombre)}</span>${n.cambios ? `<span class="nivel-cambios" hidden>${escapar(n.cambios)}</span>` : ''}`;
       op.querySelector('input').addEventListener('change', () => {
         guardarNivel(n.id);
+        // Solo se explica la opción que acabas de marcar.
+        for (const c of $('niveles').querySelectorAll('.nivel-cambios')) c.hidden = !op.contains(c);
         reproducirEfecto('boton');
         describirNivel();
       });
@@ -755,7 +757,10 @@ async function compartirNecrologia(n) {
 function conectarEventos() {
   for (const b of document.querySelectorAll('.icono-btn.ajustes, .portada-ajustes')) b.innerHTML = icono('ajustes');
   pintarSelectorNivel();
-  for (const b of document.querySelectorAll('[data-ajustes]')) b.addEventListener('click', describirNivel);
+  for (const b of document.querySelectorAll('[data-ajustes]')) b.addEventListener('click', () => {
+    for (const c of $('niveles').querySelectorAll('.nivel-cambios')) c.hidden = true;
+    describirNivel();
+  });
   prepararAudio();
   $('btn-nueva').addEventListener('click', nacer);
   $('btn-continuar').addEventListener('click', continuar);
