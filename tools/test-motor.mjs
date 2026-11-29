@@ -104,8 +104,8 @@ assert(datos.cartas.find(c=>c.id==='curso_inem').etapa==='18-49','curso del INEM
   assert(ok,'dificultad aplicada según config '+JSON.stringify(vistos)); datos.config.dificultad = {}; }
 // sorpresas: con rng bajo se dispara (otros efectos + mensaje); con rng alto, efectos normales
 { const g=datos.cartas.find(c=>c.id==='gimnasio');
-  const a=new Partida(datos,{sexo:'M',rng:()=>0}); a.carta=g; const ra=a.elegir('izquierda');
-  const b=new Partida(datos,{sexo:'M',rng:()=>0.99}); b.carta=g; const rb=b.elegir('izquierda');
+  const a=new Partida(datos,{sexo:'M',rng:()=>0}); a.edad=35; a.carta=g; const ra=a.elegir('izquierda');
+  const b=new Partida(datos,{sexo:'M',rng:()=>0.99}); b.edad=35; b.carta=g; const rb=b.elegir('izquierda');
   assert(ra.sorpresa?.includes('tirón') && a.pilares.salud===35 && !rb.sorpresa && b.pilares.salud===65,'sorpresa del gimnasio'); }
 // sorpresa en una opción derecha
 { const c=datos.cartas.find(x=>x.id==='hacienda_dividendo'); const a=new Partida(datos,{sexo:'F',rng:()=>0}); a.carta=c; const r=a.elegir('derecha');

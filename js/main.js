@@ -169,7 +169,7 @@ function montarJuego() {
       d.setAttribute('aria-label', p.nombre);
       d.tabIndex = 0;
       d.addEventListener('click', () => mostrarNombrePilar(d));
-      d.innerHTML = `<span class="nombre-pilar" aria-hidden="true">${escapar(p.nombre)}</span><span class="punto"></span><div class="tubo"><div class="relleno"></div></div><span class="etiqueta">${icono(p.icono || p.id)}</span><span class="valor"></span>`;
+      d.innerHTML = `<span class="nombre-pilar" aria-hidden="true">${escapar(p.nombre)}</span><span class="punto"></span><div class="tubo"><div class="relleno"></div></div><span class="etiqueta">${icono(p.icono || p.id)}</span><span class="valor"></span><span class="tendencia"></span>`;
       return d;
     }),
   );
@@ -192,6 +192,7 @@ function guardar() {
 }
 
 function pintarBarras({ conEdad = true } = {}) {
+  const deriva = partida.derivaPorCarta();
   for (const el of $('barras').children) {
     const id = el.dataset.pilar;
     const v = partida.pilares[id];
@@ -205,6 +206,11 @@ function pintarBarras({ conEdad = true } = {}) {
     }
     el.dataset.antes = v;
     el.classList.toggle('peligro', v <= 20 || v >= 80);
+    // Lo que tu vida le hace a esta barra en cada carta, en pequeño junto al número.
+    const t = deriva[id] || 0;
+    const tend = el.querySelector('.tendencia');
+    tend.textContent = t ? `${t > 0 ? '+' : '−'}${Math.abs(t)}` : '';
+    tend.className = `tendencia${t > 0 ? ' sube' : t < 0 ? ' baja' : ''}`;
     el.classList.toggle('congelado', partida.congelado?.pilar === id);
     el.title = DEBUG ? `${el.getAttribute('aria-label')}: ${v}` : el.getAttribute('aria-label');
   }
@@ -218,6 +224,7 @@ function pintarBarras({ conEdad = true } = {}) {
   }
   pintarComodinBoton();
   pintarModificadores();
+  pintarEstados();
   if (DEBUG) {
     $('debug').hidden = false;
     $('debug').textContent = `${partida.carta?.id || '—'} · edad ${partida.edad.toFixed(2)} · ${Object.entries(partida.pilares).map(([k, v]) => `${k[0]}${v}`).join(' ')} · flags: ${[...partida.flags].join(',') || '—'}`;
@@ -338,6 +345,7 @@ async function decidir(lado) {
   }
   await lanzar($('carta'), lado);
   pintarBarras();
+  mostrarDeriva(resultado?.deriva);
   procesarEventos();
   if (partida.fin) return setTimeout(acabar, 350);
   siguiente();
@@ -599,24 +607,52 @@ function describirRegla(r) {
 }
 
 // Rasgo, estados de vida y comodín activo: qué está modificando los números de esta vida.
+function nombreDeOrigen(origen) {
+  if (origen === 'rasgo') return partida.rasgo ? aplicarGenero(partida.rasgo.nombre, partida.sexo) : '';
+  if (origen.startsWith('edad:')) return datos.config.efectos_edad?.find((e) => `edad:${e.id}` === origen)?.nombre || '';
+  return aplicarGenero(datos.config.efectos_flags?._nombres?.[origen] || origen, partida.sexo);
+}
+
 function modificadoresActuales() {
+  const grupos = new Map();
+  for (const r of partida.reglasActivas()) {
+    const lista = grupos.get(r.origen) || [];
+    lista.push(r);
+    grupos.set(r.origen, lista);
+  }
   const mods = [];
-  const anadir = (nombre, reglas) => {
+  for (const [origen, reglas] of grupos) {
     const textos = reglas.flatMap(describirRegla).filter(Boolean);
-    if (textos.length) mods.push({ nombre, detalle: textos });
-  };
-  if (partida.rasgo) anadir(aplicarGenero(partida.rasgo.nombre, partida.sexo), partida.rasgo.reglas || []);
-  const ef = datos.config.efectos_flags || {};
-  const activa = (r) => !(r.excluye_flags || []).some((x) => partida.flags.has(x)) && (r.requiere_flags || []).every((x) => partida.flags.has(x));
-  for (const f of partida.flags) if (Array.isArray(ef[f])) anadir(aplicarGenero(ef._nombres?.[f] || f, partida.sexo), ef[f].filter(activa));
+    const nombre = nombreDeOrigen(origen);
+    if (textos.length && nombre) mods.push({ nombre, detalle: textos, origen });
+  }
   if (partida.congelado) {
     const id = partida.congelado.pilar;
-    mods.push({ nombre: partida.comodin?.nombre || 'Comodín', detalle: [{ ico: icono(datos.config.pilares.find((x) => x.id === id)?.icono || id), texto: `${nombrePilar(id)} congelada`, cifra: '' }] });
+    mods.push({ nombre: partida.comodin?.nombre || 'Comodín', origen: 'comodin', detalle: [{ ico: icono(datos.config.pilares.find((x) => x.id === id)?.icono || id), texto: `${nombrePilar(id)} congelada`, cifra: '' }] });
   }
   return mods;
 }
 
 // El icono solo se ve si hay algo que mostrar; el hueco se mantiene para que nada se mueva.
+// Quién eres ahora, en una línea discreta bajo las barras: «Menor · Psicópata Funcional».
+function pintarEstados() {
+  const nombres = modificadoresActuales().filter((m) => m.origen !== 'comodin').map((m) => m.nombre);
+  $('estados-vida').textContent = nombres.join(' · ');
+}
+
+// Tras cada carta, lo que ha empujado tu vida sube o baja flotando junto a cada barra.
+function mostrarDeriva(deriva = {}) {
+  for (const el of $('barras').children) {
+    const v = deriva[el.dataset.pilar];
+    if (!v) continue;
+    const f = document.createElement('span');
+    f.className = `deriva-flota ${v > 0 ? 'sube' : 'baja'}`;
+    f.textContent = `${v > 0 ? '+' : '−'}${Math.abs(v)}`;
+    el.append(f);
+    setTimeout(() => f.remove(), 1400);
+  }
+}
+
 function firmaModificadores() {
   return JSON.stringify(modificadoresActuales());
 }
@@ -828,6 +864,7 @@ function conectarEventos() {
   $('btn-comodin').addEventListener('click', abrirComodin);
   $('btn-mods').innerHTML = icono('ficha');
   $('btn-mods').addEventListener('click', abrirModificadores);
+  $('estados-vida').addEventListener('click', abrirModificadores);
   $('dlg-cancelar').addEventListener('click', () => $('dialogo-comodin').close());
   $('dlg-usar').addEventListener('click', usarComodin);
 

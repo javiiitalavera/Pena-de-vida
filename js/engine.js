@@ -132,12 +132,28 @@ export class Partida {
   // Reglas activas: las del rasgo y las de cada estado de vida (config.efectos_flags).
   // Una regla puede pedir o excluir flags (p. ej. la de tu profesión se apaga al jubilarte).
   reglas(tipo) {
+    return this.reglasActivas().filter((r) => r.tipo === tipo);
+  }
+
+  // Todas las reglas que pesan ahora, con su origen: el rasgo, cada estado de vida y la edad (config.efectos_edad).
+  reglasActivas() {
+    const y = this.anio;
     const porFlags = Object.entries(this.config.efectos_flags || {}).flatMap(([f, rs]) =>
       this.flags.has(f) && Array.isArray(rs) ? rs.map((r) => ({ ...r, origen: f })) : []);
     const delRasgo = (this.rasgo?.reglas || []).map((r) => ({ ...r, origen: 'rasgo' }));
-    return [...delRasgo, ...porFlags].filter((r) => r.tipo === tipo
-      && !(r.excluye_flags || []).some((f) => this.flags.has(f))
-      && (r.requiere_flags || []).every((f) => this.flags.has(f)));
+    const porEdad = (this.config.efectos_edad || []).flatMap((e) =>
+      y >= e.desde && y <= e.hasta ? (e.reglas || []).map((r) => ({ ...r, origen: `edad:${e.id}` })) : []);
+    return [...delRasgo, ...porEdad, ...porFlags].filter((r) =>
+      !(r.excluye_flags || []).some((f) => this.flags.has(f))
+      && (r.requiere_flags || []).every((f) => this.flags.has(f))
+      && !(r.desde && y < r.desde) && !(r.hasta && y > r.hasta));
+  }
+
+  // Lo que tu situación suma o resta en cada carta, barra a barra.
+  derivaPorCarta() {
+    const d = {};
+    for (const r of this.reglas('por_carta')) for (const [p, v] of Object.entries(r.efectos)) d[p] = (d[p] || 0) + v;
+    return d;
   }
 
   texto(t) {
@@ -493,12 +509,8 @@ export class Partida {
     }
 
     // Tu situación empuja las barras un poco en cada carta (reglas «por_carta» de rasgo y estados de vida).
-    const deriva = {};
-    for (const regla of this.reglas('por_carta')) {
-      if (regla.desde && this.anio < regla.desde) continue;
-      for (const [p, v] of Object.entries(regla.efectos)) deriva[p] = (deriva[p] || 0) + v;
-    }
-    for (const [p, v] of Object.entries(this.aplicarDeltas(deriva))) if (v) deltas[p] = (deltas[p] || 0) + v;
+    const deriva = this.aplicarDeltas(this.derivaPorCarta());
+    for (const [p, v] of Object.entries(deriva)) if (v) deltas[p] = (deltas[p] || 0) + v;
 
     for (const e of op.encolar || []) {
       const [min, max] = Array.isArray(e.en_anios) ? e.en_anios : [e.en_anios ?? 1, e.en_anios ?? 1];
@@ -524,7 +536,7 @@ export class Partida {
     if (!this.fin) this.avanzar();
     // La consecuencia narra un cambio de vida (flags). No sale si la sorpresa trae sus propios flags.
     const consecuencia = op.consecuencia && !sorpresa?.add_flags ? this.texto(op.consecuencia) : null;
-    return { deltas, sorpresa: sorpresa ? this.texto(sorpresa.mensaje) : null, consecuencia };
+    return { deltas, deriva, sorpresa: sorpresa ? this.texto(sorpresa.mensaje) : null, consecuencia };
   }
 
   // ---------- comodín ----------

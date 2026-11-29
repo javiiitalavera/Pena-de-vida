@@ -408,5 +408,38 @@
     "_nota": "Desde esta edad, esta proporción de cartas sale de las que dependen de tu situación (requiere_flags).",
     "desde": 20,
     "proporcion": 0.5
-  }
+  },
+  "efectos_edad": [
+    {
+      "id": "infancia",
+      "nombre": "Menor",
+      "desde": 0,
+      "hasta": 11,
+      "reglas": [
+        {
+          "tipo": "por_carta",
+          "efectos": {
+            "vinculos": 1,
+            "salud": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "adolescencia",
+      "nombre": "Adolescente",
+      "desde": 12,
+      "hasta": 17,
+      "reglas": [
+        {
+          "tipo": "por_carta",
+          "efectos": {
+            "cordura": -1,
+            "salud": 1
+          }
+        }
+      ]
+    }
+  ],
+  "_nota_efectos_edad": "efectos_edad: lo que pesa por edad (menor de edad, adolescencia), igual que un estado de vida."
 }
