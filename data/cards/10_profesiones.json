@@ -140,7 +140,11 @@
         },
         "hito_biografico": "Abandonó la sanidad pública tras una reunión con gerencia."
       },
-      "lote": 4
+      "lote": 4,
+      "edad": [
+        50,
+        63
+      ]
     },
     {
       "id": "oposicion",
@@ -278,7 +282,11 @@
           "salud": -10
         }
       },
-      "lote": 4
+      "lote": 4,
+      "edad": [
+        50,
+        63
+      ]
     },
     {
       "id": "master_profesorado",
@@ -415,7 +423,11 @@
           "vinculos": -10
         }
       },
-      "lote": 4
+      "lote": 4,
+      "edad": [
+        50,
+        63
+      ]
     },
     {
       "id": "temporada_verano",
@@ -554,7 +566,11 @@
           "hosteleria"
         ]
       },
-      "lote": 4
+      "lote": 4,
+      "edad": [
+        50,
+        63
+      ]
     },
     {
       "id": "bootcamp",
@@ -869,7 +885,11 @@
           "cordura": -10
         }
       },
-      "lote": 14
+      "lote": 14,
+      "edad": [
+        50,
+        63
+      ]
     },
     {
       "id": "viaje_fin_curso",
@@ -953,7 +973,11 @@
           "vinculos": -10
         }
       },
-      "lote": 14
+      "lote": 14,
+      "edad": [
+        50,
+        63
+      ]
     },
     {
       "id": "mesa_2355",
@@ -1122,7 +1146,11 @@
           "dinero": -10
         }
       },
-      "lote": 14
+      "lote": 14,
+      "edad": [
+        50,
+        63
+      ]
     }
   ]
 }

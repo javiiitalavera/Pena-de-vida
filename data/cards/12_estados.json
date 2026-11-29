@@ -218,7 +218,11 @@
           "vinculos": -10
         }
       },
-      "lote": 8
+      "lote": 8,
+      "edad": [
+        42,
+        49
+      ]
     },
     {
       "id": "piso_divorciado",
@@ -291,7 +295,11 @@
           "vinculos": -10
         }
       },
-      "lote": 8
+      "lote": 8,
+      "edad": [
+        30,
+        40
+      ]
     },
     {
       "id": "festival_navidad",
@@ -348,7 +356,11 @@
         },
         "hito_biografico": "Desahució a su propio hijo de 32 años."
       },
-      "lote": 8
+      "lote": 8,
+      "edad": [
+        54,
+        69
+      ]
     },
     {
       "id": "team_building",

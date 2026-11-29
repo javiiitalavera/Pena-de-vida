@@ -396,7 +396,11 @@
           "cordura": 10
         }
       },
-      "lote": 20
+      "lote": 20,
+      "edad": [
+        45,
+        60
+      ]
     },
     {
       "id": "jefe_sumiso_cardiologo",

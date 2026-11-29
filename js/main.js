@@ -757,6 +757,10 @@ async function compartirNecrologia(n) {
 function conectarEventos() {
   for (const b of document.querySelectorAll('.icono-btn.ajustes, .portada-ajustes')) b.innerHTML = icono('ajustes');
   pintarSelectorNivel();
+  {
+    const v = document.querySelector('link[rel="stylesheet"][href*="v="]')?.href.match(/v=([\w]+)/)?.[1];
+    if (v) $('acerca-version').textContent = `Versión ${v}`;
+  }
   for (const b of document.querySelectorAll('[data-ajustes]')) b.addEventListener('click', () => {
     for (const c of $('niveles').querySelectorAll('.nivel-cambios')) c.hidden = true;
     describirNivel();

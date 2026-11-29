@@ -936,7 +936,11 @@
           "dinero": -10
         }
       },
-      "lote": 10
+      "lote": 10,
+      "edad": [
+        37,
+        39
+      ]
     },
     {
       "id": "boda_destino",

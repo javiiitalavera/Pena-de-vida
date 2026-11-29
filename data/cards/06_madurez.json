@@ -148,7 +148,11 @@
           "cordura": -15
         }
       },
-      "lote": 2
+      "lote": 2,
+      "edad": [
+        50,
+        62
+      ]
     },
     {
       "id": "menopausia",
@@ -177,7 +181,11 @@
           "dinero": -10
         }
       },
-      "lote": 2
+      "lote": 2,
+      "edad": [
+        47,
+        56
+      ]
     },
     {
       "id": "imserso_benidorm",
@@ -358,7 +366,11 @@
           "cordura": 10
         }
       },
-      "lote": 9
+      "lote": 9,
+      "edad": [
+        50,
+        56
+      ]
     },
     {
       "id": "plan_pensiones",
@@ -421,7 +433,11 @@
           "vinculos": -10
         }
       },
-      "lote": 9
+      "lote": 9,
+      "edad": [
+        45,
+        55
+      ]
     },
     {
       "id": "partido_padel",
@@ -560,7 +576,11 @@
           "salud": 5
         }
       },
-      "lote": 9
+      "lote": 9,
+      "edad": [
+        50,
+        62
+      ]
     },
     {
       "id": "huerto_pueblo",
@@ -691,7 +711,11 @@
           "dinero": -10
         }
       },
-      "lote": 9
+      "lote": 9,
+      "edad": [
+        50,
+        61
+      ]
     },
     {
       "id": "bar_musica_alta",
@@ -770,7 +794,11 @@
           "dinero": -10
         }
       },
-      "lote": 9
+      "lote": 9,
+      "edad": [
+        55,
+        62
+      ]
     },
     {
       "id": "cuidador_padres",
@@ -875,7 +903,11 @@
           "salud": -10
         }
       },
-      "lote": 15
+      "lote": 15,
+      "edad": [
+        55,
+        61
+      ]
     },
     {
       "id": "reloj_abuelo",
