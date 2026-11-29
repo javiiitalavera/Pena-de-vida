@@ -2,8 +2,7 @@
   "cartas": [
     {
       "id": "jubilacion",
-      "tipo": "ancla",
-      "anio": 65,
+      "tipo": "etapa",
       "nombre": "La Jubilación",
       "personaje": "companeros_trabajo",
       "texto": "Tus compañeros te regalan un reloj chapado en oro y te dicen que 'a ver si nos vemos'. Sabes perfectamente que no volverás a ver a ninguno.",
@@ -21,7 +20,15 @@
           "dinero": -10
         }
       },
-      "lote": 2
+      "lote": 2,
+      "edad": [
+        62,
+        67
+      ],
+      "condiciones": {
+        "prioridad": "hito"
+      },
+      "etapa": "50-69"
     },
     {
       "id": "medico_cabecera",

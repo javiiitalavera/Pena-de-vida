@@ -2,8 +2,7 @@
   "cartas": [
     {
       "id": "comunion",
-      "tipo": "ancla",
-      "anio": 9,
+      "tipo": "etapa",
       "nombre": "La Comunión",
       "personaje": "tio_pueblo",
       "texto": "Llevas un traje de almirante que pica como el demonio, pero tu tío el del pueblo te acaba de dar un sobre muy gordo.",
@@ -12,7 +11,10 @@
         "efectos": {
           "dinero": 15,
           "cordura": -10
-        }
+        },
+        "add_flags": [
+          "comulgado"
+        ]
       },
       "derecha": {
         "texto": "Que lo guarden tus padres",
@@ -22,11 +24,22 @@
         },
         "consecuencia": "Tus padres guardan el sobre en un cajón que nunca volverás a ver abierto.",
         "add_flags": [
-          "sobre_comunion"
+          "sobre_comunion",
+          "comulgado"
         ]
       },
       "lote": 2,
-      "grupo": "comunion"
+      "edad": [
+        8,
+        10
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "comulgado"
+        ]
+      },
+      "etapa": "4-11"
     },
     {
       "id": "raton_perez",
@@ -865,9 +878,7 @@
     },
     {
       "id": "comunion_padrino",
-      "tipo": "ancla",
-      "anio": 9,
-      "grupo": "comunion",
+      "tipo": "etapa",
       "nombre": "La Comunión",
       "texto": "En el banquete te sientan entre dos tías abuelas que pellizcan. Tu padrino te pasa un sobre por debajo de la mesa y te guiña: «que no lo vea tu madre».",
       "izquierda": {
@@ -875,7 +886,10 @@
         "efectos": {
           "dinero": 15,
           "cordura": -10
-        }
+        },
+        "add_flags": [
+          "comulgado"
+        ]
       },
       "derecha": {
         "texto": "Dárselo a tu madre",
@@ -884,17 +898,27 @@
           "vinculos": 10
         },
         "add_flags": [
-          "sobre_comunion"
+          "sobre_comunion",
+          "comulgado"
         ],
         "consecuencia": "Tus padres guardan el sobre en un cajón que nunca volverás a ver abierto."
       },
-      "lote": 21
+      "lote": 21,
+      "edad": [
+        8,
+        10
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "comulgado"
+        ]
+      },
+      "etapa": "4-11"
     },
     {
       "id": "comunion_fotos",
-      "tipo": "ancla",
-      "anio": 9,
-      "grupo": "comunion",
+      "tipo": "etapa",
       "nombre": "La Comunión",
       "texto": "El fotógrafo lleva media hora colocándote con un misal delante de un decorado de nubes. Mientras tanto, tu primo ya ha abierto tus regalos y se ha quedado el reloj.",
       "izquierda": {
@@ -903,16 +927,33 @@
           "dinero": 10,
           "vinculos": -10
         },
-        "hito_biografico": "Interrumpió su propia sesión de fotos de Comunión para recuperar un reloj."
+        "hito_biografico": "Interrumpió su propia sesión de fotos de Comunión para recuperar un reloj.",
+        "add_flags": [
+          "comulgado"
+        ]
       },
       "derecha": {
         "texto": "Sonreír a la cámara",
         "efectos": {
           "vinculos": 10,
           "dinero": -10
-        }
+        },
+        "add_flags": [
+          "comulgado"
+        ]
       },
-      "lote": 21
+      "lote": 21,
+      "edad": [
+        8,
+        10
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "comulgado"
+        ]
+      },
+      "etapa": "4-11"
     }
   ]
 }

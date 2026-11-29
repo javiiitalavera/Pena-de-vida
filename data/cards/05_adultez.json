@@ -2,8 +2,7 @@
   "cartas": [
     {
       "id": "crisis_40",
-      "tipo": "ancla",
-      "anio": 40,
+      "tipo": "etapa",
       "nombre": "La Crisis de los 40",
       "personaje": "espejo",
       "texto": "Te miras al espejo, notas la barriga y sientes un impulso irrefrenable de comprarte una bici de carbono o hacerte un tatuaje tribal.",
@@ -22,7 +21,47 @@
           "salud": -10
         }
       },
-      "lote": 2
+      "lote": 2,
+      "edad": [
+        38,
+        45
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "requiere_sexo": "M"
+      },
+      "etapa": "30-49"
+    },
+    {
+      "id": "crisis_40_mujer",
+      "tipo": "etapa",
+      "nombre": "La Crisis de los 40",
+      "texto": "Te miras al espejo, notas la barriga y sientes un impulso irrefrenable de comprarte una bici de carbono o hacerte un tatuaje tribal.",
+      "izquierda": {
+        "texto": "Bici de carbono y licra",
+        "efectos": {
+          "dinero": -15,
+          "salud": 10
+        },
+        "hito_biografico": "Se convirtió en ciclista de domingo a los 40."
+      },
+      "derecha": {
+        "texto": "Decadencia en el sofá",
+        "efectos": {
+          "cordura": 10,
+          "salud": -10
+        }
+      },
+      "lote": 2,
+      "edad": [
+        38,
+        45
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "requiere_sexo": "F"
+      },
+      "etapa": "30-49"
     },
     {
       "id": "banco_hipoteca",

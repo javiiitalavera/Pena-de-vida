@@ -313,7 +313,8 @@
   },
   "pesos_prioridad": {
     "alta": 3,
-    "normal": 1
+    "normal": 1,
+    "hito": 25
   },
   "hitos_max": 6,
   "etapas": [
