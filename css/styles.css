@@ -533,3 +533,9 @@ h2 { font-family: var(--serif); font-weight: normal; font-size: 1.6rem; margin: 
 /* Mientras carga, la portada no se ve (evita saltos al aparecer subtítulo, botones e ilustración). */
 .portada > * { transition: opacity 0.3s ease; }
 .portada.preparando > * { opacity: 0; }
+
+/* Pie de Ajustes: salir al inicio (solo en partida) a la izquierda, cerrar a la derecha. */
+.ajustes-pie { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 14px; }
+.ajustes-pie .impreso-cerrar { margin-top: 0; }
+.ajustes-salir { margin-right: auto; background: none; border: 0; padding: 10px 0; min-height: 44px; font: 0.95rem var(--serif); color: var(--papel-tinta); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ajustes-salir[hidden] { display: none; }

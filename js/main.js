@@ -17,6 +17,7 @@ let partida = null;
 let eleccion = {};
 let marcado = null;
 let ocupado = false;
+let nivelAlAbrir = null;
 // Parpadeos discretos: modificadores nuevos sin mirar y comodín al empezar o con una barra al límite.
 let modsVistos = '';
 let comodinAvisoCartas = 0;
@@ -775,8 +776,23 @@ function conectarEventos() {
   }
   for (const b of document.querySelectorAll('[data-ajustes]')) b.addEventListener('click', () => {
     document.querySelector('.acerca').open = false;
+    const enJuego = $('pantalla-juego').classList.contains('activa') && partida && !partida.fin;
+    $('btn-salir').hidden = !enJuego;
+    nivelAlAbrir = nivelActual()?.id;
     for (const c of $('niveles').querySelectorAll('.nivel-cambios')) c.hidden = true;
     describirNivel();
+  });
+  // Salir al inicio: la vida queda guardada y se retoma con «Continuar».
+  $('btn-salir').addEventListener('click', () => {
+    guardar();
+    $('ajustes').close();
+    pintarInicio();
+  });
+  // Cambiar la dificultad a mitad de vida no la cambia ya: se avisa al cerrar.
+  $('ajustes').addEventListener('close', () => {
+    const n = nivelActual();
+    const enJuego = $('pantalla-juego').classList.contains('activa') && partida && !partida.fin;
+    if (enJuego && n?.id !== nivelAlAbrir && n?.id !== partida.nivel) avisar(`${n.nombre}: desde tu próxima vida`, 3000);
   });
   prepararAudio();
   $('btn-nueva').addEventListener('click', nacer);
