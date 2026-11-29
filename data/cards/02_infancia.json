@@ -392,14 +392,14 @@
         "texto": "Aguantar sudando",
         "efectos": {
           "vinculos": 10,
-          "cordura": -10
+          "salud": -10
         }
       },
       "derecha": {
         "texto": "Quitártela",
         "efectos": {
           "cordura": 10,
-          "salud": -10
+          "vinculos": -10
         }
       },
       "lote": 14
