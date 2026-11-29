@@ -96,6 +96,7 @@ export class Partida {
     this.historial = [];
     this.carta = null;
     this.invertida = false;
+    this.revelada = false;
     this.congelado = null; // { pilar, hasta }
     this.fin = null;
     this.eventos = [];
@@ -128,9 +129,15 @@ export class Partida {
   }
 
   // Reglas activas: las del rasgo y las de cada estado de vida (config.efectos_flags).
+  // Reglas activas: las del rasgo y las de cada estado de vida (config.efectos_flags).
+  // Una regla puede pedir o excluir flags (p. ej. la de tu profesión se apaga al jubilarte).
   reglas(tipo) {
-    const porFlags = Object.entries(this.config.efectos_flags || {}).flatMap(([f, rs]) => (this.flags.has(f) && Array.isArray(rs) ? rs : []));
-    return [...(this.rasgo?.reglas || []), ...porFlags].filter((r) => r.tipo === tipo);
+    const porFlags = Object.entries(this.config.efectos_flags || {}).flatMap(([f, rs]) =>
+      this.flags.has(f) && Array.isArray(rs) ? rs.map((r) => ({ ...r, origen: f })) : []);
+    const delRasgo = (this.rasgo?.reglas || []).map((r) => ({ ...r, origen: 'rasgo' }));
+    return [...delRasgo, ...porFlags].filter((r) => r.tipo === tipo
+      && !(r.excluye_flags || []).some((f) => this.flags.has(f))
+      && (r.requiere_flags || []).every((f) => this.flags.has(f)));
   }
 
   texto(t) {
@@ -163,6 +170,7 @@ export class Partida {
       historial: this.historial,
       cartaId: this.carta?.id ?? null,
       invertida: this.invertida,
+      revelada: this.revelada,
       congelado: this.congelado ? { ...this.congelado } : null,
       tiradas: [...this.tiradas],
     };
@@ -184,6 +192,7 @@ export class Partida {
       historial: e.historial,
       carta: e.cartaId ? p.porId.get(e.cartaId) : null,
       invertida: e.invertida,
+      revelada: !!e.revelada,
       congelado: e.congelado,
       tiradas: new Map(e.tiradas),
     });
@@ -252,12 +261,14 @@ export class Partida {
   ponerCarta(carta) {
     this.carta = carta;
     this.invertida = false;
+    this.revelada = false;
     this.usadas.add(carta.id);
     return carta;
   }
 
   siguienteCarta() {
     this.invertida = false;
+    this.revelada = false;
     for (let guarda = 0; guarda < 1000 && !this.fin; guarda++) {
       const y = this.anio;
       const final = this.config.edad_final;
@@ -277,6 +288,13 @@ export class Partida {
       }
 
       const pool = this.disponiblesEtapa(y);
+      // Mazo de tu vida: desde cierta edad, una parte fija de las cartas sale de tu situación
+      // (profesión, pareja, hijos, lugar...), para que la vida tenga hilo.
+      const tema = this.config.mazo_tematico;
+      if (tema && y >= tema.desde && this.rng() < tema.proporcion) {
+        const propias = pool.filter((c) => (c.condiciones?.requiere_flags || []).some((f) => this.flags.has(f)));
+        if (propias.length) return this.ponerCarta(this.elegirPonderada(propias, y));
+      }
       if (pool.length) return this.ponerCarta(this.elegirPonderada(pool, y));
 
       this.avanzarHasta(this.proximaOportunidad(y));
@@ -358,10 +376,17 @@ export class Partida {
       const cada = regla.cada_anios;
       for (let a = (Math.floor(antes / cada) + 1) * cada; a <= despues; a += cada) {
         if (this.fin) return;
+        if (regla.desde && a < regla.desde) continue; // p. ej. la soltería no pesa hasta ser adulto
         const deltas = this.aplicarDeltas(regla.efectos);
-        this.eventos.push({ tipo: 'periodico', anio: a, texto: regla.mensaje || this.rasgo.nombre, deltas });
+        this.eventos.push({ tipo: 'periodico', anio: a, origen: regla.origen, texto: regla.mensaje || (regla.origen === 'rasgo' ? this.rasgo?.nombre : null), deltas });
         this.comprobarMuerte();
       }
+    }
+    // Si la carta de la jubilación no ha salido, a cierta edad te jubilan igual.
+    const jub = this.config.jubilacion_automatica;
+    if (jub && despues >= jub.edad && !this.flags.has(jub.flag) && !this.fin) {
+      this.flags.add(jub.flag);
+      this.eventos.push({ tipo: 'estado', flag: jub.flag, texto: jub.mensaje });
     }
     if (this.congelado && this.edad + EPS >= this.congelado.hasta) {
       this.eventos.push({ tipo: 'descongelado', pilar: this.congelado.pilar });
@@ -481,6 +506,7 @@ export class Partida {
     this.historial.push({ id: carta.id, lado, anio, deltas, invertida: this.invertida, sorpresa: !!sorpresa });
     this.carta = null;
     this.invertida = false;
+    this.revelada = false;
 
     this.comprobarMuerte();
     if (!this.fin && op.fin) {
@@ -520,6 +546,9 @@ export class Partida {
       }
       case 'invertir':
         this.invertida = true;
+        return { accion };
+      case 'revelar':
+        this.revelada = true;
         return { accion };
       case 'congelar': {
         const { pilar, valor, anios } = parametros;

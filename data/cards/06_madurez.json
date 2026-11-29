@@ -11,14 +11,20 @@
         "efectos": {
           "salud": 15,
           "vinculos": -15
-        }
+        },
+        "add_flags": [
+          "jubilado"
+        ]
       },
       "derecha": {
         "texto": "Apuntarte a Historia del Arte",
         "efectos": {
           "vinculos": 15,
           "dinero": -15
-        }
+        },
+        "add_flags": [
+          "jubilado"
+        ]
       },
       "lote": 2,
       "edad": [

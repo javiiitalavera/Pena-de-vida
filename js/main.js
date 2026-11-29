@@ -272,7 +272,7 @@ function mostrarCarta(carta) {
   $('pista').textContent = matchMedia('(hover: hover) and (pointer: fine)').matches
     ? '← → para ver las opciones · repite la flecha para elegir'
     : '← Desliza la carta para decidir →';
-  $('carta-sello').hidden = !partida.invertida;
+  $('carta-sello').hidden = !partida.invertida && !partida.revelada;
   $('carta-dorso').hidden = true;
   montarImagen($('carta-imagen'), datos.config, carta);
   limpiarVista();
@@ -285,17 +285,18 @@ function mostrarCarta(carta) {
 function vistaPrevia(lado) {
   if (!partida?.carta) lado = null;
   // Con vista_previa_barras = false (todos los niveles menos Fácil) no hay puntos: solo el texto de la opción.
-  const conPuntos = partida?.dif.vista_previa_barras !== false;
+  const revelada = !!partida?.revelada;
+  const conPuntos = revelada || partida?.dif.vista_previa_barras !== false;
   const deltas = lado && conPuntos ? partida.vistaPrevia(lado) : {};
   for (const el of $('barras').children) {
     const d = deltas[el.dataset.pilar] || 0;
     const punto = el.querySelector('.punto');
     const mag = Math.abs(d);
     // Con dificultad.puntos_por_magnitud = false, todos los puntos son iguales: sabes qué barra cambia, no cuánto.
-    const tamano = partida.dif.puntos_por_magnitud === false ? ' p2' : mag <= 5 ? ' p1' : mag <= 12 ? ' p2' : ' p3';
+    const tamano = partida.dif.puntos_por_magnitud === false && !revelada ? ' p2' : mag <= 8 ? ' p1' : mag <= 15 ? ' p2' : ' p3';
     punto.className = `punto${mag ? tamano : ''}`;
     el.querySelector('.delta')?.remove();
-    if (DEBUG && d) el.insertAdjacentHTML('beforeend', `<span class="delta">${d > 0 ? '+' : ''}${d}</span>`);
+    if ((DEBUG || revelada) && d) el.insertAdjacentHTML('beforeend', `<span class="delta">${d > 0 ? '+' : '−'}${Math.abs(d)}</span>`);
   }
   const etiqueta = $('carta-eleccion');
   if (lado) {
@@ -349,14 +350,27 @@ function anunciarDesbloqueosPorEdad() {
   desbloqueadosEnPartida.push(...nuevos);
 }
 
+function nombreOrigen(e) {
+  if (e.texto) return aplicarGenero(e.texto, partida.sexo);
+  const n = datos.config.efectos_flags?._nombres?.[e.origen];
+  return n ? aplicarGenero(n, partida.sexo) : '';
+}
+
+// Lo que tu vida te hace cada pocos años se junta en un solo aviso: «Médica · Fumadora: +5 Dinero, −10 Salud».
 function procesarEventos() {
+  const suma = {};
+  const quienes = [];
   for (const e of partida.sacarEventos()) {
     if (e.tipo === 'periodico') {
-      const partes = Object.entries(e.deltas).map(([p, v]) => `${v > 0 ? '+' : '−'}${Math.abs(v)} ${nombrePilar(p)}`);
-      avisar(`${e.texto}: ${partes.join(', ')}`);
+      for (const [p, v] of Object.entries(e.deltas)) suma[p] = (suma[p] || 0) + v;
+      const n = nombreOrigen(e);
+      if (n && !quienes.includes(n)) quienes.push(n);
     }
+    if (e.tipo === 'estado' && e.texto) avisar(e.texto);
     if (e.tipo === 'descongelado') avisar(`Se acabó el efecto sobre ${nombrePilar(e.pilar)}`);
   }
+  const partes = Object.entries(suma).filter(([, v]) => v).map(([p, v]) => `${v > 0 ? '+' : '−'}${Math.abs(v)} ${nombrePilar(p)}`);
+  if (partes.length) avisar(`${quienes.join(' · ')}: ${partes.join(', ')}`, 2800);
   pintarBarras();
 }
 
@@ -471,7 +485,8 @@ async function usarComodin() {
     return siguiente();
   }
   guardar();
-  if (r.accion === 'invertir') {
+  if (r.accion === 'invertir' || r.accion === 'revelar') {
+    $('carta-sello').textContent = r.accion === 'revelar' ? 'Segunda opinión' : 'Efectos invertidos';
     $('carta-sello').hidden = false;
     vistaPrevia(marcado);
   }
@@ -569,9 +584,9 @@ function describirRegla(r) {
   if (r.tipo === 'anula') return { ico: ico(r.si.pilar), texto: `Perder ${min(r.si.pilar)} no te quita ${min(r.anula.pilar)}`, cifra: '' };
   const lista = (ef) => Object.entries(ef).map(([k, v]) => `${v > 0 ? '+' : '−'}${Math.abs(v)} ${min(k)}`).join(', ');
   if (r.tipo === 'transferencia') return { ico: ico(r.si.pilar), texto: `Perder ${min(r.si.pilar)} te da ${lista(r.efectos)}`, cifra: '' };
+  // Lo periódico, una fila por barra: «Salud cada 5 años   −5».
   if (r.tipo === 'periodico') {
-    const [k] = Object.keys(r.efectos);
-    return { ico: ico(k), texto: `${lista(r.efectos)} cada ${r.cada_anios} años`, cifra: '' };
+    return Object.entries(r.efectos).map(([k, v]) => ({ ico: ico(k), texto: `${nom(k)} cada ${r.cada_anios} años`, cifra: `${v > 0 ? '+' : '−'}${Math.abs(v)}` }));
   }
   return null;
 }
@@ -580,12 +595,13 @@ function describirRegla(r) {
 function modificadoresActuales() {
   const mods = [];
   const anadir = (nombre, reglas) => {
-    const textos = reglas.map(describirRegla).filter(Boolean);
+    const textos = reglas.flatMap(describirRegla).filter(Boolean);
     if (textos.length) mods.push({ nombre, detalle: textos });
   };
   if (partida.rasgo) anadir(aplicarGenero(partida.rasgo.nombre, partida.sexo), partida.rasgo.reglas || []);
   const ef = datos.config.efectos_flags || {};
-  for (const f of partida.flags) if (Array.isArray(ef[f])) anadir(aplicarGenero(ef._nombres?.[f] || f, partida.sexo), ef[f]);
+  const activa = (r) => !(r.excluye_flags || []).some((x) => partida.flags.has(x)) && (r.requiere_flags || []).every((x) => partida.flags.has(x));
+  for (const f of partida.flags) if (Array.isArray(ef[f])) anadir(aplicarGenero(ef._nombres?.[f] || f, partida.sexo), ef[f].filter(activa));
   if (partida.congelado) {
     const id = partida.congelado.pilar;
     mods.push({ nombre: partida.comodin?.nombre || 'Comodín', detalle: [{ ico: icono(datos.config.pilares.find((x) => x.id === id)?.icono || id), texto: `${nombrePilar(id)} congelada`, cifra: '' }] });

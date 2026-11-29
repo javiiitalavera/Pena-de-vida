@@ -24,24 +24,28 @@ assert(uroF===0,'urólogo nunca sale a mujeres'); assert(reglaM===0,'regla nunca
 // all anchors appear for ciudadano
 const {vistas}=jugar('M','ciudadano_estandar',7); for(const id in anclas) assert(vistas.some(v=>v[0]===id), 'ancla vista '+id);
 // trait hijo de papá
-let p=new Partida(datos,{sexo:'M',rasgoId:'hijo_de_papa'}); assert(p.pilares.dinero===80,'hijo de papá empieza en 80');
-p.carta={tags:[]}; let e=p.calcularEfectos({dinero:-15,cordura:-10}); assert(e.dinero===-8&&e.cordura===-15,'hijo de papá x0.5 dinero(−7.5→−8) y x1,5 cordura '+JSON.stringify(e));
+let p=new Partida(datos,{sexo:'M',rasgoId:'hijo_de_papa'}); assert(p.pilares.dinero===65,'hijo de papá empieza en 65');
+p.carta={tags:[]}; let e=p.calcularEfectos({dinero:-15,cordura:-10}); assert(e.dinero===-15&&e.cordura===-15,'hijo de papá: cordura x1,5 '+JSON.stringify(e));
+{ const q=new Partida(datos,{sexo:'M',rasgoId:'hijo_de_papa'}); q.flags.clear(); q.avanzarHasta(7); assert(q.pilares.dinero===75,'hijo de papá: la paga de papá cada 6 años '+q.pilares.dinero); }
 p=new Partida(datos,{sexo:'M',rasgoId:'psicopata_funcional'}); e=p.calcularEfectos({vinculos:-10,cordura:-10}); assert(!e.cordura&&e.vinculos===-7,'psicópata anula cordura y pierde 30% menos de vínculos');
 e=p.calcularEfectos({vinculos:10}); assert(e.vinculos===8,'psicópata sube vínculos x0.75 (7.5→8)');
 p=new Partida(datos,{sexo:'M',rasgoId:'sindrome_del_impostor'}); p.avanzarHasta(11); assert(p.pilares.cordura===40,'impostor −5 a los 5 y 10: '+p.pilares.cordura);
 // comodines
-p=new Partida(datos,{sexo:'M',comodinId:'segunda_opinion'}); p.carta=p.porId.get('obstetra'); p.usarComodin(); assert(JSON.stringify(p.vistaPrevia('izquierda'))==='{"salud":-15,"vinculos":15}','segunda opinión invierte');
+p=new Partida(datos,{sexo:'M',comodinId:'segunda_opinion'}); p.carta=p.porId.get('obstetra'); p.usarComodin(); assert(p.revelada && JSON.stringify(p.vistaPrevia('izquierda'))==='{"salud":15,"vinculos":-15}','segunda opinión revela sin cambiar nada'); p.elegir('izquierda'); assert(!p.revelada,'segunda opinión dura una carta');
 p=new Partida(datos,{sexo:'M',comodinId:'orfidal'}); p.siguienteCarta(); p.pilares.cordura=20; p.usarComodin(); p.elegir('izquierda'); assert(p.pilares.cordura===50,'orfidal congela'); p.avanzarHasta(6); assert(!p.congelado,'orfidal caduca');
 p=new Partida(datos,{sexo:'M',comodinId:'bomba_humo'}); const c1=p.siguienteCarta(); p.usarComodin(); assert(p.pilares.salud===50 && p.siguienteCarta().id!==c1.id,'bomba de humo descarta');
 p=new Partida(datos,{sexo:'M',comodinId:'llamar_contacto'}); p.siguienteCarta(); p.pilares.salud=12; p.pilares.dinero=70; p.usarComodin(); assert(p.pilares.salud===37&&p.pilares.dinero===70,'contacto: la barra más extrema vuelve 25 hacia el centro');
 { const q=new Partida(datos,{sexo:'M',comodinId:'llamar_contacto'}); q.siguienteCarta(); q.pilares.cordura=60; q.usarComodin(); assert(q.pilares.cordura===50,'contacto: no se pasa del centro'); }
-{ const q=new Partida(datos,{sexo:'M'}); q.carta={tags:[]}; q.flags.add('medico'); const e1=q.calcularEfectos({dinero:20}); q.flags.delete('medico'); q.flags.add('funcionario'); const e2=q.calcularEfectos({dinero:-20});
-  assert(e1.dinero===23&&e2.dinero===-17,'estados de vida: médico gana más, funcionario pierde menos '+JSON.stringify([e1,e2])); }
+{ const q=new Partida(datos,{sexo:'M'}); q.flags.clear(); q.edad=20; q.flags.add('medico'); q.avanzarHasta(25);
+  assert(q.pilares.dinero===55&&q.pilares.salud===45,'estado de vida: la medicina da dinero y quita salud cada 5 años '+JSON.stringify(q.pilares));
+  q.flags.add('jubilado'); const antes={...q.pilares}; q.avanzarHasta(30);
+  assert(q.pilares.dinero===antes.dinero&&q.pilares.salud===antes.salud-5&&q.pilares.cordura===antes.cordura+5,'al jubilarte se apaga el trabajo y entra la jubilación '+JSON.stringify(q.pilares)); }
+{ const q=new Partida(datos,{sexo:'M'}); q.flags.clear(); q.avanzarHasta(70); assert(q.flags.has('jubilado'),'jubilación automática'); }
 { const q=new Partida(datos,{sexo:'F'}); q.fin={causa:{tipo:'muerte',pilar:'vinculos',extremo:100},anio:9,pilares:q.pilares}; assert(construirNecrologia(q).texto.includes('gusanitos'),'muerte infantil por vínculos al 100'); }
 assert(aplicarGenero('maj{o/a} {el/la} señor{/a}','F')==='maja la señora','género F'); assert(aplicarGenero('maj{o/a}','M')==='majo','género M');
 // muerte y necrológica
 p=new Partida(datos,{sexo:'F'}); p.carta=p.porId.get('obstetra'); p.pilares.salud=5; p.elegir('derecha'); assert(p.fin?.causa.pilar==='salud','muerte por salud 0');
-p=new Partida(datos,{sexo:'F'}); p.avanzarHasta(100); p.siguienteCarta(); p.elegir('izquierda'); assert(p.fin?.causa.tipo==='centenario','centenario');
+p=new Partida(datos,{sexo:'F'}); p.flags.clear(); p.avanzarHasta(100); p.siguienteCarta(); p.elegir('izquierda'); assert(p.fin?.causa.tipo==='centenario','centenario');
 assert(construirNecrologia(p).titulo==='Condena prorrogada' && construirNecrologia(p).cabecera==='Fe de vida','fluorescente: condena prorrogada');
 // profesiones excluyentes y cartas que abarcan dos etapas
 p=new Partida(datos,{sexo:'M'}); p.flags.add('oficinista'); p.carta=p.porId.get('examen_mir'); p.elegir('izquierda');
@@ -58,8 +62,8 @@ assert(p.cola.length===1 && !require_ok(p),'epidural encolada pero no sale a hom
 function require_ok(p){ for(let k=0;k<4;k++){ const c=p.siguienteCarta(); if(c?.id==='epidural') return true; for(const x in p.pilares)p.pilares[x]=50; p.elegir('izquierda'); } return false; }
 p=new Partida(datos,{sexo:'M'}); p.carta=p.porId.get('boda'); p.elegir('izquierda'); assert(p.flags.has('casado')&&!p.flags.has('soltero'),'boda: casado');
 p.carta=p.porId.get('divorcio'); p.elegir('izquierda'); assert(p.flags.has('divorciado')&&!p.flags.has('casado'),'divorcio: divorciado');
-p=new Partida(datos,{sexo:'F'}); p.avanzarHasta(100); assert(p.siguienteCarta()?.id==='centenario','carta del año 100'); p.elegir('izquierda'); assert(p.fin?.causa.tipo==='centenario','la carta final termina la partida');
-p=new Partida(datos,{sexo:'M',rasgoId:'genetica_de_cucaracha'}); e=p.calcularEfectos({salud:-10}); const e2=p.calcularEfectos({salud:10}); assert(e.salud===-7&&e2.salud===7,'cucaracha pérdidas x0.65 (−6.5→−7), ganancias x0.7');
+p=new Partida(datos,{sexo:'F'}); p.flags.clear(); p.avanzarHasta(100); assert(p.siguienteCarta()?.id==='centenario','carta del año 100'); p.elegir('izquierda'); assert(p.fin?.causa.tipo==='centenario','la carta final termina la partida');
+p=new Partida(datos,{sexo:'M',rasgoId:'genetica_de_cucaracha'}); e=p.calcularEfectos({salud:-10}); const e2=p.calcularEfectos({salud:10}); assert(e.salud===-5&&e2.salud===7,'cucaracha pérdidas x0.5, ganancias x0.7');
 p=new Partida(datos,{sexo:'F'}); p.avanzarHasta(9); p.siguienteCarta(); p.pilares.dinero=105; p.comprobarMuerte(); assert(construirNecrologia(p).texto.includes('atragantada'),'muerte infantil por dinero 100, en femenino');
 // desbloqueo por cualquier extremo
 { const nuevos=evaluarDesbloqueos(datos,{causa:{tipo:'muerte',pilar:'cordura',extremo:0}},[]); assert(nuevos.some(r=>r.id==='sindrome_del_impostor'),'impostor se desbloquea también con Cordura a 0'); }
@@ -79,7 +83,7 @@ assert(datos.cartas.find(c=>c.id==='curso_inem').etapa==='18-49','curso del INEM
   assert(p2 && p2.carta.id===p1.carta.id && p2.anio===p1.anio && JSON.stringify(p2.pilares)===JSON.stringify(p1.pilares) && [...p2.flags].join()===[...p1.flags].join() && p2.rasgo.id==='hijo_de_papa','restaurar partida guardada (año '+p1.anio+')'); }
 { const c=datos.cartas.find(x=>x.id==='centenario'); const a=new Partida(datos,{sexo:'M'}); const b=new Partida(datos,{sexo:'M'}); b.flags.add('con_hijos');
   assert(!a.textoDe(c).includes('biznietos') && b.textoDe(c).includes('biznietos'),'biznietos solo con hijos'); }
-{ const a=new Partida(datos,{sexo:'F'}); a.avanzarHasta(100); a.siguienteCarta(); a.elegir('derecha'); const n=construirNecrologia(a);
+{ const a=new Partida(datos,{sexo:'F'}); a.flags.clear(); a.avanzarHasta(100); a.siguienteCarta(); a.elegir('derecha'); const n=construirNecrologia(a);
   assert(n.texto.includes('guardería') && n.rango==='Edad oficial: 00 años' && n.cabecera==='Fe de vida','la prórroga: fe de vida, edad 00'); }
 // anclas alternativas y arcos
 { const vistos={}; for(let s=1;s<=300;s++){ const p=new Partida(datos,{sexo:'M',rng:rngSemilla(s)}); const c0=p.siguienteCarta(); p.elegir('izquierda'); const c1=p.siguienteCarta(); vistos[c0.id]=(vistos[c0.id]||0)+1; vistos[c1.id]=(vistos[c1.id]||0)+1; if(c0.anio!==0||c1.anio!==1) vistos.mal=(vistos.mal||0)+1; }

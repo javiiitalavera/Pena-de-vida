@@ -1,5 +1,5 @@
 {
-  "_nota": "Comodines de un solo uso. 'accion': descartar | invertir | congelar (pilar, valor, anios) | efecto_directo (efectos). 'desbloqueo': inicial | edad (min) | muerte (pilar y extremo opcionales) | centenario.",
+  "_nota": "Comodines de un solo uso. 'accion': descartar | invertir | revelar | congelar (pilar, valor, anios) | efecto_directo (efectos). 'desbloqueo': inicial | edad (min) | muerte (pilar y extremo opcionales) | centenario.",
   "comodines": [
     {
       "id": "bomba_humo",
@@ -46,8 +46,8 @@
     {
       "id": "segunda_opinion",
       "nombre": "Segunda opinión",
-      "descripcion": "Invierte los efectos de la carta actual.",
-      "accion": "invertir",
+      "descripcion": "Ves exactamente cuánto sube y baja cada barra con cada opción de esta carta.",
+      "accion": "revelar",
       "desbloqueo": {
         "tipo": "muerte",
         "extremo": 100,

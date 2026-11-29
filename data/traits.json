@@ -14,7 +14,7 @@
     {
       "id": "hijo_de_papa",
       "nombre": "Hij{o/a} de Papá",
-      "ventaja": "Empiezas con Dinero a 80 y las pérdidas de Dinero se reducen a la mitad.",
+      "ventaja": "Empiezas con Dinero a 65 y papá te pasa +10 de Dinero cada 6 años.",
       "contrapartida": "Las pérdidas de Cordura te afectan un 50% más.",
       "desbloqueo": {
         "tipo": "muerte",
@@ -22,14 +22,16 @@
         "texto": "Morir por Dinero (a 0 o a 100)"
       },
       "inicio": {
-        "dinero": 80
+        "dinero": 65
       },
       "reglas": [
         {
-          "tipo": "multiplicador",
-          "pilar": "dinero",
-          "signo": "negativo",
-          "mult": 0.5
+          "tipo": "periodico",
+          "cada_anios": 6,
+          "efectos": {
+            "dinero": 10
+          },
+          "mensaje": "La paga de papá"
         },
         {
           "tipo": "multiplicador",
@@ -84,7 +86,7 @@
     {
       "id": "genetica_de_cucaracha",
       "nombre": "Genética de Cucaracha",
-      "ventaja": "Las pérdidas de Salud se reducen un 35%.",
+      "ventaja": "Las pérdidas de Salud se reducen a la mitad.",
       "contrapartida": "Las subidas de Salud se reducen un 30%.",
       "desbloqueo": {
         "tipo": "muerte",
@@ -96,7 +98,7 @@
           "tipo": "multiplicador",
           "pilar": "salud",
           "signo": "negativo",
-          "mult": 0.65
+          "mult": 0.5
         },
         {
           "tipo": "multiplicador",
@@ -110,7 +112,7 @@
       "id": "sindrome_del_impostor",
       "nombre": "Síndrome del Impostor",
       "ventaja": "Ganas un 50% más de Dinero y Vínculos.",
-      "contrapartida": "Cada 5 años pierdes 5 de Cordura.",
+      "contrapartida": "Cada 4 años pierdes 5 de Cordura.",
       "desbloqueo": {
         "tipo": "muerte",
         "pilar": "cordura",
@@ -131,7 +133,7 @@
         },
         {
           "tipo": "periodico",
-          "cada_anios": 5,
+          "cada_anios": 4,
           "efectos": {
             "cordura": -5
           },

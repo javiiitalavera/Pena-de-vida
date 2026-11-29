@@ -67,175 +67,209 @@
     ]
   },
   "efectos_flags": {
-    "_nota": "Modificadores sutiles mientras el estado de vida esté activo (mismas reglas que los rasgos).",
-    "ciudad": [
-      {
-        "tipo": "multiplicador",
-        "pilar": "dinero",
-        "signo": "positivo",
-        "mult": 1.1
-      },
-      {
-        "tipo": "multiplicador",
-        "pilar": "vinculos",
-        "signo": "positivo",
-        "mult": 0.9
-      }
-    ],
-    "pueblo": [
-      {
-        "tipo": "multiplicador",
-        "pilar": "vinculos",
-        "signo": "positivo",
-        "mult": 1.1
-      },
-      {
-        "tipo": "multiplicador",
-        "pilar": "dinero",
-        "signo": "positivo",
-        "mult": 0.9
-      }
-    ],
+    "_nota": "Lo que tu situación de vida hace a las barras mientras dura. 'periodico' suma o resta cada X años; una regla con excluye_flags se apaga si tienes ese estado (el trabajo se acaba al jubilarte).",
     "medico": [
       {
-        "tipo": "multiplicador",
-        "pilar": "dinero",
-        "signo": "positivo",
-        "mult": 1.15
-      },
-      {
-        "tipo": "multiplicador",
-        "pilar": "cordura",
-        "signo": "negativo",
-        "mult": 1.1
-      }
-    ],
-    "funcionario": [
-      {
-        "tipo": "multiplicador",
-        "pilar": "dinero",
-        "signo": "negativo",
-        "mult": 0.85
-      },
-      {
-        "tipo": "multiplicador",
-        "pilar": "cordura",
-        "signo": "positivo",
-        "mult": 0.9
-      }
-    ],
-    "profesor": [
-      {
-        "tipo": "multiplicador",
-        "pilar": "vinculos",
-        "signo": "positivo",
-        "mult": 1.15
-      },
-      {
-        "tipo": "multiplicador",
-        "pilar": "salud",
-        "signo": "negativo",
-        "mult": 1.1
-      }
-    ],
-    "hosteleria": [
-      {
-        "tipo": "multiplicador",
-        "pilar": "dinero",
-        "signo": "positivo",
-        "mult": 1.1
-      },
-      {
-        "tipo": "multiplicador",
-        "pilar": "salud",
-        "signo": "negativo",
-        "mult": 1.15
+        "tipo": "periodico",
+        "cada_anios": 5,
+        "efectos": {
+          "dinero": 5,
+          "salud": -5
+        },
+        "excluye_flags": [
+          "jubilado"
+        ]
       }
     ],
     "informatico": [
       {
-        "tipo": "multiplicador",
-        "pilar": "dinero",
-        "signo": "positivo",
-        "mult": 1.15
-      },
-      {
-        "tipo": "multiplicador",
-        "pilar": "vinculos",
-        "signo": "positivo",
-        "mult": 0.9
+        "tipo": "periodico",
+        "cada_anios": 5,
+        "efectos": {
+          "dinero": 5,
+          "vinculos": -5
+        },
+        "excluye_flags": [
+          "jubilado"
+        ]
       }
     ],
     "oficinista": [
       {
-        "tipo": "multiplicador",
-        "pilar": "dinero",
-        "signo": "negativo",
-        "mult": 0.9
-      },
+        "tipo": "periodico",
+        "cada_anios": 5,
+        "efectos": {
+          "dinero": 5,
+          "cordura": -5
+        },
+        "excluye_flags": [
+          "jubilado"
+        ]
+      }
+    ],
+    "funcionario": [
       {
-        "tipo": "multiplicador",
-        "pilar": "cordura",
-        "signo": "negativo",
-        "mult": 1.1
+        "tipo": "periodico",
+        "cada_anios": 5,
+        "efectos": {
+          "cordura": 5,
+          "salud": -5
+        },
+        "excluye_flags": [
+          "jubilado"
+        ]
+      }
+    ],
+    "profesor": [
+      {
+        "tipo": "periodico",
+        "cada_anios": 5,
+        "efectos": {
+          "vinculos": 5,
+          "cordura": -5
+        },
+        "excluye_flags": [
+          "jubilado"
+        ]
+      }
+    ],
+    "hosteleria": [
+      {
+        "tipo": "periodico",
+        "cada_anios": 5,
+        "efectos": {
+          "vinculos": 5,
+          "salud": -5
+        },
+        "excluye_flags": [
+          "jubilado"
+        ]
       }
     ],
     "autonomo": [
       {
-        "tipo": "multiplicador",
-        "pilar": "dinero",
-        "signo": "ambos",
-        "mult": 1.2
+        "tipo": "periodico",
+        "cada_anios": 5,
+        "efectos": {
+          "dinero": 8,
+          "cordura": -5,
+          "salud": -3
+        },
+        "excluye_flags": [
+          "jubilado"
+        ]
       }
     ],
     "desempleado": [
       {
-        "tipo": "multiplicador",
-        "pilar": "dinero",
-        "signo": "positivo",
-        "mult": 0.85
-      },
+        "tipo": "periodico",
+        "cada_anios": 5,
+        "efectos": {
+          "dinero": -5,
+          "cordura": -5
+        },
+        "excluye_flags": [
+          "jubilado"
+        ]
+      }
+    ],
+    "jubilado": [
       {
-        "tipo": "multiplicador",
-        "pilar": "cordura",
-        "signo": "positivo",
-        "mult": 1.1
+        "tipo": "periodico",
+        "cada_anios": 5,
+        "efectos": {
+          "salud": -5,
+          "cordura": 5
+        }
       }
     ],
     "con_hijos": [
       {
-        "tipo": "multiplicador",
-        "pilar": "vinculos",
-        "signo": "positivo",
-        "mult": 1.1
-      },
+        "tipo": "periodico",
+        "cada_anios": 5,
+        "efectos": {
+          "dinero": -5,
+          "vinculos": 5
+        }
+      }
+    ],
+    "casado": [
       {
-        "tipo": "multiplicador",
-        "pilar": "dinero",
-        "signo": "negativo",
-        "mult": 1.1
+        "tipo": "periodico",
+        "cada_anios": 6,
+        "efectos": {
+          "vinculos": 5,
+          "cordura": -3
+        }
+      }
+    ],
+    "soltero": [
+      {
+        "tipo": "periodico",
+        "cada_anios": 6,
+        "efectos": {
+          "cordura": 3,
+          "vinculos": -5
+        },
+        "desde": 28
+      }
+    ],
+    "divorciado": [
+      {
+        "tipo": "periodico",
+        "cada_anios": 6,
+        "efectos": {
+          "dinero": -5,
+          "cordura": -3
+        }
+      }
+    ],
+    "viudo": [
+      {
+        "tipo": "periodico",
+        "cada_anios": 5,
+        "efectos": {
+          "vinculos": -5
+        }
+      }
+    ],
+    "ciudad": [
+      {
+        "tipo": "periodico",
+        "cada_anios": 6,
+        "efectos": {
+          "dinero": 3,
+          "vinculos": -3
+        }
+      }
+    ],
+    "pueblo": [
+      {
+        "tipo": "periodico",
+        "cada_anios": 6,
+        "efectos": {
+          "vinculos": 3,
+          "dinero": -3
+        }
       }
     ],
     "fumador": [
       {
-        "tipo": "multiplicador",
-        "pilar": "salud",
-        "signo": "negativo",
-        "mult": 1.1
-      },
-      {
-        "tipo": "multiplicador",
-        "pilar": "cordura",
-        "signo": "positivo",
-        "mult": 1.1
+        "tipo": "periodico",
+        "cada_anios": 5,
+        "efectos": {
+          "salud": -5,
+          "cordura": 3
+        }
       }
     ],
     "hernia_discal": [
       {
-        "tipo": "multiplicador",
-        "pilar": "salud",
-        "signo": "negativo",
-        "mult": 1.1
+        "tipo": "periodico",
+        "cada_anios": 6,
+        "efectos": {
+          "salud": -5
+        }
       }
     ],
     "_nombres": {
@@ -251,7 +285,12 @@
       "desempleado": "Parad{o/a}",
       "con_hijos": "{Padre/Madre}",
       "fumador": "Fumador{/a}",
-      "hernia_discal": "Hernia discal"
+      "hernia_discal": "Hernia discal",
+      "jubilado": "Jubilad{o/a}",
+      "casado": "Casad{o/a}",
+      "soltero": "Solter{o/a}",
+      "divorciado": "Divorciad{o/a}",
+      "viudo": "Viud{o/a}"
     }
   },
   "dificultad": {
@@ -376,5 +415,16 @@
   "imagenes": {
     "cartas": "assets/cards/{id}.webp",
     "personajes": "assets/characters/{personaje}.webp"
+  },
+  "jubilacion_automatica": {
+    "_nota": "Si no ha salido la carta de la jubilación, a esta edad te jubilan igual.",
+    "edad": 68,
+    "flag": "jubilado",
+    "mensaje": "Te jubilan. Sin despedida."
+  },
+  "mazo_tematico": {
+    "_nota": "Desde esta edad, esta proporción de cartas sale de las que dependen de tu situación (requiere_flags).",
+    "desde": 20,
+    "proporcion": 0.5
   }
 }
