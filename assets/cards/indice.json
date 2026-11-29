@@ -1,6 +1,7 @@
 {
   "ilustraciones": [
     "abuela_anis",
+    "accidente_oficina",
     "acne",
     "afonia_cronica",
     "airbnb_clandestino",
@@ -248,10 +249,12 @@
     "reloj_biologico",
     "renovacion_carnet",
     "resaca_dos_copas",
+    "resaca_imposible",
     "residencia_bingo",
     "reunion_diaria",
     "rey_mago_comercial",
     "rrhh_junior_senior",
+    "ruptura",
     "sala_profesores",
     "seguro_coche",
     "seguro_decesos",
@@ -284,6 +287,7 @@
     "termostato",
     "test_apgar",
     "test_embarazo",
+    "testamento",
     "testamento_vital",
     "tinder_45",
     "tio_cubata",
@@ -310,6 +314,7 @@
     "vuelo_retrasado",
     "vuelta_a_casa",
     "wallapop_familiar",
-    "whatsapp_colegio"
+    "whatsapp_colegio",
+    "yogur_caducado"
   ]
 }

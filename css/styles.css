@@ -482,7 +482,10 @@ h2 { font-family: var(--serif); font-weight: normal; font-size: 1.6rem; margin: 
 .lista-mods { list-style: none; margin: 0 0 14px; padding: 0; }
 .lista-mods li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-bottom: 1px solid #bfb29d; }
 .lista-mods b { font-size: 1.05rem; }
-.lista-mods span { font: 0.85rem/1.35 var(--sans); color: rgba(29, 26, 20, 0.75); }
+.lista-mods span { display: flex; align-items: center; gap: 4px; font: 0.9rem/1.35 var(--sans); color: rgba(29, 26, 20, 0.8); }
+.lista-mods .mod-ico { display: inline-flex; font-style: normal; }
+.lista-mods .mod-ico .icono { width: 18px; height: 18px; }
+.lista-mods .mod-flecha { font-style: normal; font-weight: 600; }
 
 .mods-hueco { position: relative; justify-self: start; display: inline-flex; }
 
@@ -510,3 +513,4 @@ h2 { font-family: var(--serif); font-weight: normal; font-size: 1.6rem; margin: 
   50% { color: var(--tinta); border-color: var(--tinta); box-shadow: 0 0 0 5px rgba(236, 228, 210, 0.18); opacity: 0.55; }
 }
 @media (prefers-reduced-motion: reduce) { .icono-btn.avisa { animation: none; border-color: var(--tinta); color: var(--tinta); } }
+#titulo-mods { font-size: 1.35rem; line-height: 1.2; }

@@ -521,15 +521,21 @@ function porcentaje(mult) {
   return `${p > 0 ? '+' : '−'}${Math.abs(p)} %`;
 }
 
+// Cada regla en una línea de iconos: barra, flecha (sube / baja) y cuánto. El texto largo queda en el title.
 function describirRegla(r) {
-  const nombre = (id) => nombrePilar(id);
+  const ico = (id) => {
+    const p = datos.config.pilares.find((x) => x.id === id);
+    return `<i class="mod-ico" title="${escapar(nombrePilar(id))}">${icono(p?.icono || id)}</i>`;
+  };
+  const flecha = (signo) => `<i class="mod-flecha">${signo === 'positivo' ? '↑' : '↓'}</i>`;
+  const cifras = (ef) => Object.entries(ef).map(([p, v]) => `${v > 0 ? '+' : '−'}${Math.abs(v)} ${ico(p)}`).join(' ');
   if (r.tipo === 'multiplicador') {
-    if (r.signo === 'ambos') return `${nombre(r.pilar)} ×${String(r.mult).replace('.', ',')}`;
-    return `${r.signo === 'positivo' ? 'Ganancias' : 'Pérdidas'} de ${nombre(r.pilar)} ${porcentaje(r.mult)}`;
+    if (r.signo === 'ambos') return `${ico(r.pilar)} ×${String(r.mult).replace('.', ',')}`;
+    return `${ico(r.pilar)}${flecha(r.signo)} ${porcentaje(r.mult)}`;
   }
-  if (r.tipo === 'anula') return `Bajar ${nombre(r.si.pilar)} no baja ${nombre(r.anula.pilar)}`;
-  if (r.tipo === 'transferencia') return `Bajar ${nombre(r.si.pilar)}: ${Object.entries(r.efectos).map(([p, v]) => `${v > 0 ? '+' : '−'}${Math.abs(v)} ${nombre(p)}`).join(', ')}`;
-  if (r.tipo === 'periodico') return `Cada ${r.cada_anios} años: ${Object.entries(r.efectos).map(([p, v]) => `${v > 0 ? '+' : '−'}${Math.abs(v)} ${nombre(p)}`).join(', ')}`;
+  if (r.tipo === 'anula') return `${ico(r.si.pilar)}${flecha('negativo')} → ${ico(r.anula.pilar)} =`;
+  if (r.tipo === 'transferencia') return `${ico(r.si.pilar)}${flecha('negativo')} → ${cifras(r.efectos)}`;
+  if (r.tipo === 'periodico') return `${cifras(r.efectos)} / ${r.cada_anios} años`;
   return '';
 }
 
@@ -561,8 +567,10 @@ function pintarModificadores() {
 function abrirModificadores() {
   if (ocupado) return;
   $('lista-mods').innerHTML = modificadoresActuales()
-    .map((m) => `<li><b>${escapar(m.nombre)}</b>${m.detalle.map((d) => `<span>${escapar(d)}</span>`).join('')}</li>`)
+    .map((m) => `<li><b>${escapar(m.nombre)}</b>${m.detalle.map((d) => `<span>${d}</span>`).join('')}</li>`)
     .join('');
+  const rasgo = partida.rasgo ? aplicarGenero(partida.rasgo.nombre, partida.sexo) : '';
+  $('titulo-mods').textContent = [partida.sexo === 'F' ? 'Mujer' : 'Hombre', rasgo, `${partida.anio} años`].filter(Boolean).join(' · ');
   modsVistos = firmaModificadores();
   $('btn-mods').classList.remove('avisa');
   $('dialogo-mods').showModal();
@@ -725,7 +733,7 @@ function conectarEventos() {
   prepararAudio();
   $('btn-nueva').addEventListener('click', nacer);
   $('btn-continuar').addEventListener('click', continuar);
-  $('btn-otra').addEventListener('click', nacer);
+  $('btn-otra').addEventListener('click', pintarInicio);
   $('btn-compartir').addEventListener('click', () => compartirNecrologia(ultimaNecrologia));
   $('stats-inicio').addEventListener('click', pintarArchivo);
   $('btn-volver-archivo').addEventListener('click', pintarInicio);

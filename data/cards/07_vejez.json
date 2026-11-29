@@ -841,7 +841,7 @@
         }
       },
       "derecha": {
-        "texto": "Poner el aire y ver concursos",
+        "texto": "Aire a tope y concursos",
         "efectos": {
           "salud": 10,
           "dinero": -10
