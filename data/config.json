@@ -30,12 +30,12 @@
   "edad_final": 100,
   "cartas_por_anio": 0.5,
   "ritmo_juventud": {
-    "_nota": "Hasta esta edad, una carta por año.",
-    "hasta": 24,
+    "_nota": "Antes de esta edad, una carta por año (0, 1, 2… 25).",
+    "hasta": 26,
     "cartas_por_anio": 1
   },
   "ritmo_vejez": {
-    "desde": 75,
+    "desde": 65,
     "anios": 3
   },
   "flags_iniciales": [
