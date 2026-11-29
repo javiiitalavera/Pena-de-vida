@@ -471,10 +471,7 @@
         "efectos": {
           "dinero": 15,
           "salud": -15
-        },
-        "remove_flags": [
-          "desempleado"
-        ]
+        }
       },
       "lote": 8
     },
@@ -499,6 +496,9 @@
           "informatico"
         ],
         "prioridad_con_flags": [
+          "via_autonomo"
+        ],
+        "requiere_flags": [
           "via_autonomo"
         ]
       },

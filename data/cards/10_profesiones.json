@@ -169,6 +169,9 @@
         ],
         "prioridad_con_flags": [
           "via_funcionario"
+        ],
+        "requiere_flags": [
+          "via_funcionario"
         ]
       },
       "izquierda": {
@@ -311,6 +314,9 @@
         ],
         "prioridad_con_flags": [
           "via_profesor"
+        ],
+        "requiere_flags": [
+          "via_profesor"
         ]
       },
       "izquierda": {
@@ -452,6 +458,9 @@
         ],
         "prioridad_con_flags": [
           "via_hosteleria"
+        ],
+        "requiere_flags": [
+          "via_hosteleria"
         ]
       },
       "izquierda": {
@@ -562,8 +571,8 @@
           "salud": 15,
           "dinero": -23
         },
-        "remove_flags": [
-          "hosteleria"
+        "add_flags": [
+          "jubilado"
         ]
       },
       "lote": 4,
@@ -594,6 +603,9 @@
           "oficinista"
         ],
         "prioridad_con_flags": [
+          "via_informatico"
+        ],
+        "requiere_flags": [
           "via_informatico"
         ]
       },

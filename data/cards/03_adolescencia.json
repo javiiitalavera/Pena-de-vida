@@ -137,8 +137,7 @@
     },
     {
       "id": "selectividad",
-      "tipo": "ancla",
-      "anio": 18,
+      "tipo": "etapa",
       "nombre": "El Examen de Selectividad",
       "personaje": "companero_examen",
       "texto": "No te sabes ni una pregunta de Historia, pero el de al lado tiene la letra muy grande y buena caligrafía.",
@@ -147,7 +146,10 @@
         "efectos": {
           "dinero": 15,
           "cordura": -15
-        }
+        },
+        "add_flags": [
+          "selectividad"
+        ]
       },
       "derecha": {
         "texto": "Dejarlo en blanco",
@@ -155,10 +157,23 @@
           "dinero": -23,
           "cordura": 15
         },
-        "hito_biografico": "Entregó la Selectividad en blanco por principios."
+        "hito_biografico": "Entregó la Selectividad en blanco por principios.",
+        "add_flags": [
+          "selectividad"
+        ]
       },
       "lote": 2,
-      "grupo": "selectividad"
+      "etapa": "18-29",
+      "edad": [
+        18,
+        19
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "selectividad"
+        ]
+      }
     },
     {
       "id": "pizarra_ereccion",
@@ -331,9 +346,7 @@
     },
     {
       "id": "vocacion_nota_corte",
-      "tipo": "ancla",
-      "anio": 16,
-      "grupo": "vocacion",
+      "tipo": "etapa",
       "nombre": "La Nota de Corte",
       "texto": "Tu orientador dice que te da para Medicina «si no sales de casa en dos años». Tu madre ya ha dicho en el pueblo que vas a ser médic{o/a}.",
       "izquierda": {
@@ -376,13 +389,27 @@
           }
         ]
       },
-      "lote": 21
+      "lote": 21,
+      "etapa": "12-17",
+      "edad": [
+        15,
+        17
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "via_autonomo",
+          "via_funcionario",
+          "via_hosteleria",
+          "via_informatico",
+          "via_medicina",
+          "via_profesor"
+        ]
+      }
     },
     {
       "id": "vocacion_feria",
-      "tipo": "ancla",
-      "anio": 16,
-      "grupo": "vocacion",
+      "tipo": "etapa",
       "nombre": "La Feria de Universidades",
       "texto": "Pasas la mañana entre folletos y bolígrafos gratis. En un estand prometen sueldos de seis cifras; en el de al lado, una plaza fija para siempre.",
       "izquierda": {
@@ -425,13 +452,27 @@
           }
         ]
       },
-      "lote": 21
+      "lote": 21,
+      "etapa": "12-17",
+      "edad": [
+        15,
+        17
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "via_autonomo",
+          "via_funcionario",
+          "via_hosteleria",
+          "via_informatico",
+          "via_medicina",
+          "via_profesor"
+        ]
+      }
     },
     {
       "id": "vocacion_verano",
-      "tipo": "ancla",
-      "anio": 16,
-      "grupo": "vocacion",
+      "tipo": "etapa",
       "nombre": "El Verano de los Dieciséis",
       "texto": "Tus amigos se van al pueblo; tú tienes que decidir cómo ganar tus primeros euros antes de que acabe agosto.",
       "izquierda": {
@@ -474,7 +515,23 @@
           }
         ]
       },
-      "lote": 21
+      "lote": 21,
+      "etapa": "12-17",
+      "edad": [
+        15,
+        17
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "via_autonomo",
+          "via_funcionario",
+          "via_hosteleria",
+          "via_informatico",
+          "via_medicina",
+          "via_profesor"
+        ]
+      }
     }
   ]
 }

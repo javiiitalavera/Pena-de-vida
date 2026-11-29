@@ -1303,8 +1303,7 @@
     },
     {
       "id": "cruce_pueblo_ciudad",
-      "tipo": "ancla",
-      "anio": 20,
+      "tipo": "etapa",
       "nombre": "La Maleta de los Veinte",
       "texto": "Tus amigos se marchan a buscar trabajo a la capital mientras el pueblo se queda cada invierno un poco más vacío. Te toca elegir dónde echas raíces.",
       "izquierda": {
@@ -1331,7 +1330,19 @@
         "consecuencia": "Te quedas en el pueblo: vivirás más despacio, pero bajo vigilancia vecinal.",
         "hito_biografico": "Decidió quedarse en su pueblo mientras casi toda su quinta se marchaba."
       },
-      "lote": 19
+      "lote": 19,
+      "etapa": "18-29",
+      "edad": [
+        19,
+        22
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "ciudad",
+          "pueblo"
+        ]
+      }
     },
     {
       "id": "ciudad_zulo_alquiler",

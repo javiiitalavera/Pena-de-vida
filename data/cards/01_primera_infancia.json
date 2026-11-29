@@ -2,8 +2,7 @@
   "cartas": [
     {
       "id": "obstetra",
-      "tipo": "ancla",
-      "anio": 0,
+      "tipo": "etapa",
       "nombre": "El Obstetra",
       "personaje": "obstetra",
       "texto": "Tienes el cordón umbilical rodeándote el cuello. Tu padre acaba de desmayarse y el médico tiene prisa porque juega el Madrid.",
@@ -12,22 +11,37 @@
         "efectos": {
           "salud": 15,
           "vinculos": -15
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
       "derecha": {
         "texto": "Quedarte morad{o/a}, a ver",
         "efectos": {
           "salud": -23,
           "vinculos": 15
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
       "lote": 1,
-      "grupo": "nacimiento"
+      "etapa": "0-3",
+      "edad": [
+        0,
+        0
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "nacimiento"
+        ]
+      }
     },
     {
       "id": "pediatra_vacunas",
-      "tipo": "ancla",
-      "anio": 1,
+      "tipo": "etapa",
       "nombre": "El Pediatra",
       "personaje": "pediatra",
       "texto": "Te va a poner tres vacunas seguidas. Tus padres tienen cara de haber leído demasiados foros de internet esta semana.",
@@ -36,17 +50,33 @@
         "efectos": {
           "salud": 15,
           "cordura": -15
-        }
+        },
+        "add_flags": [
+          "primer_anio"
+        ]
       },
       "derecha": {
         "texto": "Patalear nivel exorcista",
         "efectos": {
           "salud": -15,
           "cordura": 15
-        }
+        },
+        "add_flags": [
+          "primer_anio"
+        ]
       },
       "lote": 2,
-      "grupo": "primer_anio"
+      "etapa": "0-3",
+      "edad": [
+        1,
+        2
+      ],
+      "condiciones": {
+        "prioridad": "alta",
+        "excluye_flags": [
+          "primer_anio"
+        ]
+      }
     },
     {
       "id": "enchufe",
@@ -222,9 +252,7 @@
     },
     {
       "id": "parto_festivo",
-      "tipo": "ancla",
-      "anio": 0,
-      "grupo": "nacimiento",
+      "tipo": "etapa",
       "nombre": "Parto en Festivo",
       "personaje": "obstetra",
       "texto": "Naces un domingo de agosto a las cuatro de la tarde. El obstetra se está perdiendo la paella y tiene prisa por acabar contigo.",
@@ -233,22 +261,37 @@
         "efectos": {
           "salud": 15,
           "vinculos": -15
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
       "derecha": {
         "texto": "Salir en silencio",
         "efectos": {
           "vinculos": 15,
           "salud": -15
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
-      "lote": 16
+      "lote": 16,
+      "etapa": "0-3",
+      "edad": [
+        0,
+        0
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "nacimiento"
+        ]
+      }
     },
     {
       "id": "el_parecido",
-      "tipo": "ancla",
-      "anio": 0,
-      "grupo": "nacimiento",
+      "tipo": "etapa",
       "nombre": "El Parecido",
       "personaje": "abuela",
       "texto": "Toda la familia se agolpa en la cuna. Tu abuela paterna frunce el ceño y dice en voz alta que 'no te pareces en nada a tu padre'.",
@@ -257,22 +300,37 @@
         "efectos": {
           "cordura": 15,
           "vinculos": -15
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
       "derecha": {
         "texto": "Sonreír a la abuela",
         "efectos": {
           "vinculos": 15,
           "cordura": -15
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
-      "lote": 16
+      "lote": 16,
+      "etapa": "0-3",
+      "edad": [
+        0,
+        0
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "nacimiento"
+        ]
+      }
     },
     {
       "id": "nombre_antiguo",
-      "tipo": "ancla",
-      "anio": 0,
-      "grupo": "nacimiento",
+      "tipo": "etapa",
       "nombre": "El Nombre del Abuelo",
       "personaje": "abuela",
       "texto": "Tu abuela insiste en que te pongan el nombre de un antepasado que suena a notario de posguerra. Tus padres no se atreven a llevarle la contraria.",
@@ -281,7 +339,10 @@
         "efectos": {
           "cordura": 15,
           "vinculos": -15
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
       "derecha": {
         "texto": "Aceptar el nombre antiguo",
@@ -289,15 +350,27 @@
           "vinculos": 15,
           "cordura": -15
         },
-        "hito_biografico": "Nació con un nombre que ya sonaba viejo en la posguerra."
+        "hito_biografico": "Nació con un nombre que ya sonaba viejo en la posguerra.",
+        "add_flags": [
+          "nacimiento"
+        ]
       },
-      "lote": 18
+      "lote": 18,
+      "etapa": "0-3",
+      "edad": [
+        0,
+        0
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "nacimiento"
+        ]
+      }
     },
     {
       "id": "habitacion_compartida",
-      "tipo": "ancla",
-      "anio": 0,
-      "grupo": "nacimiento",
+      "tipo": "etapa",
       "nombre": "La Habitación Compartida",
       "personaje": "padres",
       "texto": "En la maternidad pública compartes cuarto con otra familia que ha traído a dieciocho primos y una fiambrera de croquetas.",
@@ -306,22 +379,37 @@
         "efectos": {
           "salud": -8,
           "cordura": 15
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
       "derecha": {
         "texto": "Dormir entre el jaleo",
         "efectos": {
           "salud": 15,
           "cordura": -15
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
-      "lote": 18
+      "lote": 18,
+      "etapa": "0-3",
+      "edad": [
+        0,
+        0
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "nacimiento"
+        ]
+      }
     },
     {
       "id": "test_apgar",
-      "tipo": "ancla",
-      "anio": 0,
-      "grupo": "nacimiento",
+      "tipo": "etapa",
       "nombre": "El Test de Apgar",
       "personaje": "obstetra",
       "texto": "Te ponen un 9 sobre 10 al nacer. Tu padre ya está preguntando al médico qué ha faltado para el 10.",
@@ -338,22 +426,37 @@
             "vinculos": -15
           },
           "mensaje": "El médico te baja a un 8. Tu padre suspira en silencio."
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
       "derecha": {
         "texto": "Dar buena impresión",
         "efectos": {
           "vinculos": 15,
           "cordura": -15
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
-      "lote": 18
+      "lote": 18,
+      "etapa": "0-3",
+      "edad": [
+        0,
+        0
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "nacimiento"
+        ]
+      }
     },
     {
       "id": "corte_cordon",
-      "tipo": "ancla",
-      "anio": 0,
-      "grupo": "nacimiento",
+      "tipo": "etapa",
       "nombre": "El Corte del Cordón",
       "personaje": "padre",
       "texto": "La matrona le ofrece las tijeras a tu padre para cortar el cordón umbilical. Está más blanco que la bata del médico y le tiembla el pulso.",
@@ -362,22 +465,37 @@
         "efectos": {
           "salud": -15,
           "cordura": 15
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
       "derecha": {
         "texto": "Quedarte quiet{o/a}",
         "efectos": {
           "salud": 15,
           "cordura": -8
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
-      "lote": 18
+      "lote": 18,
+      "etapa": "0-3",
+      "edad": [
+        0,
+        0
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "nacimiento"
+        ]
+      }
     },
     {
       "id": "primera_foto",
-      "tipo": "ancla",
-      "anio": 0,
-      "grupo": "nacimiento",
+      "tipo": "etapa",
       "nombre": "La Primera Foto",
       "personaje": "padres",
       "texto": "Llevas cuatro minutos fuera y pareces una patata arrugada, pero tus padres ya están mandando tu foto al grupo de la familia.",
@@ -386,22 +504,37 @@
         "efectos": {
           "cordura": 15,
           "vinculos": -8
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
       "derecha": {
         "texto": "Cerrar los ojos y dormir",
         "efectos": {
           "salud": 15,
           "vinculos": -15
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
-      "lote": 18
+      "lote": 18,
+      "etapa": "0-3",
+      "edad": [
+        0,
+        0
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "nacimiento"
+        ]
+      }
     },
     {
       "id": "carnet_equipo",
-      "tipo": "ancla",
-      "anio": 0,
-      "grupo": "nacimiento",
+      "tipo": "etapa",
       "nombre": "El Carnet de Socio",
       "personaje": "tio",
       "texto": "Tu tío aparece en el hospital con el carnet de socio de su equipo de fútbol antes de que tengas siquiera DNI.",
@@ -411,22 +544,37 @@
           "cordura": 15,
           "vinculos": -15
         },
-        "hito_biografico": "Rechazó el fútbol a los veinte minutos de nacer."
+        "hito_biografico": "Rechazó el fútbol a los veinte minutos de nacer.",
+        "add_flags": [
+          "nacimiento"
+        ]
       },
       "derecha": {
         "texto": "Agarrar el carnet",
         "efectos": {
           "vinculos": 15,
           "cordura": -15
-        }
+        },
+        "add_flags": [
+          "nacimiento"
+        ]
       },
-      "lote": 18
+      "lote": 18,
+      "etapa": "0-3",
+      "edad": [
+        0,
+        0
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "nacimiento"
+        ]
+      }
     },
     {
       "id": "primera_palabra",
-      "tipo": "ancla",
-      "anio": 1,
-      "grupo": "primer_anio",
+      "tipo": "etapa",
       "nombre": "La Primera Palabra",
       "personaje": "padres",
       "texto": "Tus padres llevan meses repitiendo 'mamá' y 'papá' como loros. Tú miras la tele y sueltas tu primera palabra clara.",
@@ -436,22 +584,37 @@
           "cordura": 15,
           "vinculos": -15
         },
-        "hito_biografico": "Su primera palabra fue 'cerveza'."
+        "hito_biografico": "Su primera palabra fue 'cerveza'.",
+        "add_flags": [
+          "primer_anio"
+        ]
       },
       "derecha": {
         "texto": "Decir «mamá»",
         "efectos": {
           "vinculos": 15,
           "cordura": -15
-        }
+        },
+        "add_flags": [
+          "primer_anio"
+        ]
       },
-      "lote": 16
+      "lote": 16,
+      "etapa": "0-3",
+      "edad": [
+        1,
+        2
+      ],
+      "condiciones": {
+        "prioridad": "alta",
+        "excluye_flags": [
+          "primer_anio"
+        ]
+      }
     },
     {
       "id": "parque_bolas",
-      "tipo": "ancla",
-      "anio": 1,
-      "grupo": "primer_anio",
+      "tipo": "etapa",
       "nombre": "El Parque de Bolas",
       "personaje": "bebe_rival",
       "texto": "Te sueltan en una piscina de bolas que no se limpia desde antes de que nacieras. Otro bebé te quita el chupete con total impunidad.",
@@ -460,16 +623,33 @@
         "efectos": {
           "salud": 15,
           "vinculos": -15
-        }
+        },
+        "add_flags": [
+          "primer_anio"
+        ]
       },
       "derecha": {
         "texto": "Chupar una bola",
         "efectos": {
           "salud": -15,
           "cordura": 15
-        }
+        },
+        "add_flags": [
+          "primer_anio"
+        ]
       },
-      "lote": 16
+      "lote": 16,
+      "etapa": "0-3",
+      "edad": [
+        1,
+        2
+      ],
+      "condiciones": {
+        "prioridad": "alta",
+        "excluye_flags": [
+          "primer_anio"
+        ]
+      }
     },
     {
       "id": "pure_verduras",

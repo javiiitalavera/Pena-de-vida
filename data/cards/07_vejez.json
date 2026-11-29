@@ -852,11 +852,10 @@
     },
     {
       "id": "cumple_75",
-      "tipo": "ancla",
-      "anio": 75,
-      "nombre": "El 75 Cumpleaños",
+      "tipo": "etapa",
+      "nombre": "La Ola de Calor",
       "personaje": "tarta",
-      "texto": "Cumples 75 años. Acabas de darte cuenta de que cuando en el telediario hablan de 'proteger a las personas mayores durante la ola de calor', se refieren a ti.",
+      "texto": "Acabas de darte cuenta de que cuando en el telediario hablan de 'proteger a las personas mayores durante la ola de calor', se refieren a ti.",
       "izquierda": {
         "texto": "Pasear a las tres de la tarde",
         "efectos": {
@@ -871,15 +870,22 @@
           "dinero": -15
         }
       },
-      "lote": 13
+      "lote": 13,
+      "etapa": "70-89",
+      "edad": [
+        72,
+        79
+      ],
+      "condiciones": {
+        "prioridad": "hito"
+      }
     },
     {
       "id": "cumple_85",
-      "tipo": "ancla",
-      "anio": 85,
-      "nombre": "El 85 Cumpleaños",
+      "tipo": "etapa",
+      "nombre": "El Regalo de Cumpleaños",
       "personaje": "batamanta",
-      "texto": "Cumples 85. Tus familiares te regalan una batamanta y unas zapatillas antideslizantes porque ya no saben qué comprarle a alguien que no sale de casa.",
+      "texto": "Por tu cumpleaños, tus familiares te regalan una batamanta y unas zapatillas antideslizantes porque ya no saben qué comprarle a alguien que no sale de casa.",
       "izquierda": {
         "texto": "Sonreír con resignación",
         "efectos": {
@@ -895,7 +901,15 @@
         },
         "hito_biografico": "Cambió unas zapatillas antideslizantes por whisky a los 85 años."
       },
-      "lote": 13
+      "lote": 13,
+      "etapa": "70-89",
+      "edad": [
+        82,
+        89
+      ],
+      "condiciones": {
+        "prioridad": "hito"
+      }
     },
     {
       "id": "termostato",

@@ -919,7 +919,10 @@
         "efectos": {
           "dinero": 23,
           "vinculos": -15
-        }
+        },
+        "add_flags": [
+          "jubilado"
+        ]
       },
       "derecha": {
         "texto": "Quedarte por fastidiar",

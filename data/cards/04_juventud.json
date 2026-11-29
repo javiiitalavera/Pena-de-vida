@@ -388,8 +388,7 @@
     },
     {
       "id": "mercado_laboral",
-      "tipo": "ancla",
-      "anio": 23,
+      "tipo": "etapa",
       "nombre": "El Mercado Laboral",
       "personaje": "consultora",
       "texto": "Ya tienes edad de cotizar. Una consultora gris te ofrece un cubículo sin ventanas con contrato indefinido; la alternativa es seguir buscando «tu vocación».",
@@ -408,7 +407,8 @@
           "via_funcionario",
           "via_hosteleria",
           "via_autonomo"
-        ]
+        ],
+        "prioridad": "hito"
       },
       "izquierda": {
         "texto": "Vender tu alma a la oficina",
@@ -435,7 +435,12 @@
           "desempleado"
         ]
       },
-      "lote": 14
+      "lote": 14,
+      "etapa": "18-29",
+      "edad": [
+        22,
+        29
+      ]
     },
     {
       "id": "clases_particulares",
@@ -579,9 +584,7 @@
     },
     {
       "id": "selectividad_calculadora",
-      "tipo": "ancla",
-      "anio": 18,
-      "grupo": "selectividad",
+      "tipo": "etapa",
       "nombre": "El Examen de Selectividad",
       "texto": "Examen de Matemáticas. Tu calculadora se queda sin pilas en el primer ejercicio y la del de al lado hace hasta gráficas.",
       "izquierda": {
@@ -589,7 +592,10 @@
         "efectos": {
           "dinero": 15,
           "vinculos": -15
-        }
+        },
+        "add_flags": [
+          "selectividad"
+        ]
       },
       "derecha": {
         "texto": "Hacer las cuentas a mano",
@@ -597,15 +603,27 @@
           "cordura": 15,
           "dinero": -15
         },
-        "hito_biografico": "Hizo la Selectividad de Matemáticas con lápiz y rencor."
+        "hito_biografico": "Hizo la Selectividad de Matemáticas con lápiz y rencor.",
+        "add_flags": [
+          "selectividad"
+        ]
       },
-      "lote": 21
+      "lote": 21,
+      "etapa": "18-29",
+      "edad": [
+        18,
+        19
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "selectividad"
+        ]
+      }
     },
     {
       "id": "selectividad_verbena",
-      "tipo": "ancla",
-      "anio": 18,
-      "grupo": "selectividad",
+      "tipo": "etapa",
       "nombre": "El Examen de Selectividad",
       "texto": "Es la noche antes del primer examen. Tus amigos te escriben desde la verbena del barrio: «una y nos vamos».",
       "izquierda": {
@@ -614,16 +632,33 @@
           "cordura": 15,
           "salud": -15
         },
-        "hito_biografico": "Hizo la Selectividad sin dormir y oliendo a verbena."
+        "hito_biografico": "Hizo la Selectividad sin dormir y oliendo a verbena.",
+        "add_flags": [
+          "selectividad"
+        ]
       },
       "derecha": {
         "texto": "Repasar hasta las tres",
         "efectos": {
           "dinero": 15,
           "cordura": -15
-        }
+        },
+        "add_flags": [
+          "selectividad"
+        ]
       },
-      "lote": 21
+      "lote": 21,
+      "etapa": "18-29",
+      "edad": [
+        18,
+        19
+      ],
+      "condiciones": {
+        "prioridad": "hito",
+        "excluye_flags": [
+          "selectividad"
+        ]
+      }
     }
   ]
 }
