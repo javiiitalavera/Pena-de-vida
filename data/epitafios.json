@@ -1,0 +1,4 @@
+{
+  "_nota": "Epitafios para la necrológica: sale uno al azar entre los que encajan. Campos opcionales: edad_min, edad_max, causa ('muerte', 'centenario' o 'pilar_extremo' como 'dinero_0'), requiere_flags, excluye_flags. Admite {o/a}.",
+  "epitafios": []
+}

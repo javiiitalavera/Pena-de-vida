@@ -317,7 +317,12 @@ export class Partida {
     const deseadas = Math.min(k, restantes * this.config.cartas_por_anio);
     if (deseadas < 1) return restantes;
     // Con 1 carta por año (o menos), la edad avanza en años enteros: cada decisión es un año.
-    if (this.config.cartas_por_anio <= 1) return Math.max(1, Math.round(restantes / deseadas));
+    if (this.config.cartas_por_anio <= 1) {
+      const paso = Math.max(1, Math.round(restantes / deseadas));
+      // A partir de cierta edad (config.ritmo_vejez) cada carta cubre más años.
+      const rv = this.config.ritmo_vejez;
+      return rv && y >= rv.desde ? Math.max(paso, rv.anios) : paso;
+    }
     return (restantes / deseadas) * (0.8 + this.rng() * 0.4);
   }
 
@@ -549,6 +554,41 @@ function seleccionarHitos(hitos, max) {
   return Array.from({ length: max }, (_, i) => hitos[Math.round((i * (hitos.length - 1)) / Math.max(1, max - 1))]);
 }
 
+// Quién fuiste, en una línea de esquela: «Médica. Casada. Con hijos. De pueblo.»
+export function resumenVida(partida) {
+  const g = (t) => aplicarGenero(t, partida.sexo);
+  const f = partida.flags;
+  const nombres = partida.config.efectos_flags?._nombres || {};
+  const partes = [];
+  const profesion = (partida.config.grupos_flags?.profesion || []).find((p) => f.has(p));
+  if (profesion) partes.push(g(nombres[profesion] || profesion));
+  if (partida.anio >= 18) {
+    if (f.has('viudo')) partes.push(g('Viud{o/a}'));
+    else if (f.has('divorciado')) partes.push(g('Divorciad{o/a}'));
+    else if (f.has('casado')) partes.push(g('Casad{o/a}'));
+    else partes.push(g('Solter{o/a}'));
+    partes.push(f.has('con_hijos') ? 'Con hijos' : 'Sin hijos');
+  }
+  if (f.has('pueblo')) partes.push('De pueblo');
+  if (f.has('ciudad')) partes.push('De ciudad');
+  if (f.has('fumador')) partes.push(g('Fumador{/a}'));
+  return partes.length ? `${partes.join('. ')}.` : '';
+}
+
+// Epitafio al azar entre los que encajan con la edad, la causa y la vida (data/epitafios.json).
+function elegirEpitafio(partida, causa, anio) {
+  const lista = (partida.datos.epitafios || []).filter(
+    (e) =>
+      anio >= (e.edad_min ?? 0) &&
+      anio <= (e.edad_max ?? Infinity) &&
+      (!e.causa || e.causa === causa.tipo || e.causa === `${causa.pilar}_${causa.extremo}`) &&
+      (!e.requiere_flags || e.requiere_flags.every((x) => partida.flags.has(x))) &&
+      (!e.excluye_flags || !e.excluye_flags.some((x) => partida.flags.has(x))),
+  );
+  const e = lista.length ? lista[Math.floor(partida.rng() * lista.length)] : null;
+  return e ? aplicarGenero(e.texto, partida.sexo) : '';
+}
+
 export function construirNecrologia(partida) {
   const { datos, fin, sexo } = partida;
   const { causa, anio, pilares } = fin;
@@ -580,6 +620,8 @@ export function construirNecrologia(partida) {
     titulo: aplicarGenero(causa.titulo || relato.titulo || '', sexo),
     texto: aplicarGenero(textoCausa || '', sexo),
     hitos: seleccionarHitos(partida.hitos, datos.config.hitos_max ?? 6),
+    vida: resumenVida(partida),
+    epitafio: elegirEpitafio(partida, causa, anio),
     // Qué barra mató y en qué extremo: «Cordura: 100».
     barra: causa.tipo === 'muerte' ? `${datos.config.pilares.find((p) => p.id === causa.pilar)?.nombre ?? causa.pilar}: ${causa.extremo}` : null,
     rasgo: partida.rasgo ? aplicarGenero(partida.rasgo.nombre, sexo) : null,

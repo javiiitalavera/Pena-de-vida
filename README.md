@@ -146,7 +146,7 @@ Música («Vals de papel») y tres efectos (carta, comodín y final) en `assets/
 En `config.json → dificultad`:
 
 - `volatilidad` y `volatilidad_desde`: multiplica todos los efectos de las decisiones a partir de esa edad (ahora ×1,5 desde el año 0, para compensar que cada carta son dos años).
-- `castigo_edad`: a partir de `desde`, las pérdidas se multiplican por `mult` (ahora ×1,3 desde los 65: de viejo cada golpe pesa más).
+- `castigo_edad`: a partir de `desde`, las pérdidas se multiplican por `mult` (ahora ×1,4 desde los 65: de viejo cada golpe pesa más).
 - `vista_previa_barras`: con `false` no aparece ningún punto sobre las barras al arrastrar; solo se ve el texto de la opción.
 - `puntos_por_magnitud`: con `false`, los puntos de vista previa son todos del mismo tamaño; sabes qué barra cambia, pero no cuánto.
 
@@ -193,3 +193,9 @@ Tocar las estadísticas de la portada abre el archivo: muertes por causa, lo que
 ## Vocación y profesiones
 
 A los 16 sale una de tres cartas de vocación (Medicina/Magisterio, Informática/Derecho, bar/negocio propio). La elegida marca un camino (`via_*`) y programa la carta de acceso a esa profesión unos años después (el MIR, la oposición, el máster…). Quien rechaza esa carta vuelve al camino general (Mercado Laboral, entrevistas). `condiciones.prioridad_con_flags` sube la prioridad de una carta si tienes alguno de esos estados.
+
+## Ritmo de la vejez y necrológica
+
+`config.json → ritmo_vejez`: desde los 75, cada carta cubre 3 años en lugar de 2.
+
+La necrológica ya no lista anécdotas: muestra quién fuiste en una línea («Médica. Casada. Con hijos. De pueblo.»), la causa de la muerte y un epitafio al azar de `data/epitafios.json` (filtrado por edad, causa y estados de vida).

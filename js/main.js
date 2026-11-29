@@ -173,6 +173,13 @@ function pintarBarras({ conEdad = true } = {}) {
     const v = partida.pilares[id];
     el.querySelector('.relleno').style.height = `${Math.max(0, Math.min(100, v))}%`;
     el.querySelector('.valor').textContent = Math.max(0, Math.min(100, Math.round(v)));
+    // La barra que acaba de moverse parpadea un instante (sin texto).
+    if (el.dataset.antes != null && Number(el.dataset.antes) !== v) {
+      el.classList.remove('cambia');
+      void el.offsetWidth;
+      el.classList.add('cambia');
+    }
+    el.dataset.antes = v;
     el.classList.toggle('peligro', v <= 20 || v >= 80);
     el.classList.toggle('congelado', partida.congelado?.pilar === id);
     el.title = DEBUG ? `${el.getAttribute('aria-label')}: ${v}` : el.getAttribute('aria-label');
@@ -382,7 +389,9 @@ async function revelarNacimiento() {
   swipe.bloquear(true);
   const dorso = $('carta-dorso');
   const rasgo = partida.rasgo ? aplicarGenero(partida.rasgo.nombre, partida.sexo) : '';
-  dorso.innerHTML = `<span class="dorso-nacimiento"><b>${partida.sexo === 'F' ? 'Mujer' : 'Hombre'}</b>${rasgo ? `<span>${escapar(rasgo)}</span>` : ''}</span>`;
+  const r = partida.rasgo;
+  const detalle = r && r.id !== 'ciudadano_estandar' ? [r.ventaja, r.contrapartida].filter((x) => x && x !== 'Ninguna.').map((x) => aplicarGenero(x, partida.sexo)).join(' ') : '';
+  dorso.innerHTML = `<span class="dorso-nacimiento"><small>Naces. Te ha tocado</small><b>${partida.sexo === 'F' ? 'Mujer' : 'Hombre'}</b>${rasgo ? `<span>${escapar(rasgo)}</span>` : ''}${detalle ? `<em>${escapar(detalle)}</em>` : ''}${partida.comodin ? `<small>Comodín: ${escapar(partida.comodin.nombre)}</small>` : ''}</span>`;
   dorso.hidden = false;
   $('carta-texto').style.visibility = 'hidden';
   await esperarToque();
@@ -443,23 +452,24 @@ function acabar() {
     sexo: partida.sexo,
     rasgo: n.rasgo,
     centenario: n.centenario,
+    vida: n.vida,
     fecha: new Date().toISOString().slice(0, 10),
   });
+  progreso.vistas = [...new Set([...(progreso.vistas || []), ...partida.usadas])];
+  if (partida.fin.causa.final) progreso.finales = [...new Set([...(progreso.finales || []), partida.fin.causa.final])];
   guardarProgreso(progreso);
   ultimaNecrologia = n;
 
   const art = $('necrologica');
   art.classList.toggle('centenario', n.centenario);
-  const hitos = n.hitos.length
-    ? `<ul class="necro-hitos">${n.hitos.map((h) => `<li><b>Año ${h.anio}</b><span>${escapar(h.texto)}</span></li>`).join('')}</ul>`
-    : '<p class="necro-vacio">Una vida sin nada digno de mención.</p>';
   art.innerHTML = `
     <p class="necro-cabecera">${escapar(n.cabecera)}</p>
     <p class="necro-cruz">${n.centenario ? '✶' : '†'}</p>
     <p class="necro-rango">${n.rango}</p>
     <p class="necro-sub">${n.sexo === 'F' ? 'Mujer' : 'Hombre'}${n.rasgo ? ` · ${escapar(n.rasgo)}` : ''}${partida.nivel && partida.nivel !== 'normal' ? ` · ${escapar(nivelDificultad(datos.config, partida.nivel).nombre)}` : ''}</p>
+    ${n.vida ? `<p class="necro-vida">${escapar(n.vida)}</p>` : ''}
     <section class="necro-seccion"><h4>${escapar(n.titulo || 'Causa de la muerte')}</h4>${n.barra ? `<p class="necro-barra">${escapar(n.barra)}</p>` : ''}<p class="necro-causa">${escapar(n.texto)}</p></section>
-    <section class="necro-seccion"><h4>Hitos biográficos</h4>${hitos}</section>`;
+    ${n.epitafio ? `<p class="necro-epitafio">${escapar(n.epitafio)}</p>` : ''}`;
   // Desbloqueos de esta vida: los de edad se anunciaron durante la partida; aquí van todos juntos.
   const todos = [...desbloqueadosEnPartida, ...nuevos];
   const nombres = (clase) => todos.filter((x) => x._clase === clase).map((x) => aplicarGenero(x.nombre, partida.sexo)).join(', ');
@@ -566,10 +576,19 @@ function pintarArchivo() {
     ...datos.comodines.map((c) => ({ ...c, clase: 'Comodín' })),
   ].filter((x) => x.desbloqueo && x.desbloqueo.tipo !== 'inicial' && !p.desbloqueados.includes(x.id));
   const vidas = (p.archivo || []).map(
-    (v) => `<li><b>${v.anio} ${v.anio === 1 ? 'año' : 'años'}</b><span>${escapar(v.titulo || '')}${v.rasgo ? ` · ${escapar(v.rasgo)}` : ''}</span></li>`,
+    (v) => `<li><b>${v.anio} ${v.anio === 1 ? 'año' : 'años'}</b><span>${escapar([v.vida, v.titulo].filter(Boolean).join(' '))}</span></li>`,
   );
+  const totalCartas = datos.cartas.filter((c) => !c.izquierda?.fin).length;
+  const vistas = (p.vistas || []).filter((id) => datos.cartas.some((c) => c.id === id)).length;
+  const finales = new Set(datos.cartas.flatMap((c) => ['izquierda', 'derecha'].map((l) => c[l]?.fin_id).filter(Boolean)));
+  const coleccion = `<section><h3>Colección</h3><ul class="archivo-causas">
+      <li><span>Cartas vistas</span><b>${vistas} / ${totalCartas}</b></li>
+      <li><span>Muertes distintas</span><b>${Object.keys(p.muertes).filter((k) => k !== 'centenario').length} / ${datos.config.pilares.length * 2}</b></li>
+      <li><span>Finales del año 100</span><b>${(p.finales || []).length} / ${finales.size}</b></li>
+    </ul></section>`;
   $('archivo').innerHTML = `
     <p class="archivo-cifras">${p.partidas} ${p.partidas === 1 ? 'vida' : 'vidas'} · récord ${p.record} años${p.centenarios ? ` · ${p.centenarios} centenari${p.centenarios === 1 ? 'o' : 'os'}` : ''}</p>
+    ${coleccion}
     <section><h3>Causas</h3><ul class="archivo-causas">${causas.join('')}</ul></section>
     ${bloqueados.length ? `<section><h3>Por desbloquear</h3><ul class="archivo-lista">${bloqueados.map((x) => `<li><b>${escapar(aplicarGenero(x.nombre, sexo))}</b><span>${x.clase} · ${escapar(x.desbloqueo.texto || '')}</span></li>`).join('')}</ul></section>` : ''}
     ${vidas.length ? `<section><h3>Últimas vidas</h3><ul class="archivo-lista">${vidas.join('')}</ul></section>` : ''}`;
@@ -612,14 +631,14 @@ function dibujarNecrologia(n) {
   anadir(n.rango, `bold 78px ${serif}`, 92, tinta);
   bloques.push({ raya: 4 });
   anadir([n.sexo === 'F' ? 'Mujer' : 'Hombre', n.rasgo].filter(Boolean).join(' · '), `italic 34px ${serif}`, 50, suave, 24);
+  if (n.vida) anadir(n.vida, `34px ${serif}`, 50, tinta, 20);
   bloques.push({ raya: 1 });
   anadir(n.titulo || 'Causa de la muerte', `600 32px ${sans}`, 48, tinta);
   if (n.barra) anadir(n.barra, `600 28px ${sans}`, 42, rojo);
   anadir(n.texto, `38px ${serif}`, 56, tinta, 24);
-  if (n.hitos.length) {
+  if (n.epitafio) {
     bloques.push({ raya: 1 });
-    anadir('Hitos biográficos', `600 32px ${sans}`, 52, tinta);
-    for (const h of n.hitos) anadir(`Año ${h.anio} · ${h.texto}`, `34px ${serif}`, 50, tinta, 10);
+    anadir(n.epitafio, `italic 36px ${serif}`, 54, tinta, 10);
   }
   const altoPapel = P * 2 + bloques.reduce((s, b) => s + (b.alto || b.espacio || (b.raya ? 36 : 0)), 0);
   const H = M * 2 + altoPapel + 120;

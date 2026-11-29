@@ -3,10 +3,11 @@
 
 export async function cargarDatosCon(leer) {
   const config = await leer('data/config.json');
-  const [rasgos, muertes, comodines, ...lotes] = await Promise.all([
+  const [rasgos, muertes, comodines, epitafios, ...lotes] = await Promise.all([
     leer('data/traits.json'),
     leer('data/deaths.json'),
     leer('data/jokers.json'),
+    leer('data/epitafios.json'),
     ...config.archivos_cartas.map((f) => leer(`data/cards/${f}`)),
   ]);
   const cartas = lotes.flatMap((lote, i) =>
@@ -17,6 +18,7 @@ export async function cargarDatosCon(leer) {
     rasgos: rasgos.rasgos,
     muertes: muertes.muertes,
     comodines: comodines.comodines,
+    epitafios: epitafios.epitafios || [],
     cartas,
   };
 }
