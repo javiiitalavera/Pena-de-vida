@@ -72,7 +72,12 @@
           "dinero": -15
         }
       },
-      "lote": 16
+      "lote": 16,
+      "condiciones": {
+        "excluye_flags": [
+          "desempleado"
+        ]
+      }
     },
     {
       "id": "boda_agosto",

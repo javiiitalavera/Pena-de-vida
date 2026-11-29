@@ -46,7 +46,13 @@
           "vinculos": -23
         }
       },
-      "lote": 1
+      "lote": 1,
+      "condiciones": {
+        "requiere_flags": [
+          "con_hijos"
+        ],
+        "prioridad": "normal"
+      }
     },
     {
       "id": "renovacion_carnet",
@@ -415,7 +421,13 @@
           "cordura": -15
         }
       },
-      "lote": 11
+      "lote": 11,
+      "condiciones": {
+        "requiere_flags": [
+          "con_hijos"
+        ],
+        "prioridad": "normal"
+      }
     },
     {
       "id": "subida_pension",
@@ -516,7 +528,13 @@
           "vinculos": 23
         }
       },
-      "lote": 11
+      "lote": 11,
+      "condiciones": {
+        "requiere_flags": [
+          "con_hijos"
+        ],
+        "prioridad": "normal"
+      }
     },
     {
       "id": "siesta_cuatro",
@@ -640,7 +658,13 @@
           "vinculos": -15
         }
       },
-      "lote": 11
+      "lote": 11,
+      "condiciones": {
+        "requiere_flags": [
+          "con_hijos"
+        ],
+        "prioridad": "normal"
+      }
     },
     {
       "id": "mercadillo_jueves",

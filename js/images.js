@@ -1,8 +1,16 @@
 // Imágenes: primero la de la carta, luego la del personaje, y si no hay ninguna, un placeholder.
 
-export function rutasImagen(config, carta) {
+// Ilustraciones con versión por sexo («{id}__mujer», «{id}__hombre»), según el índice.
+let variantes = new Set();
+export function fijarVariantes(lista = []) {
+  variantes = new Set(lista);
+}
+
+export function rutasImagen(config, carta, sexo) {
   const plantillas = config.imagenes || {};
   const rutas = [];
+  const propia = sexo && `${carta.id}__${sexo === 'F' ? 'mujer' : 'hombre'}`;
+  if (plantillas.cartas && propia && variantes.has(propia)) rutas.push(plantillas.cartas.replace('{id}', propia));
   if (plantillas.cartas) rutas.push(plantillas.cartas.replace('{id}', carta.id));
   if (carta.personaje && plantillas.personajes) rutas.push(plantillas.personajes.replace('{personaje}', carta.personaje));
   return rutas;
@@ -22,7 +30,7 @@ function tono(texto = '') {
   return h;
 }
 
-export function montarImagen(contenedor, config, carta) {
+export function montarImagen(contenedor, config, carta, sexo) {
   contenedor.replaceChildren();
   const ph = document.createElement('div');
   ph.className = 'placeholder';
@@ -30,7 +38,7 @@ export function montarImagen(contenedor, config, carta) {
   ph.textContent = iniciales(carta.nombre);
   contenedor.append(ph);
 
-  const rutas = rutasImagen(config, carta);
+  const rutas = rutasImagen(config, carta, sexo);
   if (!rutas.length) return;
   let i = 0;
   const img = new Image();

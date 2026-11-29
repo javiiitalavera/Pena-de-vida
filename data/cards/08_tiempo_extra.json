@@ -164,7 +164,13 @@
           "cordura": -15
         }
       },
-      "lote": 7
+      "lote": 7,
+      "condiciones": {
+        "requiere_flags": [
+          "con_hijos"
+        ],
+        "prioridad": "normal"
+      }
     },
     {
       "id": "siesta_profunda",

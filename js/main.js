@@ -3,7 +3,7 @@ import { cambiarMusica, prepararAudio, reproducirEfecto } from './audio.js';
 import { cargarDatos } from './data.js';
 import { Partida, construirNecrologia, evaluarDesbloqueos, rasgosDisponibles, comodinesDisponibles, etapaDeEdad, nivelesDificultad, nivelDificultad } from './engine.js';
 import { cargarProgreso, guardarProgreso, registrarPartida, guardarPartida, cargarPartida, borrarPartida, cargarNivel, guardarNivel, archivarVida } from './storage.js';
-import { montarImagen } from './images.js';
+import { montarImagen, fijarVariantes } from './images.js';
 import { aplicarGenero } from './text.js';
 import { icono } from './iconos.js';
 import { activarSwipe, lanzar, entrar, volver } from './swipe.js';
@@ -39,7 +39,11 @@ let ilustraciones = [];
 async function cargarIlustraciones() {
   try {
     const r = await fetch('assets/cards/indice.json', { cache: 'no-cache' });
-    if (r.ok) ilustraciones = (await r.json()).ilustraciones || [];
+    if (r.ok) {
+      const indice = await r.json();
+      ilustraciones = indice.ilustraciones || [];
+      fijarVariantes(indice.variantes || []);
+    }
   } catch {
     /* sin índice: portada sin ilustración */
   }
@@ -274,7 +278,7 @@ function mostrarCarta(carta) {
     : '← Desliza la carta para decidir →';
   $('carta-sello').hidden = !partida.invertida && !partida.revelada;
   $('carta-dorso').hidden = true;
-  montarImagen($('carta-imagen'), datos.config, carta);
+  montarImagen($('carta-imagen'), datos.config, carta, partida.sexo);
   limpiarVista();
   entrar($('carta'));
   ocupado = false;

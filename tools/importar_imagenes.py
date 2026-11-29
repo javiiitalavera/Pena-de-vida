@@ -36,7 +36,10 @@ for ruta in sorted(origen.iterdir()) if origen.exists() else []:
             print(f'  ✗ {ruta.name}: no hay ningún personaje "{pid}"'); errores += 1; continue
         destino = RAIZ / 'assets' / 'characters' / f'{pid}.webp'
     else:
-        if nombre not in ids:
+        base = nombre.split('__')[0]
+        if '__' in nombre and nombre.split('__')[1] not in ('mujer', 'hombre'):
+            print(f'  ✗ {ruta.name}: la versión por sexo se llama {base}__mujer o {base}__hombre'); errores += 1; continue
+        if base not in ids:
             print(f'  ✗ {ruta.name}: no hay ninguna carta con id "{nombre}"'); errores += 1; continue
         destino = RAIZ / 'assets' / 'cards' / f'{nombre}.webp'
     im = Image.open(ruta).convert('RGB')
@@ -52,7 +55,9 @@ for ruta in sorted(origen.iterdir()) if origen.exists() else []:
 
 # Índice de ilustraciones de carta disponibles (lo usa la portada para elegir una al azar).
 disponibles = sorted(f.stem for f in (RAIZ / 'assets' / 'cards').glob('*.webp') if f.stem in ids)
-(RAIZ / 'assets' / 'cards' / 'indice.json').write_text(json.dumps({'ilustraciones': disponibles}, ensure_ascii=False, indent=2) + '\n')
+# Versiones por sexo: «{id}__mujer» / «{id}__hombre» (el juego elige la que toca).
+variantes = sorted(f.stem for f in (RAIZ / 'assets' / 'cards').glob('*__*.webp') if f.stem.split('__')[0] in ids)
+(RAIZ / 'assets' / 'cards' / 'indice.json').write_text(json.dumps({'ilustraciones': disponibles, 'variantes': variantes}, ensure_ascii=False, indent=2) + '\n')
 print(f'{hechas} imágenes importadas, {errores} con errores.')
 print(f'Índice: {len(disponibles)} ilustraciones de carta.')
 sys.exit(1 if errores else 0)

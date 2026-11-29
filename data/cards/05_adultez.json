@@ -773,7 +773,14 @@
           "cordura": -15
         }
       },
-      "lote": 10
+      "lote": 10,
+      "condiciones": {
+        "excluye_flags": [
+          "autonomo",
+          "desempleado",
+          "jubilado"
+        ]
+      }
     },
     {
       "id": "seguro_coche",
@@ -1050,7 +1057,17 @@
           "dinero": -8
         }
       },
-      "lote": 13
+      "lote": 13,
+      "condiciones": {
+        "excluye_flags": [
+          "autonomo",
+          "desempleado",
+          "funcionario",
+          "jubilado",
+          "medico",
+          "profesor"
+        ]
+      }
     },
     {
       "id": "habitacion_libre",
@@ -1199,7 +1216,14 @@
           "vinculos": 15
         }
       },
-      "lote": 13
+      "lote": 13,
+      "condiciones": {
+        "excluye_flags": [
+          "autonomo",
+          "desempleado",
+          "jubilado"
+        ]
+      }
     },
     {
       "id": "airbnb_clandestino",
@@ -1253,7 +1277,15 @@
           "dinero": -8
         }
       },
-      "lote": 13
+      "lote": 13,
+      "condiciones": {
+        "excluye_flags": [
+          "autonomo",
+          "desempleado",
+          "hosteleria",
+          "jubilado"
+        ]
+      }
     },
     {
       "id": "donacion_plasma",
@@ -1299,7 +1331,14 @@
           "cordura": -15
         }
       },
-      "lote": 13
+      "lote": 13,
+      "condiciones": {
+        "excluye_flags": [
+          "autonomo",
+          "desempleado",
+          "jubilado"
+        ]
+      }
     },
     {
       "id": "tarjeta_gasolina",
@@ -1322,7 +1361,17 @@
           "vinculos": 15
         }
       },
-      "lote": 13
+      "lote": 13,
+      "condiciones": {
+        "excluye_flags": [
+          "desempleado",
+          "funcionario",
+          "hosteleria",
+          "jubilado",
+          "medico",
+          "profesor"
+        ]
+      }
     },
     {
       "id": "coche_despiece",
