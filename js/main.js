@@ -830,6 +830,15 @@ async function arrancar() {
   $('subtitulo-inicio').textContent = SUBTITULOS_INICIO[Math.floor(Math.random() * SUBTITULOS_INICIO.length)];
   await cargarIlustraciones();
   pintarInicio();
+  // La portada no se enseña hasta tener texto, botones e ilustración: así no se recoloca al cargar.
+  const img = $('portada-arte').querySelector('img');
+  if (img && !img.complete) {
+    await Promise.race([
+      new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); }),
+      new Promise((r) => setTimeout(r, 1500)),
+    ]);
+  }
+  $('pantalla-inicio').classList.remove('preparando');
 }
 
 arrancar();
