@@ -434,7 +434,8 @@ async function revelarNacimiento() {
   dorso.innerHTML = `<span class="dorso-nacimiento"><small>Naces:</small><b>${partida.sexo === 'F' ? 'Mujer' : 'Hombre'}</b>${rasgo ? `<span>${escapar(rasgo)}</span>` : ''}${detalle ? `<em>${escapar(detalle)}</em>` : ''}${partida.comodin ? `<small>Comodín: ${escapar(partida.comodin.nombre)}</small>` : ''}</span>`;
   dorso.hidden = false;
   $('carta-texto').style.visibility = 'hidden';
-  await esperarToque();
+  // Se queda hasta que tocas; si no, más tiempo cuanto más texto hay.
+  await esperarToque(Math.min(16000, 7000 + dorso.textContent.length * 60));
   await girarCarta(false);
   $('carta-texto').style.visibility = '';
   ocupado = false;
@@ -775,7 +776,6 @@ function conectarEventos() {
     if (v) $('acerca-version').textContent = `Versión ${v}`;
   }
   for (const b of document.querySelectorAll('[data-ajustes]')) b.addEventListener('click', () => {
-    document.querySelector('.acerca').open = false;
     const enJuego = $('pantalla-juego').classList.contains('activa') && partida && !partida.fin;
     $('btn-salir').hidden = !enJuego;
     nivelAlAbrir = nivelActual()?.id;
@@ -783,6 +783,7 @@ function conectarEventos() {
     describirNivel();
   });
   // Salir al inicio: la vida queda guardada y se retoma con «Continuar».
+  $('btn-acerca').addEventListener('click', () => $('dialogo-acerca').showModal());
   $('btn-salir').addEventListener('click', () => {
     guardar();
     $('ajustes').close();
