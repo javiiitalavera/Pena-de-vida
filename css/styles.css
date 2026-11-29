@@ -480,13 +480,14 @@ h2 { font-family: var(--serif); font-weight: normal; font-size: 1.6rem; margin: 
 .icono-btn.mods-btn { justify-self: start; width: 44px; height: 44px; background: transparent; border-color: transparent; color: var(--tinta-suave); }
 .icono-btn.mods-btn .icono { width: 22px; height: 22px; }
 .lista-mods { list-style: none; margin: 0 0 14px; padding: 0; }
-.lista-mods li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-bottom: 1px solid #bfb29d; }
-.lista-mods b { font-size: 1.05rem; }
-.lista-mods span { display: flex; align-items: center; gap: 4px; font: 0.9rem/1.35 var(--sans); color: rgba(29, 26, 20, 0.8); }
-.lista-mods .mod-ico { display: inline-flex; font-style: normal; }
-.lista-mods .mod-ico .icono { width: 18px; height: 18px; }
-.lista-mods .mod-flecha { font-style: normal; font-weight: 600; }
-
+.lista-mods li { padding: 10px 0; border-bottom: 1px solid #bfb29d; }
+.lista-mods li:last-child { border-bottom: 0; }
+.lista-mods b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+.mod-fila { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; padding: 3px 0; font: 0.95rem/1.3 var(--sans); }
+.mod-ico { display: inline-flex; }
+.mod-ico .icono { width: 18px; height: 18px; }
+.mod-cifra { font-variant-numeric: tabular-nums; color: rgba(29, 26, 20, 0.6); }
+.mod-vacio { font-style: italic; color: rgba(29, 26, 20, 0.7); }
 .mods-hueco { position: relative; justify-self: start; display: inline-flex; }
 
 /* ---------- valor numérico de cada barra ---------- */
@@ -507,10 +508,10 @@ h2 { font-family: var(--serif); font-weight: normal; font-size: 1.6rem; margin: 
 .dorso-nacimiento small { font: 600 0.62em/1.3 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.65; }
 .dorso-nacimiento em { font-size: 0.72em; line-height: 1.35; opacity: 0.8; }
 
-/* Parpadeo discreto: algo nuevo en «Tu vida» o momento de tirar del comodín. */
-.icono-btn.avisa { animation: avisa 1.3s ease-in-out infinite; }
-@keyframes avisa {
-  50% { color: var(--tinta); border-color: var(--tinta); box-shadow: 0 0 0 5px rgba(236, 228, 210, 0.18); opacity: 0.55; }
-}
-@media (prefers-reduced-motion: reduce) { .icono-btn.avisa { animation: none; border-color: var(--tinta); color: var(--tinta); } }
-#titulo-mods { font-size: 1.35rem; line-height: 1.2; }
+/* Parpadeo: algo nuevo en «Tu vida» o momento de tirar del comodín. Sin movimiento, solo luz. */
+.icono-btn.avisa { animation: avisa 1.1s ease-in-out infinite; }
+@keyframes avisa { 0%, 100% { color: var(--tinta); opacity: 1; } 50% { opacity: 0.2; } }
+.mods-btn.avisa::after { content: ''; position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--peligro); }
+.icono-btn.mods-btn { position: relative; }
+#titulo-mods { font-size: 1.5rem; line-height: 1.15; }
+#titulo-mods small { display: block; margin-top: 6px; font: 600 0.72rem/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }

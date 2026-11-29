@@ -521,22 +521,26 @@ function porcentaje(mult) {
   return `${p > 0 ? '+' : '−'}${Math.abs(p)} %`;
 }
 
-// Cada regla en una línea de iconos: barra, flecha (sube / baja) y cuánto. El texto largo queda en el title.
+// Cada regla en una fila: icono de la barra, qué le pasa en pocas palabras y cuánto.
 function describirRegla(r) {
-  const ico = (id) => {
-    const p = datos.config.pilares.find((x) => x.id === id);
-    return `<i class="mod-ico" title="${escapar(nombrePilar(id))}">${icono(p?.icono || id)}</i>`;
-  };
-  const flecha = (signo) => `<i class="mod-flecha">${signo === 'positivo' ? '↑' : '↓'}</i>`;
-  const cifras = (ef) => Object.entries(ef).map(([p, v]) => `${v > 0 ? '+' : '−'}${Math.abs(v)} ${ico(p)}`).join(' ');
+  const ico = (id) => icono(datos.config.pilares.find((x) => x.id === id)?.icono || id);
+  const pct = (m) => `${Math.abs(Math.round((m - 1) * 100))} %`;
+  const nom = (id) => nombrePilar(id);
+  const min = (id) => nom(id).toLowerCase();
   if (r.tipo === 'multiplicador') {
-    if (r.signo === 'ambos') return `${ico(r.pilar)} ×${String(r.mult).replace('.', ',')}`;
-    return `${ico(r.pilar)}${flecha(r.signo)} ${porcentaje(r.mult)}`;
+    const n = nom(r.pilar).endsWith('s') ? 'n' : '';
+    if (r.signo === 'ambos') return { ico: ico(r.pilar), texto: `${nom(r.pilar)} se mueve${n} ${r.mult > 1 ? 'más' : 'menos'}`, cifra: pct(r.mult) };
+    const sube = r.signo === 'positivo';
+    return { ico: ico(r.pilar), texto: `${nom(r.pilar)} ${sube ? 'sube' : 'baja'}${n} ${r.mult > 1 ? 'más' : 'menos'}`, cifra: pct(r.mult) };
   }
-  if (r.tipo === 'anula') return `${ico(r.si.pilar)}${flecha('negativo')} → ${ico(r.anula.pilar)} =`;
-  if (r.tipo === 'transferencia') return `${ico(r.si.pilar)}${flecha('negativo')} → ${cifras(r.efectos)}`;
-  if (r.tipo === 'periodico') return `${cifras(r.efectos)} / ${r.cada_anios} años`;
-  return '';
+  if (r.tipo === 'anula') return { ico: ico(r.si.pilar), texto: `Perder ${min(r.si.pilar)} no te quita ${min(r.anula.pilar)}`, cifra: '' };
+  const lista = (ef) => Object.entries(ef).map(([k, v]) => `${v > 0 ? '+' : '−'}${Math.abs(v)} ${min(k)}`).join(', ');
+  if (r.tipo === 'transferencia') return { ico: ico(r.si.pilar), texto: `Perder ${min(r.si.pilar)} te da ${lista(r.efectos)}`, cifra: '' };
+  if (r.tipo === 'periodico') {
+    const [k] = Object.keys(r.efectos);
+    return { ico: ico(k), texto: `${lista(r.efectos)} cada ${r.cada_anios} años`, cifra: '' };
+  }
+  return null;
 }
 
 // Rasgo, estados de vida y comodín activo: qué está modificando los números de esta vida.
@@ -549,7 +553,10 @@ function modificadoresActuales() {
   if (partida.rasgo) anadir(aplicarGenero(partida.rasgo.nombre, partida.sexo), partida.rasgo.reglas || []);
   const ef = datos.config.efectos_flags || {};
   for (const f of partida.flags) if (Array.isArray(ef[f])) anadir(aplicarGenero(ef._nombres?.[f] || f, partida.sexo), ef[f]);
-  if (partida.congelado) mods.push({ nombre: partida.comodin?.nombre || 'Comodín', detalle: [`${nombrePilar(partida.congelado.pilar)} congelada`] });
+  if (partida.congelado) {
+    const id = partida.congelado.pilar;
+    mods.push({ nombre: partida.comodin?.nombre || 'Comodín', detalle: [{ ico: icono(datos.config.pilares.find((x) => x.id === id)?.icono || id), texto: `${nombrePilar(id)} congelada`, cifra: '' }] });
+  }
   return mods;
 }
 
@@ -560,17 +567,19 @@ function firmaModificadores() {
 
 function pintarModificadores() {
   const b = $('btn-mods');
-  b.style.visibility = modificadoresActuales().length ? '' : 'hidden';
-  b.classList.toggle('avisa', firmaModificadores() !== modsVistos && modificadoresActuales().length > 0);
+  b.classList.toggle('avisa', firmaModificadores() !== modsVistos);
 }
 
 function abrirModificadores() {
   if (ocupado) return;
-  $('lista-mods').innerHTML = modificadoresActuales()
-    .map((m) => `<li><b>${escapar(m.nombre)}</b>${m.detalle.map((d) => `<span>${d}</span>`).join('')}</li>`)
-    .join('');
-  const rasgo = partida.rasgo ? aplicarGenero(partida.rasgo.nombre, partida.sexo) : '';
-  $('titulo-mods').textContent = [partida.sexo === 'F' ? 'Mujer' : 'Hombre', rasgo, `${partida.anio} años`].filter(Boolean).join(' · ');
+  const mods = modificadoresActuales();
+  const fila = (d) => `<div class="mod-fila"><span class="mod-ico">${d.ico}</span><span class="mod-texto">${escapar(d.texto)}</span><span class="mod-cifra">${d.cifra}</span></div>`;
+  // El rasgo ya va en el título: sus reglas salen primero, sin repetir el nombre.
+  const rasgoNombre = partida.rasgo ? aplicarGenero(partida.rasgo.nombre, partida.sexo) : '';
+  $('lista-mods').innerHTML = mods.length
+    ? mods.map((m, i) => `<li>${i === 0 && partida.rasgo && m.nombre === rasgoNombre ? '' : `<b>${escapar(m.nombre)}</b>`}${m.detalle.map(fila).join('')}</li>`).join('')
+    : '<li class="mod-vacio">Nada te altera. De momento.</li>';
+  $('titulo-mods').innerHTML = `${escapar(rasgoNombre || 'Sin rasgo')}<small>${partida.sexo === 'F' ? 'Mujer' : 'Hombre'} · ${partida.anio} años</small>`;
   modsVistos = firmaModificadores();
   $('btn-mods').classList.remove('avisa');
   $('dialogo-mods').showModal();
