@@ -762,6 +762,7 @@ function conectarEventos() {
     if (v) $('acerca-version').textContent = `Versión ${v}`;
   }
   for (const b of document.querySelectorAll('[data-ajustes]')) b.addEventListener('click', () => {
+    document.querySelector('.acerca').open = false;
     for (const c of $('niveles').querySelectorAll('.nivel-cambios')) c.hidden = true;
     describirNivel();
   });
