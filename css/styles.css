@@ -564,3 +564,7 @@ h2 { font-family: var(--serif); font-weight: normal; font-size: 1.6rem; margin: 
 .deriva-flota.baja { color: #c98b7c; }
 @keyframes deriva-flota { 0% { opacity: 0; transform: translate(-50%, 6px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -14px); } }
 @media (prefers-reduced-motion: reduce) { .deriva-flota { animation: deriva-quieta 1.4s forwards; } @keyframes deriva-quieta { 0%, 70% { opacity: 1; } 100% { opacity: 0; } } }
+
+/* La esquela, centrada en vertical (con márgenes automáticos: si no cabe, se puede desplazar sin cortarse). */
+#pantalla-necrologica > :first-child { margin-top: auto; }
+#pantalla-necrologica > :last-child { margin-bottom: auto; }
