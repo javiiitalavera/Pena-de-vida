@@ -300,7 +300,6 @@ function anunciarDesbloqueosPorEdad() {
   progreso = { ...progreso, desbloqueados: [...progreso.desbloqueados, ...nuevos.map((x) => x.id)] };
   guardarProgreso(progreso);
   desbloqueadosEnPartida.push(...nuevos);
-  for (const x of nuevos) avisar(`${x._clase === 'rasgo' ? 'Rasgo' : 'Comodín'} desbloqueado: ${aplicarGenero(x.nombre, partida.sexo)}`, 3200);
 }
 
 function procesarEventos() {
@@ -527,34 +526,8 @@ function modificadoresActuales() {
 }
 
 // El icono solo se ve si hay algo que mostrar; el hueco se mantiene para que nada se mueva.
-let modsAnteriores = null;
 function pintarModificadores() {
-  const actuales = modificadoresActuales();
-  $('btn-mods').style.visibility = actuales.length ? '' : 'hidden';
-  // Al cambiar algo («+ Médica», «− Ciudad»), una nota breve sale del icono.
-  const nombres = actuales.map((m) => m.nombre);
-  const clave = `${partida.historial.length}`;
-  if (modsAnteriores && modsAnteriores.partida === partida) {
-    const nuevos = nombres.filter((n) => !modsAnteriores.nombres.includes(n));
-    const idos = modsAnteriores.nombres.filter((n) => !nombres.includes(n));
-    const texto = [...nuevos.map((n) => `+ ${n}`), ...idos.map((n) => `− ${n}`)].join('  ');
-    if (texto) avisarModificador(texto);
-  }
-  modsAnteriores = { partida, nombres, clave };
-}
-
-function avisarModificador(texto) {
-  const el = $('mods-aviso');
-  el.hidden = true;
-  void el.offsetWidth;
-  el.textContent = texto;
-  el.hidden = false;
-  $('btn-mods').classList.add('latido');
-  clearTimeout(el._t);
-  el._t = setTimeout(() => {
-    el.hidden = true;
-    $('btn-mods').classList.remove('latido');
-  }, 2600);
+  $('btn-mods').style.visibility = modificadoresActuales().length ? '' : 'hidden';
 }
 
 function abrirModificadores() {
