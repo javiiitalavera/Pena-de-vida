@@ -17,6 +17,9 @@ let partida = null;
 let eleccion = {};
 let marcado = null;
 let ocupado = false;
+// Parpadeos discretos: modificadores nuevos sin mirar y comodín al empezar o con una barra al límite.
+let modsVistos = '';
+let comodinAvisoCartas = 0;
 let swipe;
 
 function mostrar(id) {
@@ -119,6 +122,8 @@ function nacer() {
 function empezar() {
   desbloqueadosEnPartida = [];
   partida = new Partida(datos, eleccion);
+  modsVistos = firmaModificadores();
+  comodinAvisoCartas = 3;
   montarJuego();
   siguiente();
   revelarNacimiento();
@@ -130,6 +135,8 @@ function continuar() {
     borrarPartida();
     return pintarInicio();
   }
+  modsVistos = firmaModificadores();
+  comodinAvisoCartas = 0;
   montarJuego();
   if (partida.carta) mostrarCarta(partida.carta);
   else siguiente();
@@ -213,6 +220,8 @@ function pintarComodinBoton() {
   b.title = nombre;
   b.classList.toggle('usado', partida.comodinUsado);
   b.disabled = !partida.puedeUsarComodin() || ocupado;
+  const alLimite = Object.values(partida.pilares).some((v) => v <= 20 || v >= 80);
+  b.classList.toggle('avisa', partida.puedeUsarComodin() && (comodinAvisoCartas > 0 || alLimite));
 }
 
 function siguiente() {
@@ -281,6 +290,7 @@ async function decidir(lado) {
   vistaPrevia(lado);
   reproducirEfecto('carta');
   const resultado = partida.elegir(lado);
+  if (comodinAvisoCartas > 0) comodinAvisoCartas--;
   anunciarDesbloqueosPorEdad();
   const mensajes = [resultado?.sorpresa, resultado?.consecuencia].filter(Boolean);
   if (mensajes.length) {
@@ -405,6 +415,8 @@ async function revelarNacimiento() {
 
 function abrirComodin() {
   if (!partida.puedeUsarComodin() || ocupado) return;
+  comodinAvisoCartas = 0;
+  $('btn-comodin').classList.remove('avisa');
   $('dlg-icono').innerHTML = icono(partida.comodin.icono);
   $('dlg-nombre').textContent = partida.comodin.nombre;
   $('dlg-desc').textContent = partida.comodin.descripcion;
@@ -536,8 +548,14 @@ function modificadoresActuales() {
 }
 
 // El icono solo se ve si hay algo que mostrar; el hueco se mantiene para que nada se mueva.
+function firmaModificadores() {
+  return JSON.stringify(modificadoresActuales());
+}
+
 function pintarModificadores() {
-  $('btn-mods').style.visibility = modificadoresActuales().length ? '' : 'hidden';
+  const b = $('btn-mods');
+  b.style.visibility = modificadoresActuales().length ? '' : 'hidden';
+  b.classList.toggle('avisa', firmaModificadores() !== modsVistos && modificadoresActuales().length > 0);
 }
 
 function abrirModificadores() {
@@ -545,6 +563,8 @@ function abrirModificadores() {
   $('lista-mods').innerHTML = modificadoresActuales()
     .map((m) => `<li><b>${escapar(m.nombre)}</b>${m.detalle.map((d) => `<span>${escapar(d)}</span>`).join('')}</li>`)
     .join('');
+  modsVistos = firmaModificadores();
+  $('btn-mods').classList.remove('avisa');
   $('dialogo-mods').showModal();
 }
 
