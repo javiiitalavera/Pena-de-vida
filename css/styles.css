@@ -538,3 +538,8 @@ h2 { font-family: var(--serif); font-weight: normal; font-size: 1.6rem; margin: 
 }
 .ajustes-fila::after { content: '›'; font-size: 1.3rem; opacity: 0.55; }
 .ajustes-fila[hidden] { display: none; }
+
+/* Pie de Ajustes: «Salir al inicio» (solo en partida) junto a «Cerrar». */
+.ajustes-pie { display: flex; justify-content: flex-end; gap: 10px; }
+.ajustes-pie .impreso-cerrar { margin: 0; }
+.ajustes-pie .impreso-cerrar[hidden] { display: none; }
