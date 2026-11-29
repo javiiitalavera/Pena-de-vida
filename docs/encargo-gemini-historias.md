@@ -1,6 +1,6 @@
 # Encargo para Gemini: historias encadenadas y cartas de tu situación
 
-Contexto: en *Pena de vida* tu situación de vida (profesión, pareja, hijos, paro, jubilación, pueblo o ciudad) ya empuja las barras cada pocos años, y desde los 20 la mitad de las cartas salen de tu situación. Faltan dos cosas: **más cartas propias de cada situación** y **historias que continúen**, para que se note que vives una vida y no una lista de cartas sueltas.
+Contexto: en *Pena de vida* tu situación de vida (profesión, pareja, hijos, paro, jubilación, pueblo o ciudad) ya empuja las barras un poco en cada carta, y desde los 20 la mitad de las cartas salen de tu situación. Faltan dos cosas: **más cartas propias de cada situación** y **historias que continúen**, para que se note que vives una vida y no una lista de cartas sueltas.
 
 Mismo tono de siempre: humor negro seco, castellano de España, frases cortas, sin moraleja. Efectos con números reales: lo habitual ±15 (±8 suave, ±23 fuerte). Cada opción toca dos barras, una sube y otra baja (salud, dinero, cordura, vinculos).
 

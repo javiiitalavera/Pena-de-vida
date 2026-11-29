@@ -67,14 +67,13 @@
     ]
   },
   "efectos_flags": {
-    "_nota": "Lo que tu situación de vida hace a las barras mientras dura. 'periodico' suma o resta cada X años; una regla con excluye_flags se apaga si tienes ese estado (el trabajo se acaba al jubilarte).",
+    "_nota": "Lo que tu situación de vida hace a las barras mientras dura: 'por_carta' suma o resta en cada carta. Una regla con excluye_flags se apaga si tienes ese estado (el trabajo se acaba al jubilarte); 'desde' = a partir de esa edad.",
     "medico": [
       {
-        "tipo": "periodico",
-        "cada_anios": 5,
+        "tipo": "por_carta",
         "efectos": {
-          "dinero": 5,
-          "salud": -5
+          "dinero": 2,
+          "salud": -2
         },
         "excluye_flags": [
           "jubilado"
@@ -83,11 +82,10 @@
     ],
     "informatico": [
       {
-        "tipo": "periodico",
-        "cada_anios": 5,
+        "tipo": "por_carta",
         "efectos": {
-          "dinero": 5,
-          "vinculos": -5
+          "dinero": 2,
+          "vinculos": -2
         },
         "excluye_flags": [
           "jubilado"
@@ -96,11 +94,10 @@
     ],
     "oficinista": [
       {
-        "tipo": "periodico",
-        "cada_anios": 5,
+        "tipo": "por_carta",
         "efectos": {
-          "dinero": 5,
-          "cordura": -5
+          "dinero": 2,
+          "cordura": -2
         },
         "excluye_flags": [
           "jubilado"
@@ -109,11 +106,10 @@
     ],
     "funcionario": [
       {
-        "tipo": "periodico",
-        "cada_anios": 5,
+        "tipo": "por_carta",
         "efectos": {
-          "cordura": 5,
-          "salud": -5
+          "cordura": 2,
+          "salud": -2
         },
         "excluye_flags": [
           "jubilado"
@@ -122,11 +118,10 @@
     ],
     "profesor": [
       {
-        "tipo": "periodico",
-        "cada_anios": 5,
+        "tipo": "por_carta",
         "efectos": {
-          "vinculos": 5,
-          "cordura": -5
+          "vinculos": 2,
+          "cordura": -2
         },
         "excluye_flags": [
           "jubilado"
@@ -135,11 +130,10 @@
     ],
     "hosteleria": [
       {
-        "tipo": "periodico",
-        "cada_anios": 5,
+        "tipo": "por_carta",
         "efectos": {
-          "vinculos": 5,
-          "salud": -5
+          "vinculos": 2,
+          "salud": -2
         },
         "excluye_flags": [
           "jubilado"
@@ -148,12 +142,11 @@
     ],
     "autonomo": [
       {
-        "tipo": "periodico",
-        "cada_anios": 5,
+        "tipo": "por_carta",
         "efectos": {
-          "dinero": 8,
-          "cordura": -5,
-          "salud": -3
+          "dinero": 3,
+          "cordura": -2,
+          "salud": -1
         },
         "excluye_flags": [
           "jubilado"
@@ -162,11 +155,10 @@
     ],
     "desempleado": [
       {
-        "tipo": "periodico",
-        "cada_anios": 5,
+        "tipo": "por_carta",
         "efectos": {
-          "dinero": -5,
-          "cordura": -5
+          "dinero": -2,
+          "cordura": -2
         },
         "excluye_flags": [
           "jubilado"
@@ -175,100 +167,90 @@
     ],
     "jubilado": [
       {
-        "tipo": "periodico",
-        "cada_anios": 5,
+        "tipo": "por_carta",
         "efectos": {
-          "salud": -5,
-          "cordura": 5
+          "salud": -2,
+          "cordura": 2
         }
       }
     ],
     "con_hijos": [
       {
-        "tipo": "periodico",
-        "cada_anios": 5,
+        "tipo": "por_carta",
         "efectos": {
-          "dinero": -5,
-          "vinculos": 5
+          "dinero": -2,
+          "vinculos": 2
         }
       }
     ],
     "casado": [
       {
-        "tipo": "periodico",
-        "cada_anios": 6,
+        "tipo": "por_carta",
         "efectos": {
-          "vinculos": 5,
-          "cordura": -3
+          "vinculos": 1,
+          "cordura": -1
         }
       }
     ],
     "soltero": [
       {
-        "tipo": "periodico",
-        "cada_anios": 6,
+        "tipo": "por_carta",
         "efectos": {
-          "cordura": 3,
-          "vinculos": -5
+          "cordura": 1,
+          "vinculos": -1
         },
         "desde": 28
       }
     ],
     "divorciado": [
       {
-        "tipo": "periodico",
-        "cada_anios": 6,
+        "tipo": "por_carta",
         "efectos": {
-          "dinero": -5,
-          "cordura": -3
+          "dinero": -1,
+          "cordura": -1
         }
       }
     ],
     "viudo": [
       {
-        "tipo": "periodico",
-        "cada_anios": 5,
+        "tipo": "por_carta",
         "efectos": {
-          "vinculos": -5
+          "vinculos": -2
         }
       }
     ],
     "ciudad": [
       {
-        "tipo": "periodico",
-        "cada_anios": 6,
+        "tipo": "por_carta",
         "efectos": {
-          "dinero": 3,
-          "vinculos": -3
+          "dinero": 1,
+          "vinculos": -1
         }
       }
     ],
     "pueblo": [
       {
-        "tipo": "periodico",
-        "cada_anios": 6,
+        "tipo": "por_carta",
         "efectos": {
-          "vinculos": 3,
-          "dinero": -3
+          "vinculos": 1,
+          "dinero": -1
         }
       }
     ],
     "fumador": [
       {
-        "tipo": "periodico",
-        "cada_anios": 5,
+        "tipo": "por_carta",
         "efectos": {
-          "salud": -5,
-          "cordura": 3
+          "salud": -2,
+          "cordura": 1
         }
       }
     ],
     "hernia_discal": [
       {
-        "tipo": "periodico",
-        "cada_anios": 6,
+        "tipo": "por_carta",
         "efectos": {
-          "salud": -5
+          "salud": -1
         }
       }
     ],

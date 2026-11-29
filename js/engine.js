@@ -492,6 +492,14 @@ export class Partida {
       this.flags.add(f);
     }
 
+    // Tu situación empuja las barras un poco en cada carta (reglas «por_carta» de rasgo y estados de vida).
+    const deriva = {};
+    for (const regla of this.reglas('por_carta')) {
+      if (regla.desde && this.anio < regla.desde) continue;
+      for (const [p, v] of Object.entries(regla.efectos)) deriva[p] = (deriva[p] || 0) + v;
+    }
+    for (const [p, v] of Object.entries(this.aplicarDeltas(deriva))) if (v) deltas[p] = (deltas[p] || 0) + v;
+
     for (const e of op.encolar || []) {
       const [min, max] = Array.isArray(e.en_anios) ? e.en_anios : [e.en_anios ?? 1, e.en_anios ?? 1];
       this.cola.push({ id: e.id, anio: this.anio + enteroEntre(this.rng, min, max) });

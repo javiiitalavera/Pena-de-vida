@@ -36,10 +36,11 @@ p=new Partida(datos,{sexo:'M',comodinId:'orfidal'}); p.siguienteCarta(); p.pilar
 p=new Partida(datos,{sexo:'M',comodinId:'bomba_humo'}); const c1=p.siguienteCarta(); p.usarComodin(); assert(p.pilares.salud===50 && p.siguienteCarta().id!==c1.id,'bomba de humo descarta');
 p=new Partida(datos,{sexo:'M',comodinId:'llamar_contacto'}); p.siguienteCarta(); p.pilares.salud=12; p.pilares.dinero=70; p.usarComodin(); assert(p.pilares.salud===37&&p.pilares.dinero===70,'contacto: la barra más extrema vuelve 25 hacia el centro');
 { const q=new Partida(datos,{sexo:'M',comodinId:'llamar_contacto'}); q.siguienteCarta(); q.pilares.cordura=60; q.usarComodin(); assert(q.pilares.cordura===50,'contacto: no se pasa del centro'); }
-{ const q=new Partida(datos,{sexo:'M'}); q.flags.clear(); q.edad=20; q.flags.add('medico'); q.avanzarHasta(25);
-  assert(q.pilares.dinero===55&&q.pilares.salud===45,'estado de vida: la medicina da dinero y quita salud cada 5 años '+JSON.stringify(q.pilares));
-  q.flags.add('jubilado'); const antes={...q.pilares}; q.avanzarHasta(30);
-  assert(q.pilares.dinero===antes.dinero&&q.pilares.salud===antes.salud-5&&q.pilares.cordura===antes.cordura+5,'al jubilarte se apaga el trabajo y entra la jubilación '+JSON.stringify(q.pilares)); }
+{ const q=new Partida(datos,{sexo:'M'}); q.flags.clear(); q.edad=30; q.flags.add('medico'); const nada={id:'x',izquierda:{texto:'',efectos:{}},derecha:{texto:'',efectos:{}}};
+  q.carta=nada; q.elegir('izquierda');
+  assert(q.pilares.dinero===52&&q.pilares.salud===48,'estado de vida: la medicina da +2 dinero y quita 2 de salud en cada carta '+JSON.stringify(q.pilares));
+  q.flags.add('jubilado'); q.carta=nada; q.elegir('izquierda');
+  assert(q.pilares.dinero===52&&q.pilares.salud===46&&q.pilares.cordura===52,'al jubilarte se apaga el trabajo y entra la jubilación '+JSON.stringify(q.pilares)); }
 { const q=new Partida(datos,{sexo:'M'}); q.flags.clear(); q.avanzarHasta(70); assert(q.flags.has('jubilado'),'jubilación automática'); }
 { const q=new Partida(datos,{sexo:'F'}); q.fin={causa:{tipo:'muerte',pilar:'vinculos',extremo:100},anio:9,pilares:q.pilares}; assert(construirNecrologia(q).texto.includes('gusanitos'),'muerte infantil por vínculos al 100'); }
 assert(aplicarGenero('maj{o/a} {el/la} señor{/a}','F')==='maja la señora','género F'); assert(aplicarGenero('maj{o/a}','M')==='majo','género M');

@@ -589,6 +589,9 @@ function describirRegla(r) {
   const lista = (ef) => Object.entries(ef).map(([k, v]) => `${v > 0 ? '+' : '−'}${Math.abs(v)} ${min(k)}`).join(', ');
   if (r.tipo === 'transferencia') return { ico: ico(r.si.pilar), texto: `Perder ${min(r.si.pilar)} te da ${lista(r.efectos)}`, cifra: '' };
   // Lo periódico, una fila por barra: «Salud cada 5 años   −5».
+  if (r.tipo === 'por_carta') {
+    return Object.entries(r.efectos).map(([k, v]) => ({ ico: ico(k), texto: `${nom(k)} en cada carta`, cifra: `${v > 0 ? '+' : '−'}${Math.abs(v)}` }));
+  }
   if (r.tipo === 'periodico') {
     return Object.entries(r.efectos).map(([k, v]) => ({ ico: ico(k), texto: `${nom(k)} cada ${r.cada_anios} años`, cifra: `${v > 0 ? '+' : '−'}${Math.abs(v)}` }));
   }
