@@ -268,7 +268,6 @@
       {
         "id": "facil",
         "nombre": "Fácil",
-        "descripcion": "Ves qué barras cambia cada decisión, sin sorpresas y con tres usos del comodín.",
         "vista_previa_barras": true,
         "puntos_por_magnitud": true,
         "sorpresas": 0,
@@ -277,13 +276,11 @@
       {
         "id": "normal",
         "nombre": "Normal",
-        "descripcion": "Sin pistas sobre las barras. Algunas decisiones salen mal sin avisar. Un comodín.",
         "comodines": 1
       },
       {
         "id": "dificil",
         "nombre": "Difícil",
-        "descripcion": "Efectos ×1,85 y la vejez castiga las pérdidas ×1,5. Las sorpresas saltan la mitad de las veces. Sin comodín.",
         "volatilidad": 1.85,
         "castigo_edad": {
           "desde": 65,
@@ -295,7 +292,6 @@
       {
         "id": "dios",
         "nombre": "Modo dios",
-        "descripcion": "Como Difícil (efectos ×1,85, vejez ×1,5, sorpresas al 50 %), pero a ciegas: no ves cómo están tus barras.",
         "volatilidad": 1.85,
         "castigo_edad": {
           "desde": 65,

@@ -140,8 +140,8 @@ export function validar(datos) {
   }
   for (const p of pilares) for (const ex of ['0', '100']) if (!muertes[p]?.[ex]) err(null, `falta la muerte ${p} ${ex} en deaths.json`);
   if (!muertes.centenario) err(null, 'falta la entrada "centenario" en deaths.json');
-  const placeholders = JSON.stringify({ muertes, remates: datos.remates, rasgos }).match(/\[PLACEHOLDER\]/g)?.length || 0;
-  if (placeholders) av(null, `${placeholders} textos [PLACEHOLDER] pendientes en muertes, remates o rasgos`, 'contenido');
+  const placeholders = JSON.stringify({ muertes, rasgos }).match(/\[PLACEHOLDER\]/g)?.length || 0;
+  if (placeholders) av(null, `${placeholders} textos [PLACEHOLDER] pendientes en muertes o rasgos`, 'contenido');
   for (const r of rasgos) if (!r.desbloqueo) err(null, `rasgo ${r.id} sin "desbloqueo"`);
   if (!rasgos.some((r) => r.desbloqueo?.tipo === 'inicial')) err(null, 'no hay ningún rasgo inicial');
   if (!comodines.some((c) => !c.desbloqueo || c.desbloqueo.tipo === 'inicial')) err(null, 'no hay ningún comodín inicial');

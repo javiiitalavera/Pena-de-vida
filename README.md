@@ -48,7 +48,6 @@ data/cards/*.json     cartas, un archivo por etapa
 data/traits.json      rasgos pasivos
 data/jokers.json      comodines
 data/deaths.json      textos de muerte por barra
-data/remates.json     informe forense de la necrológica: todos los condicionales que encajen + uno aleatorio
 assets/cards/         imagen propia de una carta: {id}.webp
 assets/characters/    imagen de un personaje (se reutiliza): {personaje}.webp
 assets/originales/    aquí se dejan las ilustraciones recibidas antes de importarlas (no se suben)

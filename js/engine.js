@@ -569,35 +569,17 @@ export function construirNecrologia(partida) {
   }
   const textoCausa = causa.texto ?? variante?.texto ?? relato.texto;
 
-  // Remates: todos los condicionales que encajen (en el orden del archivo) + uno aleatorio.
-  const R = datos.remates || {};
-  const encajan = (R.condicionales || []).filter((r) => {
-    if (r.causa && r.causa !== causa.tipo) return false;
-    if (r.final && r.final !== causa.final) return false; // remate exclusivo de un final concreto
-    if (r.pilar) {
-      const v = pilares[r.pilar];
-      if (v < (r.min ?? -Infinity) || v > (r.max ?? Infinity)) return false;
-    }
-    return anio >= (r.edad_min ?? -Infinity) && anio <= (r.edad_max ?? Infinity);
-  });
-  // Aleatorios: textos sueltos o { texto, causa } para limitarlos a un tipo de final.
-  const posibles = (R.aleatorios || []).filter((r) => typeof r === 'string' || !r.causa || r.causa === causa.tipo);
-  const azar = posibles.length ? [posibles[Math.floor(partida.rng() * posibles.length)]] : [];
-  const remates = [...encajan.map((r) => r.texto), ...azar.map((r) => (typeof r === 'string' ? r : r.texto))];
-
   return {
     edad: anio,
     rango: causa.rango ? aplicarGenero(causa.rango, sexo) : `${anio} ${anio === 1 ? "año" : "años"}`,
     // Si llegas a los 100 no hay necrológica: hay fe de vida.
     cabecera: causa.tipo === 'centenario' ? 'Fe de vida' : 'Necrológica',
-    tituloInforme: causa.tipo === 'centenario' ? 'Informe de la Seguridad Social' : 'Informe forense',
     sexo,
     centenario: causa.tipo === 'centenario',
     causa,
     titulo: aplicarGenero(causa.titulo || relato.titulo || '', sexo),
     texto: aplicarGenero(textoCausa || '', sexo),
     hitos: seleccionarHitos(partida.hitos, datos.config.hitos_max ?? 6),
-    remates: remates.map((t) => aplicarGenero(t, sexo)),
     // Qué barra mató y en qué extremo: «Cordura: 100».
     barra: causa.tipo === 'muerte' ? `${datos.config.pilares.find((p) => p.id === causa.pilar)?.nombre ?? causa.pilar}: ${causa.extremo}` : null,
     rasgo: partida.rasgo ? aplicarGenero(partida.rasgo.nombre, sexo) : null,
@@ -637,11 +619,3 @@ export function rasgosDisponibles(datos, desbloqueados) {
   return datos.rasgos.filter((r) => r.desbloqueo?.tipo === 'inicial' || ya.has(r.id));
 }
 
-export function draftRasgos(datos, desbloqueados, n = 3, rng = Math.random) {
-  const lista = [...rasgosDisponibles(datos, desbloqueados)];
-  for (let i = lista.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [lista[i], lista[j]] = [lista[j], lista[i]];
-  }
-  return lista.slice(0, n);
-}
