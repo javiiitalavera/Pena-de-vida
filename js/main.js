@@ -1,5 +1,5 @@
 // Interfaz: pantallas, carta, barras y necrológica. La lógica está en engine.js.
-import { prepararAudio, reproducirEfecto } from './audio.js';
+import { cambiarMusica, prepararAudio, reproducirEfecto } from './audio.js';
 import { cargarDatos } from './data.js';
 import { Partida, construirNecrologia, evaluarDesbloqueos, rasgosDisponibles, comodinesDisponibles, etapaDeEdad, nivelesDificultad, nivelDificultad } from './engine.js';
 import { cargarProgreso, guardarProgreso, registrarPartida, guardarPartida, cargarPartida, borrarPartida, cargarNivel, guardarNivel, archivarVida } from './storage.js';
@@ -24,6 +24,7 @@ let swipe;
 
 function mostrar(id) {
   for (const s of document.querySelectorAll('.pantalla')) s.classList.toggle('activa', s.id === id);
+  if (id !== 'pantalla-necrologica') cambiarMusica('musica');
 }
 
 function escapar(t = '') {
@@ -469,7 +470,6 @@ async function usarComodin() {
 // ---------- final ----------
 
 function acabar() {
-  reproducirEfecto('cierre');
   borrarPartida();
   const n = construirNecrologia(partida);
   const nuevos = evaluarDesbloqueos(datos, partida.fin, progreso.desbloqueados);
@@ -507,6 +507,7 @@ function acabar() {
     nombres('comodin') && `Nuevo comodín desbloqueado: ${nombres('comodin')}`,
   ].filter(Boolean).join(' · ');
   mostrar('pantalla-necrologica');
+  cambiarMusica(n.centenario ? 'centenario' : 'muerte');
   $('pantalla-necrologica').scrollTop = 0;
 }
 
