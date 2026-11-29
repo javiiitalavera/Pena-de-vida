@@ -3,12 +3,14 @@
 const CLAVE = 'pena-de-vida.audio.v1';
 const ARCHIVOS = {
   musica: 'assets/audio/vals-de-papel.mp3',
+  muerte: 'assets/audio/muerte.mp3',
+  centenario: 'assets/audio/centenario.mp3',
   boton: 'assets/audio/boton.mp3',
+  confirmar: 'assets/audio/confirmar.mp3',
   abrirAjustes: 'assets/audio/abrir-ajustes.mp3',
   cerrarAjustes: 'assets/audio/cerrar-ajustes.mp3',
   carta: 'assets/audio/carta.mp3',
   comodin: 'assets/audio/comodin.mp3',
-  cierre: 'assets/audio/cierre.mp3',
 };
 const niveles = { musica: 30, efectos: 55 };
 
@@ -16,7 +18,7 @@ let ctx = null;
 const ganancia = {};
 const sonidos = new Map(); // nombre -> promesa del buffer decodificado
 let fuenteMusica = null;
-let arrancando = false;
+let escenaMusical = { pista: 'musica', iniciada: false };
 
 function cargarNiveles() {
   try {
@@ -60,41 +62,62 @@ function cargar(nombre) {
     sonidos.set(
       nombre,
       fetch(ARCHIVOS[nombre])
-        .then((r) => r.arrayBuffer())
-        .then((b) => new Promise((ok, ko) => ctx.decodeAudioData(b, ok, ko))),
+        .then((r) => {
+          if (!r.ok) throw new Error(`No se pudo cargar ${nombre}`);
+          return r.arrayBuffer();
+        })
+        .then((b) => new Promise((ok, ko) => ctx.decodeAudioData(b, ok, ko)))
+        .catch((error) => {
+          sonidos.delete(nombre);
+          throw error;
+        }),
     );
   }
   return sonidos.get(nombre);
 }
 
 async function arrancarMusica() {
-  if (!ctx || fuenteMusica || arrancando || !niveles.musica || document.hidden) return;
-  arrancando = true;
+  const escena = escenaMusical;
+  if (!ctx || escena.iniciada || !niveles.musica || document.hidden) return;
+  escena.iniciada = true;
   try {
-    const buffer = await cargar('musica');
-    if (!fuenteMusica && niveles.musica && !document.hidden) {
-      const fuente = ctx.createBufferSource();
-      fuente.buffer = buffer;
-      fuente.connect(ganancia.musica);
-      fuente.loop = true;
-      fuente.start();
-      fuenteMusica = fuente;
+    const buffer = await cargar(escena.pista);
+    if (escena !== escenaMusical) return;
+    if (!niveles.musica || document.hidden) {
+      escena.iniciada = false;
+      return;
     }
+    const fuente = ctx.createBufferSource();
+    const volumen = ctx.createGain();
+    fuente.buffer = buffer;
+    fuente.loop = escena.pista === 'musica';
+    fuente.connect(volumen);
+    volumen.connect(ganancia.musica);
+    const activa = { fuente, volumen };
+    fuente.onended = () => {
+      fuente.disconnect();
+      volumen.disconnect();
+      if (fuenteMusica === activa) fuenteMusica = null;
+    };
+    fuente.start();
+    fuenteMusica = activa;
   } catch {
-    /* si el archivo no carga, se juega sin música */
-  } finally {
-    arrancando = false;
+    escena.iniciada = false;
   }
 }
 
-function pararMusica() {
-  if (!fuenteMusica) return;
-  try {
-    fuenteMusica.stop();
-  } catch {
-    /* ya parada */
+export function cambiarMusica(pista) {
+  if (escenaMusical.pista === pista) return;
+  if (fuenteMusica) {
+    const { fuente, volumen } = fuenteMusica;
+    const ahora = ctx.currentTime;
+    volumen.gain.setValueAtTime(volumen.gain.value, ahora);
+    volumen.gain.linearRampToValueAtTime(0, ahora + 0.2);
+    fuente.stop(ahora + 0.2);
+    fuenteMusica = null;
   }
-  fuenteMusica = null;
+  escenaMusical = { pista, iniciada: false };
+  arrancarMusica();
 }
 
 export function reproducirEfecto(nombre) {
@@ -119,7 +142,11 @@ export function prepararAudio() {
     if (!ctx) return;
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
     arrancarMusica();
-    for (const n of ['carta', 'comodin', 'cierre', 'boton', 'abrirAjustes', 'cerrarAjustes']) cargar(n).catch(() => {});
+    if (!sonidos.has('boton')) {
+      for (const nombre of Object.keys(ARCHIVOS)) {
+        if (nombre !== 'musica') cargar(nombre).catch(() => {});
+      }
+    }
   };
   for (const ev of ['pointerup', 'touchend', 'click', 'keydown']) document.addEventListener(ev, desbloquear, true);
 
@@ -138,7 +165,7 @@ export function prepararAudio() {
       niveles[canal] = Number(control.value);
       salida.value = control.value + '%';
       aplicarVolumen();
-      if (canal === 'musica') niveles.musica ? arrancarMusica() : pararMusica();
+      if (canal === 'musica') arrancarMusica();
       guardarNiveles();
     });
     if (canal === 'efectos') control.addEventListener('change', () => reproducirEfecto('carta'));
@@ -153,9 +180,9 @@ export function prepararAudio() {
   }
   dialogo.addEventListener('close', () => reproducirEfecto('cerrarAjustes'));
   document.addEventListener('click', (e) => {
-    const boton = e.target.closest('button');
-    if (boton?.matches('#btn-nueva, #btn-continuar, #btn-otra, [data-sexo], .lista-elecciones button')) {
-      reproducirEfecto('boton');
-    }
+    const boton = e.target.closest('button:enabled');
+    if (!boton || boton.matches('[data-ajustes], #ajustes button, #dlg-usar')) return;
+    const confirmar = boton.matches('.primario, #btn-nueva, [data-sexo], .lista-elecciones button');
+    reproducirEfecto(confirmar ? 'confirmar' : 'boton');
   }, true);
 }
