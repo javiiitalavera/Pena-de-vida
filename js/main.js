@@ -195,7 +195,9 @@ function pintarBarras({ conEdad = true } = {}) {
   // Mientras se lee el dorso, la cabecera sigue siendo la de la carta decidida.
   if (conEdad) {
     $('edad-anio').textContent = `Año ${y}`;
-    $('edad-etapa').textContent = etapaDeEdad(datos.config, Math.min(y, 99))?.nombre || '';
+    const etapa = etapaDeEdad(datos.config, Math.min(y, 99))?.nombre || '';
+    const motivo = motivoCarta(partida.carta);
+    $('edad-etapa').textContent = motivo ? `${etapa} · ${motivo}` : etapa;
   }
   pintarComodinBoton();
   pintarModificadores();
@@ -203,6 +205,21 @@ function pintarBarras({ conEdad = true } = {}) {
     $('debug').hidden = false;
     $('debug').textContent = `${partida.carta?.id || '—'} · edad ${partida.edad.toFixed(2)} · ${Object.entries(partida.pilares).map(([k, v]) => `${k[0]}${v}`).join(' ')} · flags: ${[...partida.flags].join(',') || '—'}`;
   }
+}
+
+// Si la carta sale por tu rasgo, tu profesión o tu situación, se dice junto a la etapa.
+const NOMBRES_ESTADO = { soltero: 'Solter{o/a}', casado: 'Casad{o/a}', divorciado: 'Divorciad{o/a}', viudo: 'Viud{o/a}' };
+function motivoCarta(carta) {
+  const co = carta?.condiciones;
+  if (!co) return '';
+  if (co.requiere_rasgo) {
+    const ids = [].concat(co.requiere_rasgo);
+    const r = datos.rasgos?.find?.((x) => ids.includes(x.id)) || (partida.rasgo && ids.includes(partida.rasgo.id) ? partida.rasgo : null);
+    if (r) return aplicarGenero(r.nombre, partida.sexo);
+  }
+  const nombres = { ...NOMBRES_ESTADO, ...(datos.config.efectos_flags?._nombres || {}) };
+  const f = (co.requiere_flags || []).find((x) => nombres[x]);
+  return f ? aplicarGenero(nombres[f], partida.sexo) : '';
 }
 
 function pintarComodinBoton() {
